@@ -552,7 +552,8 @@ struct PresentationListView: View {
 
     private var presentationsGrid: some View {
         ScrollView {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 14) {
+            // 아주 큰 글자에서는 한 줄에 카드 하나 — 두 칸이면 제목 · 날짜가 서너 글자에서 잘린다.
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 300 : 150), spacing: 14)], spacing: 14) {
                 ForEach(store.presentations) { presentation in
                     if isSelecting {
                         Button {
@@ -635,11 +636,11 @@ struct PresentationListView: View {
                 Text(presentation.title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
                 Text(Self.dateString(presentation.createdAt))
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
             }
         }
         .accessibilityElement(children: .combine)
