@@ -238,8 +238,6 @@ struct PresentationDetailView: View {
     private var emptyState: some View {
         ContentUnavailableView {
             Label("장표가 없습니다", systemImage: "camera.viewfinder")
-        } description: {
-            Text("장표를 촬영하거나\n사진 앱에서 강의 사진을 가져올 수 있어요.")
         } actions: {
             if Capture.isAvailable {
                 Button {

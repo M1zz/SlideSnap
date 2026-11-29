@@ -358,12 +358,6 @@ struct PresentationListView: View {
                     } label: {
                         Label("설정", systemImage: "gearshape")
                     }
-                    Button {
-                        feedbackInitialType = .improvement
-                        showingFeedback = true
-                    } label: {
-                        Label("피드백 보내기", systemImage: "paperplane")
-                    }
                     if store.presentations.count >= 2 {
                         Divider()
                         Button {

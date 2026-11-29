@@ -221,8 +221,9 @@ struct SettingsView: View {
         } header: {
             Text("촬영")
         } footer: {
-            Text(verbatim: launchCamera.footer + " "
-                 + String(localized: "캘린더를 켜면 지금 진행 중인 일정 이름을 새 발표 이름으로 써요. 일정은 이 기기 안에서만 읽어요."))
+            Text(verbatim: [launchCamera.footer,
+                            String(localized: "캘린더를 켜면 지금 진행 중인 일정 이름을 새 발표 이름으로 써요. 일정은 이 기기 안에서만 읽어요.")]
+                .compactMap { $0 }.joined(separator: " "))
         }
         .alert("캘린더 접근이 허용되지 않았어요", isPresented: $showCalendarDenied) {
             Button("설정 열기") {

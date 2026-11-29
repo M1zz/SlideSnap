@@ -80,18 +80,14 @@ struct CameraWidgetView: View {
         .widgetURL(cameraURL)
     }
 
-    /// 가로 슬롯 — 아이콘 + 안내 문구.
+    /// 가로 슬롯 — 아이콘 + 이름.
     private var rectangular: some View {
         HStack(spacing: 8) {
             Image(systemName: "camera.fill")
                 .font(.title3)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text("장표 촬영")
-                    .font(.headline)
-                Text("탭해서 바로 촬영")
-                    .font(.caption2)
-            }
+            Text("장표 촬영")
+                .font(.headline)
             Spacer(minLength: 0)
         }
         .containerBackground(for: .widget) { Color.clear }

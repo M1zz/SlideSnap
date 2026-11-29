@@ -29,9 +29,10 @@ enum LaunchCamera: String, CaseIterable, Identifiable {
         }
     }
 
-    var footer: String {
+    /// 고른 값의 이름만으로 뜻이 다 서는 '바로 촬영' 에는 덧붙일 말이 없다.
+    var footer: String? {
         switch self {
-        case .always: String(localized: "앱을 열면 카메라가 바로 떠요.")
+        case .always: nil
         case .smart:  String(localized: "최근에 찍었거나 지금 캘린더 일정이 있으면 카메라부터, 아니면 발표 목록부터 보여요.")
         case .never:  String(localized: "발표 목록부터 보여요. 위젯이나 제어 센터, 단축어로는 언제든 바로 찍을 수 있어요.")
         }
