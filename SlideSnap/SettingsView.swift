@@ -271,8 +271,6 @@ struct SettingsView: View {
             NavigationLink { RoadmapScreen() } label: {
                 Label(LeeoRoadmapText.entry, systemImage: "calendar")
             }
-        } header: {
-            Text("의견 보내기")
         } footer: {
             Text("\(String(localized: "버전")) \(Self.versionText)")
                 .frame(maxWidth: .infinity)

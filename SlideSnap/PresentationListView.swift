@@ -252,8 +252,6 @@ struct PresentationListView: View {
             Button("다시 묻지 않기", role: .destructive) {
                 feedbackPrompt.optOut()
             }
-        } message: {
-            Text("불편한 점이나 개선했으면 하는 점이 있으신가요?\n작은 의견도 앱을 더 좋게 만드는 데 큰 도움이 돼요.")
         }
         .alert("새 발표", isPresented: $showingNewAlert) {
             TextField("발표 제목", text: $newTitle)
@@ -261,8 +259,6 @@ struct PresentationListView: View {
                 store.addPresentation(title: newTitle)
             }
             Button("취소", role: .cancel) {}
-        } message: {
-            Text("발표 제목을 입력하세요.")
         }
         .alert("발표 제목 수정", isPresented: renameBinding) {
             TextField("발표 제목", text: $renameText)
@@ -272,8 +268,6 @@ struct PresentationListView: View {
                 }
             }
             Button("취소", role: .cancel) {}
-        } message: {
-            Text("새 발표 제목을 입력하세요.")
         }
         .alert("발표 합치기", isPresented: $showingMergeConfirm) {
             Button("합치기") { mergeSelected() }

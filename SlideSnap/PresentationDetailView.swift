@@ -223,8 +223,6 @@ struct PresentationDetailView: View {
                 store.renamePresentation(presentationID, to: renameText)
             }
             Button("취소", role: .cancel) {}
-        } message: {
-            Text("새 발표 제목을 입력하세요.")
         }
     }
 
@@ -513,9 +511,6 @@ struct PresentationDetailView: View {
                             moveSlide(at: index, by: 1, in: presentation)
                         }
                         .contextMenu {
-                            NavigationLink(value: SlideRoute(presentationID: presentationID, slideID: slide.id)) {
-                                Label("열기", systemImage: "arrow.up.left.and.arrow.down.right")
-                            }
                             Button {
                                 shareBundle = ShareBundle(items: [store.imageURL(store.displayFile(for: slide))])
                             } label: {
