@@ -8,6 +8,7 @@ struct SlideDetailView: View {
     @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
 
     let presentationID: UUID
     let slideID: UUID
@@ -140,6 +141,14 @@ struct SlideDetailView: View {
                         }
                     } label: {
                         Label("이미지 공유", systemImage: "square.and.arrow.up")
+                    }
+
+                    if let headline = slideHeadline {
+                        Button {
+                            askInLectureQ(headline)
+                        } label: {
+                            Label("질문 노트에 질문 남기기", systemImage: "questionmark.bubble")
+                        }
                     }
 
                     Button(role: .destructive) {
@@ -396,6 +405,37 @@ struct SlideDetailView: View {
         }
         playback.load(recording, url: store.audioURL(recording.file))
         playback.play(from: range.lowerBound)
+    }
+
+    /// 질문노트로 넘길 글 — 장표에서 읽은 첫 줄(제목), 없으면 내 메모의 첫 줄. 넘길 글이 없으면 줄을 보이지 않는다.
+    private var slideHeadline: String? {
+        guard let slide = currentSlide else { return nil }
+        return [slide.recognizedText, slide.memo]
+            .compactMap { $0 }
+            .flatMap { $0.split(whereSeparator: \.isNewline) }
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .first { !$0.isEmpty }
+            .map { String($0.prefix(200)) }
+    }
+
+    /// 이 장표를 보다 생긴 궁금증을 질문노트의 새 질문으로 넘긴다
+    /// (com.lectureq.lectureq://handoff/question?text=…&lecture=…).
+    /// 질문노트는 채워진 입력창만 열고 저장은 사용자가 한다. 앱이 없으면 App Store 를 연다.
+    private func askInLectureQ(_ headline: String) {
+        var link = URLComponents()
+        link.scheme = "com.lectureq.lectureq"
+        link.host = "handoff"
+        link.path = "/question"
+        link.queryItems = [
+            URLQueryItem(name: "text", value: headline),
+            URLQueryItem(name: "lecture", value: String((presentation?.title ?? "").prefix(80)))
+        ]
+        guard let url = link.url else { return }
+        openURL(url) { accepted in
+            if !accepted, let store = URL(string: "https://apps.apple.com/app/id6794597095") {
+                openURL(store)
+            }
+        }
     }
 
     private var pageTitle: String {
