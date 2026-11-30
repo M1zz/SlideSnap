@@ -7,7 +7,9 @@
 //  셔터를 누르거나 — 가만히 있어도 자동 촬영처럼 — 찰칵 찍힌다.
 //  그 사진의 모서리 찾기 · 반듯하게 펴기 · 글자 읽기는 앱이 실제로 쓰는 처리 그대로다.
 //  글은 큰 제목 한 줄뿐, 나머지는 그림과 움직임이 말한다. 한 장을 해 봐야 다음 단추가 깨어난다(건너뛰기는 늘 있다).
-//  발표가 하나도 없는 첫 실행에만 뜬다 (→ PresentationListView.reacting). 끝내면 진짜 카메라가 열린다.
+//  마지막 장은 강의실에서 앱을 찾지 않고 바로 찍는 길(잠금 화면 · 제어 센터 · 위젯)을 보여 주고,
+//  지금 찍을지 찍어 둔 사진을 가져올지 고르게 한다 — 받은 자리에 장표가 없는 사람이 더 많다.
+//  발표가 하나도 없는 첫 실행에만 뜬다 (→ PresentationListView.reacting). 해 본 장표는 예시 발표로 남는다.
 //
 
 #if os(iOS) && !targetEnvironment(macCatalyst)
@@ -15,16 +17,21 @@ import SwiftUI
 import Vision
 
 struct OnboardingView: View {
-    /// 끝났을 때. 마지막 단추로 끝냈으면 true — 이제 진짜로 찍으러 카메라를 연다.
-    var onFinish: (_ finished: Bool) -> Void
+    /// 안내를 어떻게 끝냈는가 — 닫힌 뒤 무엇을 열지.
+    enum Outcome {
+        case skipped, camera, photos
+    }
+
+    /// 끝났을 때. `sample` 은 안내에서 찍어 본 장표(찍기 전에 건너뛰었으면 nil) — 예시 발표로 남긴다.
+    var onFinish: (_ outcome: Outcome, _ sample: (photo: UIImage, quad: Quad?)?) -> Void
 
     @StateObject private var trial = OnboardingTrial()
     @State private var page = Self.startPage
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private let pageCount = 3
+    private let pageCount = 4
 
-    /// 시작 장. DEBUG 에서 `-SSOnboardingPage <0~2>` 로 가운데 장부터 볼 수 있다(확인 · 스크린샷용).
+    /// 시작 장. DEBUG 에서 `-SSOnboardingPage <0~3>` 로 가운데 장부터 볼 수 있다(확인 · 스크린샷용).
     private static var startPage: Int {
         #if DEBUG
         return UserDefaults.standard.integer(forKey: "SSOnboardingPage")
@@ -37,7 +44,7 @@ struct OnboardingView: View {
         VStack(spacing: 0) {
             HStack {
                 Spacer()
-                Button("건너뛰기") { onFinish(false) }
+                Button("건너뛰기") { finish(.skipped) }
                     .foregroundStyle(.secondary)
                     .padding()
             }
@@ -46,7 +53,8 @@ struct OnboardingView: View {
                 switch page {
                 case 0: CaptureStep(trial: trial)
                 case 1: StraightenStep(trial: trial)
-                default: SearchStep(trial: trial)
+                case 2: SearchStep(trial: trial)
+                default: QuickStartStep()
                 }
             }
             .id(page)
@@ -72,16 +80,30 @@ struct OnboardingView: View {
             .animation(.spring(duration: 0.4), value: page)
             .accessibilityHidden(true)
 
-            Button(action: next) {
-                Text(page == pageCount - 1 ? "시작하기" : "다음")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
+            if page == pageCount - 1 {
+                Button { finish(.camera) } label: {
+                    Text("지금 찍기")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+
+                Button("찍어 둔 사진 가져오기") { finish(.photos) }
+                    .font(.subheadline.weight(.semibold))
+            } else {
+                Button(action: next) {
+                    Text("다음")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(!trial.done.contains(page))
+                .animation(.easeInOut, value: trial.done)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .disabled(!trial.done.contains(page))
-            .animation(.easeInOut, value: trial.done)
         }
         .frame(maxWidth: 520)
         .padding(.horizontal, 24)
@@ -89,11 +111,12 @@ struct OnboardingView: View {
     }
 
     private func next() {
-        if page == pageCount - 1 {
-            onFinish(true)
-        } else {
-            withAnimation(.spring(duration: 0.5)) { page += 1 }
-        }
+        withAnimation(.spring(duration: 0.5)) { page += 1 }
+    }
+
+    private func finish(_ outcome: Outcome) {
+        let sample = trial.done.contains(0) ? trial.photo.map { (photo: $0, quad: trial.quad) } : nil
+        onFinish(outcome, sample)
     }
 }
 
@@ -565,6 +588,62 @@ private struct SearchStep: View {
     }
 }
 
+// MARK: - 4. 강의실에서 바로 찍기
+
+/// 잠금 화면 아래 단추 하나로 카메라가 열린다 — 강의가 시작될 때 앱을 찾지 않게.
+private struct QuickStartStep: View {
+    @State private var pulse = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        StepPage(title: "단추 하나로 바로 찍어요", done: false) {
+            VStack(spacing: 22) {
+                lockScreen
+                Text("잠금 화면이나 제어 센터, 홈 화면 위젯에 장표스냅을 두세요. 강의가 시작되면 앱을 찾지 않아도 돼요.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .onAppear { pulse = true }
+    }
+
+    /// 잠긴 화면 — 시계와, 아래 구석에서 깜빡이는 장표스냅 단추.
+    private var lockScreen: some View {
+        ZStack {
+            LinearGradient(colors: [Color(red: 0.18, green: 0.2, blue: 0.42), Color(red: 0.05, green: 0.06, blue: 0.14)],
+                           startPoint: .top, endPoint: .bottom)
+            VStack(spacing: 2) {
+                Image(systemName: "lock.fill").font(.footnote)
+                Text(Date(), style: .time).font(.system(size: 54, weight: .semibold, design: .rounded))
+            }
+            .foregroundStyle(.white.opacity(0.92))
+            .frame(maxHeight: .infinity, alignment: .top)
+            .padding(.top, 26)
+
+            Image(systemName: "camera.viewfinder")
+                .font(.title2.weight(.semibold))
+                .foregroundStyle(.white)
+                .frame(width: 56, height: 56)
+                .background(Color.accentColor, in: Circle())
+                .overlay {
+                    Circle().stroke(Color.accentColor, lineWidth: 3)
+                        .scaleEffect(pulse && !reduceMotion ? 1.5 : 1)
+                        .opacity(pulse && !reduceMotion ? 0 : 0.9)
+                        .animation(reduceMotion ? nil : .easeOut(duration: 1.4).repeatForever(autoreverses: false), value: pulse)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                .padding(26)
+        }
+        .aspectRatio(3 / 4, contentMode: .fit)
+        .clipShape(RoundedRectangle(cornerRadius: 36))
+        .overlay(RoundedRectangle(cornerRadius: 36).stroke(Color.secondary.opacity(0.4), lineWidth: 2))
+        .accessibilityElement()
+        .accessibilityLabel(Text("잠금 화면 아래에 장표스냅 단추가 있어요"))
+    }
+}
+
 // MARK: - 강의실 — 모두가 같이 찍는 장면
 
 /// 장면을 찍을 때와 같은 크기로 그린 뒤 틀에 맞춰 줄인다 — 그래야 찾아낸 모서리가 화면의 장표와 겹친다.
@@ -662,6 +741,6 @@ private struct LectureScene: View {
 }
 
 #Preview {
-    OnboardingView { _ in }
+    OnboardingView { _, _ in }
 }
 #endif

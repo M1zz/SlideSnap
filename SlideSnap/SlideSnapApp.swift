@@ -61,13 +61,8 @@ struct SlideSnapApp: App {
                         feedback.scheduleBackgroundRefresh()
                         Task { await feedback.checkForNewFeedbackAndNotify() }
                     }
-                    // 익명 사용 통계 — FeedbackHub로 설치 스냅샷 전송(하루 1회 throttle). 실행 카운트는 bootstrap 이 센다.
-                    // 앱 대략 지표(발표 수·장표 수)도 함께 담는다.
-                    let slideCount = store.presentations.reduce(0) { $0 + $1.slides.count }
-                    LeeoUsageReporter(spec: SlideSnapSpec.self).reportInBackground(metrics: [
-                        "presentations": Double(store.presentations.count),
-                        "slides": Double(slideCount)
-                    ])
+                    // 설치 스냅샷(발표 수 · 장표 수) — 하루에 한두 번. 실행 카운트는 bootstrap 이 센다.
+                    UsageLog.snapshot(store)
                 }
                 .onChange(of: scenePhase) { _, phase in
                     // 앱을 다시 열 때 다른 기기에서 바뀐 내용을 가져온다.

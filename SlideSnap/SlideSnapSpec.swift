@@ -127,3 +127,29 @@ enum AppInfo {
     /// 피드백 이메일 폴백 수신 주소.
     static let developerEmail = "leeo@kakao.com"
 }
+
+// MARK: - 사용 기록
+
+/// 허브로 가는 사용 기록 두 가지 — 설치 스냅샷과 주요 행동. 이름과 숫자만 가고 발표 내용은 나가지 않는다.
+@MainActor
+enum UsageLog {
+    /// 발표 수 · 장표 수를 담은 설치 스냅샷. 예시 발표는 세지 않는다.
+    /// - Parameter now: 방금 찍었거나 가져왔으면 true — 주기를 기다리지 않고 바로 보낸다.
+    ///   앱을 열 때만 보내면, 한 번 열어 찍고 다시 열지 않은 사람이 늘 0장으로 남는다.
+    static func snapshot(_ store: Store, now: Bool = false) {
+        let own = store.ownPresentations
+        let metrics = ["presentations": Double(own.count),
+                       "slides": Double(own.reduce(0) { $0 + $1.slides.count })]
+        let reporter = LeeoUsageReporter(spec: SlideSnapSpec.self)
+        if now {
+            Task { await reporter.report(metrics: metrics, minInterval: 0) }
+        } else {
+            reporter.reportInBackground(metrics: metrics)
+        }
+    }
+
+    /// 주요 행동 한 건 — "capture"(카메라로 찍고 나옴) · "photo_import" · "share_import".
+    static func event(_ name: String) {
+        LeeoUsageReporter(spec: SlideSnapSpec.self).logEventInBackground(name)
+    }
+}

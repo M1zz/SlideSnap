@@ -57,9 +57,11 @@ struct PresentationListView: View {
     @State private var showingCamera = false
     @State private var cameraPresentationID: UUID?
     @State private var hasAutoLaunchedCamera = false
-    /// 첫 실행 체험 안내(→ OnboardingView). 끝까지 해 봤으면 닫힌 뒤 진짜 카메라를 연다.
+    /// 첫 실행 체험 안내(→ OnboardingView). 끝에서 고른 대로 닫힌 뒤 카메라나 사진 고르기를 연다.
     @State private var showingOnboarding = false
-    @State private var cameraAfterOnboarding = false
+    #if os(iOS) && !targetEnvironment(macCatalyst)
+    @State private var afterOnboarding = OnboardingView.Outcome.skipped
+    #endif
     @AppStorage("onboardingSeen") private var onboardingSeen = false
     /// 앱을 열면 무엇부터 보일지(설정 ▸ 촬영).
     @AppStorage(LaunchCamera.key) private var launchCamera: LaunchCamera = .always
@@ -185,21 +187,29 @@ struct PresentationListView: View {
             if let cameraPresentationID {
                 CameraCaptureView(presentationID: cameraPresentationID,
                                   onCapture: { cameraCaptured = true },
-                                  continueCandidate: cameraCreatedNew ? ContinueCapture.candidate(in: store.presentations) : nil,
+                                  continueCandidate: cameraCreatedNew ? ContinueCapture.candidate(in: store.ownPresentations) : nil,
                                   onContinue: continueCapture)
                 // 아이폰 듀오를 펴면 카메라는 고르는 쪽 판에만 선다.
                 .foldConfined()
             }
         }
         .fullScreenCover(isPresented: $showingOnboarding, onDismiss: {
-            if cameraAfterOnboarding { openCamera() }
+            switch afterOnboarding {
+            case .camera: openCamera()
+            case .photos: showingPhotoImport = true
+            case .skipped: break
+            }
         }) {
-            OnboardingView { finished in
+            OnboardingView { outcome, sample in
                 // 이 안내는 처음 한 번만 뜬다 (needsOnboarding) — 허브 품질 탭의 온보딩 칸
-                LeeoAnalyticsCenter.track(.custom(name: finished ? "onboarding_completed" : "onboarding_skipped", parameters: [:]))
+                LeeoAnalyticsCenter.track(.custom(name: outcome == .skipped ? "onboarding_skipped" : "onboarding_completed", parameters: [:]))
                 onboardingSeen = true
-                cameraAfterOnboarding = finished
+                afterOnboarding = outcome
                 showingOnboarding = false
+                // 해 본 장표는 예시 발표로 남긴다 — 찍을 장표가 눈앞에 없어도 앱이 비어 있지 않게.
+                if let sample {
+                    Task { await store.addSample(title: String(localized: "예시 발표"), image: sample.photo, quad: sample.quad) }
+                }
             }
         }
         #endif
@@ -295,8 +305,8 @@ struct PresentationListView: View {
             } else if needsOnboarding {
                 showingOnboarding = true
             } else if router.cameraLaunchRequest > 0
-                        || launchCamera.opensCamera(lastCapture: store.presentations.first?.slides.last?.createdAt,
-                                                    hasPresentations: !store.presentations.isEmpty) {
+                        || launchCamera.opensCamera(lastCapture: store.ownPresentations.first?.slides.last?.createdAt,
+                                                    hasPresentations: !store.ownPresentations.isEmpty) {
                 // 설정을 꺼 두었어도 위젯 · 단축어로 '찍으려고' 열었으면 연다(화면이 서기 전에 온 요청).
                 openCamera()
             }
@@ -415,14 +425,14 @@ struct PresentationListView: View {
     /// 새 발표를 하나 더 만들 수 있는가. 아니면 페이월을 띄우고 false.
     /// 이미 있는 발표를 보고 · 내보내고 · 지우고 · 합치는 일은 막지 않는다.
     private func allowsNewPresentation() -> Bool {
-        if purchases.canAddPresentation(having: store.presentations.count) { return true }
+        if purchases.canAddPresentation(having: store.ownPresentations.count) { return true }
         paywallFeature = .unlimitedPresentations
         return false
     }
 
     /// 새 발표를 만드는 메뉴의 아이콘. 무료 발표를 다 채웠으면 자물쇠.
     private func newPresentationIcon(_ icon: String) -> String {
-        purchases.canAddPresentation(having: store.presentations.count) ? icon : "lock.fill"
+        purchases.canAddPresentation(having: store.ownPresentations.count) ? icon : "lock.fill"
     }
 
     // MARK: - 발표 선택·병합
@@ -513,11 +523,15 @@ struct PresentationListView: View {
             searchResults
         } else if store.presentations.isEmpty {
             if Capture.isAvailable {
-                ContentUnavailableView(
-                    "발표가 없습니다",
-                    systemImage: "rectangle.on.rectangle.angled",
-                    description: Text("오른쪽 위 + 버튼으로 새 발표를 만들고\n장표를 촬영해 보세요.")
-                )
+                ContentUnavailableView {
+                    Label("발표가 없습니다", systemImage: "rectangle.on.rectangle.angled")
+                } description: {
+                    Text("강의 장표를 찍거나, 찍어 둔 사진을 가져오세요.")
+                } actions: {
+                    Button("장표 찍기", systemImage: "camera") { openCamera() }
+                        .buttonStyle(.borderedProminent)
+                    Button("사진에서 가져오기", systemImage: "photo.on.rectangle.angled") { showingPhotoImport = true }
+                }
             } else {
                 // Mac · Vision Pro: 찍는 곳이 아니라 공부하는 곳이다.
                 ContentUnavailableView {
@@ -744,7 +758,7 @@ struct PresentationListView: View {
     /// 고른 사진들로 새 발표를 만들어 넣고, 처리가 끝나면 그 발표로 이동합니다.
     private func importPhotos(_ providers: [NSItemProvider]) {
         guard !providers.isEmpty else { return }
-        LeeoUsageReporter(spec: SlideSnapSpec.self).logEventInBackground("photo_import")
+        UsageLog.event("photo_import")
         // 한 장이라도 들어와야 목록에 올라가도록 초안으로 시작한다(0장 발표 깜빡임 방지).
         let presentation = store.beginDraftPresentation(title: Store.defaultTitle())
         Task {
@@ -757,6 +771,7 @@ struct PresentationListView: View {
                 store.deletePresentation(presentation.id)
             } else {
                 open(presentation.id)
+                UsageLog.snapshot(store, now: true)
             }
         }
     }
@@ -768,14 +783,14 @@ struct PresentationListView: View {
         // 공유하러 나갔다 온 사이 열려 있던 카메라는 닫는다(안 찍었으면 초안도 같이 버려진다).
         showingCamera = false
         path = NavigationPath()
-        LeeoUsageReporter(spec: SlideSnapSpec.self).logEventInBackground("share_import")
+        UsageLog.event("share_import")
         Task {
             var lastID: UUID?
             var savedToRecent = false
             // 처리하는 사이 또 공유가 들어올 수 있으니 수신함이 빌 때까지 돈다.
             while let manifest = ShareInbox.pendingManifests().first {
                 // 무료 발표를 다 채웠으면 받은 사진은 버리지 않고 가장 최근 발표 뒤에 붙인다.
-                let recent = purchases.canAddPresentation(having: store.presentations.count) ? nil : store.presentations.first?.id
+                let recent = purchases.canAddPresentation(having: store.ownPresentations.count) ? nil : store.presentations.first?.id
                 if let id = await store.importSharedBatch(manifest, into: recent, allowsEnhance: purchases.allows(.enhance),
                                                           onProgress: { done, total in importProgress = (done, total) }) {
                     lastID = id
@@ -883,13 +898,15 @@ struct PresentationListView: View {
         guard Capture.isAvailable, !showingCamera else { return }   // 이미 촬영 중이면(딥링크 중복 등) 무시
         cameraCaptured = false
         cameraOverLimit = false
-        if let recent = store.presentations.first,
+        // 예시 발표에는 이어 붙이지 않는다 — 직접 담은 발표만 본다.
+        let recent = store.ownPresentations.first
+        if let recent,
            let lastTime = recent.slides.last?.createdAt,
            Date().timeIntervalSince(lastTime) < Self.groupingWindow {
             cameraPresentationID = recent.id
             cameraCreatedNew = false
-        } else if let recent = store.presentations.first,
-                  !purchases.canAddPresentation(having: store.presentations.count) {
+        } else if let recent,
+                  !purchases.canAddPresentation(having: store.ownPresentations.count) {
             // 무료 발표를 다 채웠다. 강의 중 흐름을 끊지 않게 촬영은 막지 않고, 가장 최근 발표에 이어 담는다.
             // 다 찍고 나오면 새 발표로 묶으려면 Plus 가 필요하다고 알린다(→ cameraFinished).
             cameraPresentationID = recent.id
@@ -924,6 +941,12 @@ struct PresentationListView: View {
         if cameraCaptured {
             store.promoteDraft(id)
             open(id)
+            // 찍고 나온 것을 남긴다 — 장표가 아직 처리 중일 수 있어 숫자는 잠깐 뒤에 센다.
+            UsageLog.event("capture")
+            Task {
+                try? await Task.sleep(for: .seconds(5))
+                UsageLog.snapshot(store, now: true)
+            }
             if cameraOverLimit { showingSavedToRecentPaywall = true }
         } else if cameraCreatedNew {
             store.discardDraft(id)

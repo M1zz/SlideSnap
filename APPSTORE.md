@@ -34,6 +34,9 @@ iPad에서는 넓은 화면으로 찍고 공부합니다. Mac과 Apple Vision Pr
 조용하게
 셔터 소리 없이 촬영합니다. 강의나 발표 중에도 주변을 방해하지 않습니다. 흔들린 컷은 알아서 건너뜁니다.
 
+녹음하며 찍기
+장표를 찍는 동안 강의를 함께 녹음합니다. 장표를 열면 그 장표를 찍던 순간부터 들을 수 있고, 한 말은 기기 안에서 글로 받아씁니다. 녹음은 앱이 화면에 떠 있는 동안 이어지며, Pro에서 쓸 수 있습니다.
+
 AI 요약
 Apple Intelligence가 장표 글자를 읽고 개요, 핵심 내용, 키워드로 정리합니다. 모든 처리는 기기 안에서 이뤄집니다. AI 요약은 Apple Intelligence를 지원하는 기기에서 쓸 수 있습니다.
 
@@ -108,6 +111,9 @@ The camera finds the four corners of the slide as you aim. Shoot from any seat a
 Silent
 There is no shutter sound, so you can capture slides in the middle of a lecture or talk without disturbing anyone. Blurry shots are skipped automatically.
 
+Record while you capture
+Record the lecture as you capture slides. Open any slide to listen from the moment you took it, and have what was said transcribed on your device. Recording runs while the app is on screen and is part of Pro.
+
 AI summary
 Apple Intelligence reads the text on your slides and writes an overview, key points and keywords. Everything is processed on your device. AI summary requires a device that supports Apple Intelligence.
 
@@ -178,6 +184,9 @@ The camera finds the four corners of the slide as you aim. Shoot from any seat a
 Silent
 There is no shutter sound, so you can capture slides in the middle of a lecture or talk without disturbing anyone. Blurry shots are skipped automatically.
 
+Record while you capture
+Record the lecture as you capture slides. Open any slide to listen from the moment you took it, and have what was said transcribed on your device. Recording runs while the app is on screen and is part of Pro.
+
 AI summary
 Apple Intelligence reads the text on your slides and writes an overview, key points and keywords. Everything is processed on your device. AI summary requires a device that supports Apple Intelligence.
 
@@ -246,6 +255,9 @@ CatchSlide：课堂幻灯片扫描
 
 静音拍摄
 没有快门声，上课或听讲座时拍摄也不会打扰到旁人。模糊的照片会被自动跳过。
+
+边拍边录音
+拍幻灯片的同时录下课堂内容。打开任意一页，就能从拍下它的那一刻开始听，讲话内容还会在设备上转写成文字。录音在 App 处于前台时进行，属于 Pro 功能。
 
 AI 摘要
 Apple Intelligence 会阅读幻灯片上的文字，整理出概要、要点和关键词。所有处理都在设备上完成。AI 摘要需在支持 Apple Intelligence 的设备上使用。
@@ -321,6 +333,9 @@ CatchSlide：課堂投影片掃描
 靜音拍攝
 沒有快門聲，上課或聽演講時拍攝也不會打擾到旁人。模糊的照片會自動略過。
 
+邊拍邊錄音
+拍投影片的同時錄下課堂內容。打開任一頁，就能從拍下它的那一刻開始聽，講話內容還會在裝置上轉寫成文字。錄音在 App 位於前景時進行，屬於 Pro 功能。
+
 AI 摘要
 Apple Intelligence 會讀取投影片上的文字，整理出概要、重點和關鍵字。所有處理都在裝置上完成。AI 摘要需在支援 Apple Intelligence 的裝置上使用。
 
@@ -395,6 +410,9 @@ iPadでは大きな画面で撮影も復習もできます。MacとApple Vision 
 静かに撮影
 シャッター音は鳴りません。講義や発表の最中でも、周りの迷惑になりません。ブレた写真は自動でスキップします。
 
+撮りながら録音
+スライドを撮りながら講義を録音できます。スライドを開けば、その1枚を撮った瞬間から聞き直せて、話した内容はデバイス上で文字に起こされます。録音はアプリを開いている間だけ続き、Proで使えます。
+
 AI要約
 Apple Intelligenceがスライドの文字を読み、概要・要点・キーワードにまとめます。処理はすべてデバイス上で行われます。AI要約はApple Intelligence対応デバイスで利用できます。
 
@@ -465,6 +483,9 @@ CatchSlide: сканер слайдов
 Без звука
 Затвор не щёлкает, поэтому снимать слайды можно прямо во время лекции или доклада, никому не мешая. Размытые кадры пропускаются автоматически.
 
+Запись во время съёмки
+Записывайте лекцию, пока снимаете слайды. Откройте любой слайд и слушайте с того момента, когда он был снят, а сказанное расшифруется в текст прямо на устройстве. Запись идёт, пока приложение на экране, и входит в Pro.
+
 Краткий пересказ от AI
 Apple Intelligence читает текст слайдов и составляет обзор, главные мысли и ключевые слова. Всё обрабатывается на устройстве. Доступно на устройствах с поддержкой Apple Intelligence для слайдов на поддерживаемых ею языках, например на английском.
 
@@ -533,6 +554,9 @@ La cámara detecta las cuatro esquinas de la diapositiva mientras apuntas. Hazla
 
 Silenciosa
 No hay sonido de obturador, así que puedes capturar diapositivas en plena clase o conferencia sin molestar a nadie. Las fotos borrosas se omiten automáticamente.
+
+Graba mientras capturas
+Graba la clase mientras capturas las diapositivas. Abre cualquiera y escucha desde el momento en que la tomaste; lo que se dijo se transcribe en tu dispositivo. La grabación funciona con la app en pantalla y forma parte de Pro.
 
 Resumen con IA
 Apple Intelligence lee el texto de las diapositivas y redacta una visión general, las ideas clave y palabras clave. Todo se procesa en tu dispositivo. Requiere un dispositivo compatible con Apple Intelligence.
@@ -604,6 +628,9 @@ Die Kamera erkennt beim Zielen die vier Ecken der Folie. Von jedem Platz aus beg
 Lautlos
 Es gibt keinen Auslöseton. So kannst du mitten in einer Vorlesung oder einem Vortrag Folien aufnehmen, ohne jemanden zu stören. Verwackelte Aufnahmen werden automatisch übersprungen.
 
+Beim Aufnehmen mitschneiden
+Schneide die Vorlesung mit, während du Folien aufnimmst. Öffne eine Folie und höre ab dem Moment, in dem du sie aufgenommen hast; das Gesagte wird auf dem Gerät in Text umgewandelt. Die Tonaufnahme läuft, solange die App geöffnet ist, und gehört zu Pro.
+
 KI-Zusammenfassung
 Apple Intelligence liest den Folientext und erstellt einen Überblick, die wichtigsten Punkte und Schlagwörter. Alles wird auf deinem Gerät verarbeitet. Erfordert ein Gerät, das Apple Intelligence unterstützt.
 
@@ -668,6 +695,9 @@ L’appareil photo repère les quatre coins de la diapositive pendant que vous v
 
 Silencieux
 Aucun bruit d’obturateur : vous pouvez capturer des diapositives en plein cours ou en pleine conférence sans déranger personne. Les photos floues sont ignorées automatiquement.
+
+Enregistrez en capturant
+Enregistrez le cours pendant que vous capturez. Ouvrez une diapositive pour écouter à partir de l’instant où vous l’avez prise ; les paroles sont transcrites sur l’appareil. Inclus dans Pro.
 
 Résumé par IA
 Apple Intelligence lit le texte des diapositives, puis rédige une vue d’ensemble, les points clés et des mots-clés. Tout est traité sur votre appareil. Nécessite un appareil compatible avec Apple Intelligence.
@@ -737,6 +767,9 @@ La fotocamera trova i quattro angoli della slide mentre inquadri. Scatta da qual
 
 Silenziosa
 Nessun suono dell'otturatore: puoi catturare le slide durante una lezione o un intervento senza disturbare nessuno. Gli scatti sfocati vengono saltati in automatico.
+
+Registra mentre scatti
+Registra la lezione mentre scatti le diapositive. Apri una diapositiva e ascolta dal momento in cui l’hai scattata; ciò che è stato detto viene trascritto sul dispositivo. La registrazione funziona con l’app in primo piano ed è inclusa in Pro.
 
 Riassunto con IA
 Apple Intelligence legge il testo delle slide e scrive una panoramica, i punti chiave e le parole chiave. Tutto viene elaborato sul tuo dispositivo. Richiede un dispositivo che supporta Apple Intelligence.
@@ -812,6 +845,9 @@ A câmera encontra os quatro cantos do slide enquanto você aponta. Fotografe de
 Silencioso
 Sem som de obturador, você captura slides no meio de uma aula ou palestra sem incomodar ninguém. Fotos tremidas são ignoradas automaticamente.
 
+Grave enquanto captura
+Grave a aula enquanto captura os slides. Abra qualquer slide e ouça a partir do momento em que ele foi capturado; o que foi dito é transcrito no próprio aparelho. A gravação funciona com o app na tela e faz parte do Pro.
+
 Resumo com IA
 A Apple Intelligence lê o texto dos slides e escreve um panorama, os pontos principais e palavras-chave. Tudo é processado no seu aparelho. Requer um aparelho compatível com a Apple Intelligence.
 
@@ -884,6 +920,9 @@ CatchSlide: ถ่ายสไลด์เรียน
 เงียบสนิท
 ไม่มีเสียงชัตเตอร์ จึงถ่ายสไลด์ระหว่างการเรียนหรือการบรรยายได้โดยไม่รบกวนใคร ภาพที่สั่นเบลอจะถูกข้ามให้อัตโนมัติ
 
+อัดเสียงไปพร้อมกับถ่าย
+อัดเสียงการบรรยายไปพร้อมกับถ่ายสไลด์ เปิดสไลด์ไหนก็ฟังได้ตั้งแต่วินาทีที่ถ่ายสไลด์นั้น และสิ่งที่พูดจะถูกถอดเป็นข้อความบนเครื่อง การอัดเสียงทำงานขณะเปิดแอปอยู่บนหน้าจอ และเป็นส่วนหนึ่งของ Pro
+
 สรุปด้วย AI
 Apple Intelligence อ่านข้อความบนสไลด์ แล้วสรุปเป็นภาพรวม ประเด็นสำคัญ และคีย์เวิร์ด ประมวลผลในเครื่องทั้งหมด ใช้ได้บนอุปกรณ์ที่รองรับ Apple Intelligence กับสไลด์ในภาษาที่ Apple Intelligence รองรับ เช่น ภาษาอังกฤษ
 
@@ -953,6 +992,9 @@ Camera tự tìm bốn góc của slide ngay khi bạn ngắm. Ngồi ở đâu 
 Hoàn toàn im lặng
 Không có tiếng màn trập, nên bạn chụp slide giữa buổi học hay buổi nói chuyện mà không làm phiền ai. Ảnh bị nhòe sẽ tự động bị bỏ qua.
 
+Vừa chụp vừa ghi âm
+Ghi âm bài giảng trong lúc chụp slide. Mở bất kỳ slide nào để nghe từ đúng thời điểm bạn chụp nó, và lời giảng được chuyển thành văn bản ngay trên thiết bị. Ghi âm hoạt động khi ứng dụng đang mở trên màn hình và thuộc gói Pro.
+
 Tóm tắt bằng AI
 Apple Intelligence đọc chữ trên slide rồi viết tổng quan, ý chính và từ khóa. Mọi xử lý diễn ra ngay trên máy. Cần thiết bị hỗ trợ Apple Intelligence.
 
@@ -1019,6 +1061,9 @@ Fotoaparát najde čtyři rohy slajdu už při zaměřování. Foť odkudkoli, C
 
 Potichu
 Žádný zvuk spouště, takže slajdy můžeš fotit i uprostřed přednášky nebo prezentace a nikoho nerušíš. Rozmazané snímky se automaticky přeskočí.
+
+Nahrávejte při focení
+Při focení slajdů si přednášku rovnou nahrajte. Otevřete kterýkoli slajd a poslouchejte od chvíle, kdy jste ho vyfotili; řečené slovo se v zařízení přepíše do textu. Nahrávání běží, dokud je aplikace na obrazovce, a je součástí Pro.
 
 Shrnutí pomocí AI
 Apple Intelligence přečte text ze slajdů a sepíše přehled, hlavní body a klíčová slova. Vše se zpracuje v zařízení. Funguje na zařízeních s podporou Apple Intelligence u slajdů v jazycích, které Apple Intelligence podporuje, například v angličtině.
@@ -1088,6 +1133,9 @@ Kameraet finder slidens fire hjørner, mens du sigter. Tag billedet fra en hvilk
 
 Lydløs
 Der er ingen lukkerlyd, så du kan tage billeder af slides midt i en forelæsning eller et foredrag uden at forstyrre nogen. Slørede billeder springes automatisk over.
+
+Optag, mens du tager billeder
+Optag forelæsningen, mens du tager billeder af slides. Åbn et slide, og lyt fra det øjeblik, du tog det; det, der blev sagt, bliver skrevet ud som tekst på enheden. Optagelsen kører, mens appen er på skærmen, og er en del af Pro.
 
 Opsummering med AI
 Apple Intelligence læser teksten på dine slides og skriver et overblik, de vigtigste pointer og nøgleord. Alt behandles på din enhed. Kræver en enhed, der understøtter Apple Intelligence.
@@ -1163,6 +1211,9 @@ CatchSlide: Σάρωση διαφανειών
 Αθόρυβο
 Δεν ακούγεται ήχος κλείστρου, οπότε μπορείτε να φωτογραφίζετε διαφάνειες μέσα στη διάλεξη ή την ομιλία χωρίς να ενοχλείτε κανέναν. Οι θολές λήψεις παραλείπονται αυτόματα.
 
+Ηχογράφηση κατά τη λήψη
+Ηχογραφήστε τη διάλεξη ενώ τραβάτε τις διαφάνειες. Ανοίξτε μια διαφάνεια και ακούστε από τη στιγμή που την τραβήξατε· όσα ειπώθηκαν μεταγράφονται σε κείμενο στη συσκευή. Η ηχογράφηση λειτουργεί όσο η εφαρμογή είναι στην οθόνη και περιλαμβάνεται στο Pro.
+
 Σύνοψη με AI
 Το Apple Intelligence διαβάζει το κείμενο των διαφανειών και γράφει μια επισκόπηση, τα βασικά σημεία και λέξεις-κλειδιά. Όλα γίνονται στη συσκευή. Διατίθεται σε συσκευές που υποστηρίζουν το Apple Intelligence, για διαφάνειες σε γλώσσες που υποστηρίζει, όπως τα αγγλικά.
 
@@ -1237,6 +1288,9 @@ Kamera löytää kalvon neljä kulmaa jo tähdätessäsi. Kuvaa miltä paikalta 
 Äänetön
 Suljinääntä ei ole, joten voit kuvata kalvoja luennon tai esityksen aikana häiritsemättä ketään. Epätarkat kuvat ohitetaan automaattisesti.
 
+Äänitä kuvatessasi
+Äänitä luento samalla kun kuvaat kalvoja. Avaa mikä tahansa kalvo ja kuuntele siitä hetkestä, jolloin kuvasit sen; puhe kirjoitetaan tekstiksi laitteessa. Äänitys toimii, kun appi on näytöllä, ja kuuluu Pro-tasoon.
+
 Tekoälytiivistelmä
 Apple Intelligence lukee kalvojen tekstin ja kirjoittaa yleiskuvan, pääkohdat ja avainsanat. Kaikki käsitellään laitteella. Toimii Apple Intelligencea tukevissa laitteissa, kun kalvojen kieli on sen tukema, kuten englanti.
 
@@ -1309,6 +1363,9 @@ Kamera menemukan keempat sudut slide secara langsung saat Anda membidik. Dari ba
 Senyap
 Tanpa suara rana, jadi Anda bisa memotret slide di tengah kuliah atau seminar tanpa mengganggu siapa pun. Foto yang buram dilewati secara otomatis.
 
+Rekam sambil memotret
+Rekam kuliah sambil memotret slide. Buka slide mana pun untuk mendengarkan dari saat slide itu dipotret, dan ucapan ditranskripsikan menjadi teks di perangkat. Perekaman berjalan selama aplikasi terbuka di layar dan termasuk dalam Pro.
+
 Ringkasan AI
 Apple Intelligence membaca teks slide, lalu menulis gambaran umum, poin penting, dan kata kunci. Semua diproses di perangkat. Tersedia di perangkat yang mendukung Apple Intelligence untuk slide dalam bahasa yang didukungnya, seperti bahasa Inggris.
 
@@ -1379,6 +1436,9 @@ Kameraet finner de fire hjørnene på lysbildet mens du sikter. Ta bildet fra hv
 
 Lydløst
 Det er ingen lukkerlyd, så du kan ta bilder av lysbilder midt i en forelesning eller et foredrag uten å forstyrre noen. Uskarpe bilder hoppes over automatisk.
+
+Ta opp mens du fotograferer
+Ta opp forelesningen mens du tar bilde av lysbildene. Åpne et lysbilde og lytt fra øyeblikket du tok det; det som ble sagt, skrives ut som tekst på enheten. Opptaket går mens appen er på skjermen, og er en del av Pro.
 
 Oppsummering med KI
 Apple Intelligence leser teksten på lysbildene og skriver en oversikt, hovedpunkter og stikkord. Alt behandles på enheten din. Krever en enhet som støtter Apple Intelligence.
@@ -1454,6 +1514,9 @@ De camera vindt de vier hoeken van de dia terwijl je richt. Fotografeer vanaf el
 Geruisloos
 Geen sluitergeluid, dus je kunt midden in een college of presentatie dia's vastleggen zonder iemand te storen. Wazige opnamen worden automatisch overgeslagen.
 
+Opnemen tijdens het vastleggen
+Neem het college op terwijl je dia’s vastlegt. Open een dia en luister vanaf het moment waarop je hem maakte; wat er gezegd is, wordt op het apparaat omgezet in tekst. Opnemen werkt zolang de app in beeld is en hoort bij Pro.
+
 Samenvatting met AI
 Apple Intelligence leest de tekst op de dia's en schrijft een overzicht, de belangrijkste punten en trefwoorden. Alles wordt op je apparaat verwerkt. Vereist een apparaat dat Apple Intelligence ondersteunt.
 
@@ -1524,6 +1587,9 @@ Aparat wykrywa cztery rogi slajdu już podczas celowania. Fotografuj z dowolnego
 Bez dźwięku
 Aparat nie wydaje dźwięku migawki, więc możesz fotografować slajdy w trakcie wykładu lub prezentacji, nikomu nie przeszkadzając. Nieostre zdjęcia są pomijane automatycznie.
 
+Nagrywaj podczas robienia zdjęć
+Nagrywaj wykład, gdy fotografujesz slajdy. Otwórz dowolny slajd i słuchaj od chwili, w której został sfotografowany; wypowiedzi są zamieniane na tekst na urządzeniu. Nagrywanie działa, gdy aplikacja jest na ekranie, i jest częścią Pro.
+
 Podsumowanie AI
 Apple Intelligence czyta tekst ze slajdów i tworzy przegląd, najważniejsze punkty oraz słowa kluczowe. Wszystko dzieje się na urządzeniu. Działa na urządzeniach z obsługą Apple Intelligence, dla slajdów w obsługiwanych przez nią językach, np. po angielsku.
 
@@ -1592,6 +1658,9 @@ Kameran hittar slidens fyra hörn medan du siktar. Fota från vilken plats som h
 
 Ljudlöst
 Det finns inget slutarljud, så du kan fota slides mitt under en föreläsning eller ett föredrag utan att störa någon. Suddiga bilder hoppas över automatiskt.
+
+Spela in medan du fotar
+Spela in föreläsningen medan du fotar slides. Öppna en slide och lyssna från ögonblicket då du tog den; det som sades skrivs ut som text på enheten. Inspelningen pågår medan appen är på skärmen och ingår i Pro.
 
 Sammanfattning med AI
 Apple Intelligence läser texten på dina slides och skriver en översikt, huvudpunkter och nyckelord. Allt bearbetas på enheten. Kräver en enhet som stöder Apple Intelligence.
@@ -1666,6 +1735,9 @@ Kamera, siz nişan alırken slaytın dört köşesini bulur. Hangi sıradan çek
 
 Sessiz
 Deklanşör sesi yok. Böylece ders ya da konuşma sırasında kimseyi rahatsız etmeden slayt çekebilirsiniz. Bulanık çekimler otomatik olarak atlanır.
+
+Çekerken kaydedin
+Slaytları çekerken dersi de kaydedin. Herhangi bir slaytı açıp onu çektiğiniz andan itibaren dinleyin; söylenenler aygıtta yazıya dökülür. Kayıt, uygulama ekrandayken sürer ve Pro’ya dahildir.
 
 Yapay zekâ ile özet
 Apple Intelligence slayt metinlerini okuyup genel bakış, ana noktalar ve anahtar kelimeler yazar. Her şey cihazınızda işlenir. Apple Intelligence destekleyen bir cihaz gerekir.

@@ -266,14 +266,18 @@ struct PresentationNotesView: View {
                 transcriptBadge(recording)
             }
 
-            if playback.recordingID == recording.id {
-                Slider(
-                    value: Binding(get: { playback.currentTime }, set: { playback.seek(to: $0) }),
-                    in: 0...max(playback.duration, 1)
-                )
-                .accessibilityLabel("재생 위치")
-                .accessibilityValue("\(playback.currentTime.clockText) / \(recording.duration.clockText)")
-            }
+            // 틀기 전에도 늘 보인다 — 끌면 그 녹음을 불러와 그 자리로 간다.
+            Slider(
+                value: Binding(
+                    get: { playback.recordingID == recording.id ? playback.currentTime : 0 },
+                    set: { time in
+                        playback.load(recording, url: store.audioURL(recording.file))
+                        playback.seek(to: time)
+                    }),
+                in: 0...max(recording.duration, 1)
+            )
+            .accessibilityLabel("재생 위치")
+            .accessibilityValue("\(playback.currentTime.clockText) / \(recording.duration.clockText)")
 
             if transcribingID == recording.id {
                 if let transcribeProgress {

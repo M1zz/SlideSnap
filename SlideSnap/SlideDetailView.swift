@@ -325,6 +325,19 @@ struct SlideDetailView: View {
                 }
                 .font(.title3)
 
+                // 어디쯤 듣고 있는지 보이고, 끌어서 옮긴다. 틀기 전에는 이 장표를 찍던 자리에 서 있다.
+                Slider(
+                    value: Binding(
+                        get: { playback.recordingID == recording.id ? playback.currentTime : range.lowerBound },
+                        set: { time in
+                            playback.load(recording, url: store.audioURL(recording.file))
+                            playback.seek(to: time)
+                        }),
+                    in: 0...max(recording.duration, 1)
+                )
+                .accessibilityLabel("재생 위치")
+                .accessibilityValue("\(playback.currentTime.clockText) / \(recording.duration.clockText)")
+
                 if let spoken = presentation.transcriptText(for: slide) {
                     Button {
                         withAnimation(.easeInOut(duration: 0.2)) { showTranscript.toggle() }

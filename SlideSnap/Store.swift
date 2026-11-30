@@ -140,6 +140,31 @@ final class Store: ObservableObject {
         for recording in presentation.allRecordings { deleteFiles(of: recording) }
     }
 
+    // MARK: - 예시 발표
+
+    /// 첫 안내에서 해 본 장표를 담아 둔 발표의 id. 이 기기에만 적는다.
+    /// 예시는 사용자가 찍은 것이 아니다 — 이어 찍기 · 무료 발표 한도 · 사용 기록에서 뺀다(→ `ownPresentations`).
+    private static let sampleKey = "samplePresentationID"
+
+    private var sampleID: UUID? {
+        UserDefaults.standard.string(forKey: Self.sampleKey).flatMap(UUID.init)
+    }
+
+    /// 예시 발표를 뺀, 사용자가 직접 담은 발표들.
+    var ownPresentations: [Presentation] {
+        guard let sampleID else { return presentations }
+        return presentations.filter { $0.id != sampleID }
+    }
+
+    /// 안내에서 해 본 장표 한 장으로 예시 발표를 만든다. 열어 보고, 찾고, 내보내 볼 것이 첫날부터 남는다.
+    func addSample(title: String, image: UIImage, quad: Quad?) async {
+        let presentation = beginDraftPresentation(title: title)
+        UserDefaults.standard.set(presentation.id.uuidString, forKey: Self.sampleKey)
+        if await addSlide(image: image, to: presentation.id, detectedQuad: quad) == nil {
+            discardDraft(presentation.id)
+        }
+    }
+
     func renamePresentation(_ id: UUID, to title: String) {
         guard let index = presentations.firstIndex(where: { $0.id == id }) else { return }
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)

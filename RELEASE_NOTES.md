@@ -3,6 +3,176 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.49.1
+
+### 앱스토어 (한국어)
+
+처음 해 본 장표가 예시 발표로 남아요
+찍어 둔 강의 사진으로 바로 시작할 수 있어요
+녹음을 들을 때 막대를 끌어 위치를 옮겨요
+큰 글자에서도 발표 제목이 잘리지 않아요
+
+### App Store (English)
+
+Your practice slide stays as a sample
+Start with photos you already have
+Drag the bar to move through a recording
+Titles fit even with larger text
+
+### App Store (en-GB)
+
+Your practice slide stays as a sample
+Start with photos you already have
+Drag the bar to move through a recording
+Titles fit even with larger text
+
+### App Store (zh-Hans)
+
+初次试拍的幻灯片会留作示例
+可以直接用已拍的课堂照片开始
+听录音时可拖动进度条调整位置
+使用大字体时演示标题不再被截断
+
+### App Store (zh-Hant)
+
+初次試拍的投影片會留作範例
+可以直接用已拍的課堂照片開始
+聽錄音時可拖動進度列調整位置
+使用大字體時簡報標題不再被截斷
+
+### App Store (Japanese)
+
+最初に試したスライドがサンプルとして残ります
+撮ってある講義の写真からすぐ始められます
+録音はバーをドラッグして位置を動かせます
+文字を大きくしてもタイトルが切れません
+
+### App Store (Russian)
+
+Первый пробный слайд остаётся как пример
+Начните сразу с уже снятых фото лекций
+Перемещайтесь по записи, двигая ползунок
+Названия видны и при крупном шрифте
+
+### App Store (Spanish)
+
+Tu primera prueba queda como ejemplo
+Empieza con las fotos que ya tienes
+Arrastra la barra para mover el audio
+Títulos completos con texto grande
+
+### App Store (German)
+
+Die erste Probefolie bleibt als Beispiel
+Starte direkt mit vorhandenen Fotos
+Regler ziehen und in Aufnahmen springen
+Titel passen auch bei großer Schrift
+
+### App Store (French)
+
+Votre premier essai reste comme exemple
+Commencez avec vos photos déjà prises
+Déplacez-vous dans l’audio avec la barre
+Titres entiers même en grand texte
+
+### App Store (Italian)
+
+La prima prova resta come esempio
+Inizia subito con le foto che hai già
+Trascina la barra per scorrere l’audio
+Titoli non più tagliati con testo grande
+
+### App Store (pt-BR)
+
+Seu primeiro teste fica como exemplo
+Comece com as fotos que você já tem
+Arraste a barra para avançar na gravação
+Títulos inteiros mesmo com texto grande
+
+### App Store (Thai)
+
+สไลด์ที่ลองถ่ายจะเก็บไว้เป็นตัวอย่าง
+เริ่มได้ทันทีด้วยรูปที่ถ่ายไว้แล้ว
+ลากแถบเพื่อเลื่อนตำแหน่งเสียงที่อัด
+ชื่องานไม่ถูกตัดเมื่อใช้ตัวอักษรใหญ่
+
+### App Store (Vietnamese)
+
+Slide chụp thử đầu tiên được giữ làm mẫu
+Bắt đầu ngay với ảnh bạn đã chụp sẵn
+Kéo thanh để tua khi nghe bản ghi âm
+Tiêu đề không bị cắt khi dùng chữ lớn
+
+### App Store (Czech)
+
+První zkušební slajd zůstane jako ukázka
+Začněte rovnou s fotkami, které už máte
+Tažením posuvníku procházejte nahrávku
+Názvy se při velkém písmu už neořezávají
+
+### App Store (Danish)
+
+Første prøveslide gemmes som eksempel
+Start med billeder, du allerede har
+Træk i bjælken for at spole i lyden
+Titler vises helt, også med stor tekst
+
+### App Store (Greek)
+
+Η πρώτη δοκιμή μένει ως δείγμα
+Ξεκινήστε με φωτογραφίες που έχετε ήδη
+Σύρετε την μπάρα για μετακίνηση στον ήχο
+Οι τίτλοι δεν κόβονται με μεγάλο κείμενο
+
+### App Store (Finnish)
+
+Ensimmäinen kokeilukalvo jää esimerkiksi
+Aloita heti jo ottamillasi kuvilla
+Siirry äänitteessä vetämällä palkkia
+Otsikot eivät katkea suurella tekstillä
+
+### App Store (Indonesian)
+
+Slide percobaan tersimpan sebagai contoh
+Mulai dengan foto yang sudah ada
+Geser bilah untuk menjelajah rekaman
+Judul tetap utuh saat teks besar
+
+### App Store (Norwegian)
+
+Første prøvelysbilde blir som eksempel
+Start med bilder du allerede har tatt
+Dra i linjen for å spole i et opptak
+Titler kuttes ikke lenger med stor tekst
+
+### App Store (Dutch)
+
+Je eerste proefdia blijft als voorbeeld
+Begin direct met foto’s die je al hebt
+Sleep de balk om door een opname te gaan
+Titels passen ook bij grote tekst
+
+### App Store (Polish)
+
+Próbny slajd zostaje jako przykład
+Zacznij od zdjęć, które już masz
+Przeciągnij suwak, by przewinąć nagranie
+Tytuły nie są ucinane przy dużym tekście
+
+### App Store (Swedish)
+
+Din första testbild sparas som exempel
+Börja direkt med bilder du redan tagit
+Dra i reglaget för att spola i ljudet
+Titlar kapas inte längre med stor text
+
+### App Store (Turkish)
+
+İlk deneme slaytınız örnek olarak kalır
+Elinizdeki fotoğraflarla hemen başlayın
+Kayıtta ilerlemek için çubuğu sürükleyin
+Büyük metinde başlıklar artık kesilmiyor
+
 ## 1.0.16
 
 ### 앱스토어 (한국어)

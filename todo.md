@@ -1,5 +1,15 @@
 # SlideSnap TODO
 
+## 첫날 고치기 (2026-12-01) — 허브 기록: 설치 2,808대 중 66%가 한 번 열고 끝, 다시 연 기기도 22%만 장표가 있었다
+- [x] 촬영 기록: 카메라로 찍고 나오면 `capture` 이벤트, 찍거나 가져온 직후 설치 스냅샷을 바로 보낸다(`UsageLog`). 전에는 앱을 열 때만 보내 한 번 연 사람이 늘 0장이었다
+- [x] 안내에서 해 본 장표를 '예시 발표'로 남긴다(`Store.addSample`). 이어 찍기 · 무료 발표 한도 · 사용 기록에서는 뺀다(`ownPresentations`)
+- [x] 안내 마지막 장: 잠금 화면 · 제어 센터 · 위젯 알림 + '지금 찍기' / '찍어 둔 사진 가져오기'
+- [x] 빈 화면에 '장표 찍기' · '사진에서 가져오기' 단추
+- [x] 녹음 듣기에 재생 막대(장표 화면 · 발표 노트 모두 늘 보인다)
+- [x] 스토어 설명 24개 언어에 녹음 문단, `AUTO_RELEASE=off` 걷어냄(무료 전환이 끝났다)
+- [ ] 실기기: 앱을 지웠다 깔아 안내 4장 → 예시 발표가 남는지, '찍어 둔 사진 가져오기' 가 사진 고르기를 여는지 (시뮬레이터는 다른 앱 알림창에 가려 마지막 장 배치만 봤다)
+- [ ] 2주 뒤(12/15쯤) 허브에서 `capture` 기기 수 · 첫날 장표 있는 비율 보기
+
 ## 페이월 기록이 허브에 하나도 없던 것 (2026-11-25)
 - [x] 원인: 페이월은 `LeeoAnalyticsCenter.track(.paywallShown)` 을 부르는데, Spec 에 `analytics` 가 없고 `register` 도 안 해서 LeeoKit 기본 기록처(`LeeoNoopAnalytics`)가 전부 버렸다
 - [x] `SlideSnapSpec.analytics = LeeoUsageAnalytics(spec:)`, 앱 init 에서 `LeeoAnalyticsCenter.register(SlideSnapSpec.self)` — 사용 통계와 같은 길
