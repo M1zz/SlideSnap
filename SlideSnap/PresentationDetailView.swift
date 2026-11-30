@@ -112,6 +112,7 @@ struct PresentationDetailView: View {
     @State private var retakeTarget: RetakeTarget?
     @State private var showingStudy = false
     @State private var showingNotes = false
+    @State private var showingDuplicates = false
     @State private var isExporting = false
     @State private var exportError: String?
     @State private var shareBundle: ShareBundle?
@@ -186,6 +187,9 @@ struct PresentationDetailView: View {
                 saveBundle = nil
             }
             .ignoresSafeArea()
+        }
+        .sheet(isPresented: $showingDuplicates) {
+            DuplicateSlidesView(presentationID: presentationID)
         }
         .sheet(isPresented: $showingNotes) {
             PresentationNotesView(presentationID: presentationID)
@@ -371,6 +375,13 @@ struct PresentationDetailView: View {
                             enterSelection()
                         } label: {
                             Label("선택", systemImage: "checkmark.circle")
+                        }
+                        if (presentation?.slides.count ?? 0) >= 2 {
+                            Button {
+                                showingDuplicates = true
+                            } label: {
+                                Label("겹친 장표 정리", systemImage: "rectangle.on.rectangle.slash")
+                            }
                         }
                     }
                 } label: {
