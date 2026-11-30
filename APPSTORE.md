@@ -64,7 +64,7 @@ Apple Intelligence가 장표 글자를 읽고 개요, 핵심 내용, 키워드�
 
 ### 키워드
 
-요약,원근보정,교안,판서,칠판,캡처,복습,세미나,PPT,인강,OCR,학회,필기,PDF,수업,대학생,스터디,컨퍼런스,무음카메라,문자인식,시험공부,노트
+요약,칠판,복습,세미나,암기카드,플래시카드,무음,대학교,텍스트추출,글자인식,화이트보드,무음셔터,무음찰칵,원근보정,교안,판서
 
 ### 마케팅 URL
 
@@ -138,7 +138,7 @@ Privacy Policy: https://m1zz.github.io/SlideSnap/en/privacy.html
 
 ### 키워드
 
-summary,ai,notes,perspective,seminar,whiteboard,ppt,ocr,pdf,class,conference,study,exam,college,deck
+summary,perspective,seminar,revision,cram,midterm,recap
 
 ### 마케팅 URL
 
@@ -277,7 +277,7 @@ CatchSlide Plus 和 Pro 订阅均为自动续期订阅。费用从你的 Apple �
 
 ### 키워드
 
-PPT,课件,板书,摘要,透视矫正,讲座,研讨会,会议,OCR,PDF,笔记,上课,大学生,复习,文字识别,白板,讲义,梯形校正,听课,考试复习,无声拍照,演讲,期末,网课,学习,资料
+板书,课件,摘要,讲座,讲义,静音相机,课件ppt,无声相机,投影,梯形校正,无声拍照,研讨会,透视矫正
 
 ### 마케팅 URL
 
@@ -425,7 +425,7 @@ CatchSlide PlusとProのサブスクリプションは自動更新です。期�
 
 ### 키워드
 
-要約,台形補正,ゼミ,セミナー,板書,OCR,PDF,ノート,授業,大学生,学会,資料,講演,勉強,復習,文字認識,レジュメ,試験対策,無音,プレゼン,パワポ,ホワイトボード,期末
+台形補正,板書,ゼミ,セミナー,大学生,学会,復習,無音,ホワイトボード,資料整理,黒板,板書写真,黒板写真,資料撮影,ドキュメント撮影,プレゼン資料,写真整理
 
 ### 마케팅 URL
 
