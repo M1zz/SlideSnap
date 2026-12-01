@@ -67,7 +67,7 @@ Apple Intelligence가 장표 글자를 읽고 개요, 핵심 내용, 키워드�
 
 ### 키워드
 
-요약,칠판,복습,세미나,암기카드,플래시카드,무음,대학교,텍스트추출,글자인식,화이트보드,무음셔터,무음찰칵,원근보정,교안,판서
+요약,칠판,복습,세미나,암기카드,플래시카드,무음,대학교,텍스트추출,글자인식,화이트보드,무음셔터,무음찰칵,원근보정,교안,판서,PDF,OCR,녹음,필기,시험공부,PPT,문서스캔,대학생
 
 ### 마케팅 URL
 
@@ -144,7 +144,7 @@ Privacy Policy: https://m1zz.github.io/SlideSnap/en/privacy.html
 
 ### 키워드
 
-summary,perspective,seminar,revision,cram,midterm,recap
+summary,seminar,revision,cram,midterm,ocr,pdf,ai,notes,whiteboard,study,exam,college,ppt,silent
 
 ### 마케팅 URL
 
@@ -289,7 +289,7 @@ CatchSlide Plus 和 Pro 订阅均为自动续期订阅。费用从你的 Apple �
 
 ### 키워드
 
-板书,课件,摘要,讲座,讲义,静音相机,课件ppt,无声相机,投影,梯形校正,无声拍照,研讨会,透视矫正
+板书,课件,摘要,讲座,讲义,静音相机,课件ppt,无声相机,投影,梯形校正,无声拍照,研讨会,透视矫正,PDF,OCR,文字识别,笔记,复习,考试,大学生,白板,录音,期末,备考,演讲,文档
 
 ### 마케팅 URL
 
@@ -366,7 +366,7 @@ CatchSlide Plus 與 Pro 訂閱皆為自動續訂訂閱。費用會從你的 Appl
 
 ### 키워드
 
-PPT,課件,板書,摘要,透視校正,講座,研討會,會議,OCR,PDF,筆記,上課,大學生,複習,文字辨識,白板,講義,聽課,考試複習,靜音拍照,簡報,演講,期末考,學習,資料,文件
+PPT,課件,板書,摘要,透視校正,講座,研討會,會議,OCR,PDF,筆記,上課,大學生,複習,文字辨識,白板,講義,聽課,考試複習,靜音拍照,簡報,演講,期末考,學習,資料,文件,錄音,期中
 
 ### 마케팅 URL
 
@@ -443,7 +443,7 @@ CatchSlide PlusとProのサブスクリプションは自動更新です。期�
 
 ### 키워드
 
-台形補正,板書,ゼミ,セミナー,大学生,学会,復習,無音,ホワイトボード,資料整理,黒板,板書写真,黒板写真,資料撮影,ドキュメント撮影,プレゼン資料,写真整理
+台形補正,板書,ゼミ,セミナー,大学生,学会,復習,無音,ホワイトボード,資料整理,黒板,板書写真,黒板写真,資料撮影,ドキュメント撮影,プレゼン資料,写真整理,PDF,OCR,文字認識,録音
 
 ### 마케팅 URL
 
@@ -516,7 +516,7 @@ CatchSlide Plus и Pro — подписки с автопродлением. О�
 
 ### 키워드
 
-лекция,конспект,доска,презентация,OCR,PDF,семинар,студент,учёба,пересказ,ИИ,сессия,экзамен
+лекция,конспект,доска,презентация,OCR,PDF,семинар,студент,учёба,пересказ,ИИ,сессия,экзамен,вуз,PPT
 
 ### 마케팅 URL
 https://m1zz.github.io/SlideSnap/ru/
@@ -588,7 +588,7 @@ Política de privacidad: https://m1zz.github.io/SlideSnap/es/privacy.html
 
 ### 키워드
 
-diapositivas,resumen,ia,ppt,ocr,pdf,apuntes,universidad,pizarra,perspectiva,estudiar,examen
+diapositivas,resumen,ia,ppt,ocr,pdf,apuntes,universidad,pizarra,perspectiva,estudiar,examen,aula
 
 ### 마케팅 URL
 
@@ -801,7 +801,7 @@ Informativa sulla privacy: https://m1zz.github.io/SlideSnap/it/privacy.html
 
 ### 키워드
 
-riassunto,ia,lezione,università,appunti,ocr,pdf,lavagna,diapositive,esame,studio,presentazione
+riassunto,ia,lezione,università,appunti,ocr,pdf,lavagna,diapositive,esame,studio,presentazione,ppt
 
 ### 마케팅 URL
 
@@ -953,7 +953,7 @@ CatchSlide Plus และ Pro เป็นการสมัครสมาช�
 
 ### 키워드
 
-ปรับภาพ,สรุปเนื้อหา,ห้องเรียน,สัมมนา,มหาวิทยาลัย,นักศึกษา,จดโน้ต,pdf,ocr,กระดาน,สแกนเอกสาร,สอบ
+ปรับภาพ,สรุปเนื้อหา,ห้องเรียน,สัมมนา,มหาวิทยาลัย,นักศึกษา,จดโน้ต,pdf,ocr,กระดาน,สแกนเอกสาร,สอบ,ppt
 
 ### 마케팅 URL
 https://m1zz.github.io/SlideSnap/th/
@@ -1025,7 +1025,7 @@ Chính sách quyền riêng tư: https://m1zz.github.io/SlideSnap/vi/privacy.htm
 
 ### 키워드
 
-bài giảng,tóm tắt,nắn thẳng,bảng,ghi chú,hội thảo,sinh viên,đại học,ôn thi,ocr,thuyết trình,học tập
+bài giảng,tóm tắt,bảng,ghi chú,hội thảo,sinh viên,đại học,ôn thi,ocr,thuyết trình,học tập,ppt,ai
 
 ### 마케팅 URL
 https://m1zz.github.io/SlideSnap/vi/
@@ -1095,7 +1095,7 @@ Zásady ochrany osobních údajů: https://m1zz.github.io/SlideSnap/cs/privacy.h
 
 ### 키워드
 
-přednáška,poznámky,tabule,prezentace,OCR,PDF,seminář,student,studium,shrnutí,AI,zkouška,škola
+přednáška,poznámky,tabule,prezentace,OCR,PDF,seminář,student,studium,shrnutí,AI,zkouška,škola,ppt
 
 ### 마케팅 URL
 https://m1zz.github.io/SlideSnap/cs/
@@ -1167,7 +1167,7 @@ Privatlivspolitik: https://m1zz.github.io/SlideSnap/da/privacy.html
 
 ### 키워드
 
-opsummering,forelæsning,tavle,seminar,noter,ocr,pdf,studie,pensum,eksamen,præsentation,ai
+opsummering,forelæsning,tavle,seminar,noter,ocr,pdf,studie,pensum,eksamen,præsentation,ai,ppt,uni
 
 ### 마케팅 URL
 
@@ -1396,7 +1396,7 @@ Kebijakan Privasi: https://m1zz.github.io/SlideSnap/id/privacy.html
 
 ### 키워드
 
-ringkasan,materi,catatan,papantulis,mahasiswa,ocr,dokumen,ujian,perspektif,presentasi,seminar
+ringkasan,materi,catatan,papantulis,mahasiswa,ocr,dokumen,ujian,perspektif,presentasi,seminar,ai
 
 ### 마케팅 URL
 https://m1zz.github.io/SlideSnap/id/
@@ -1470,7 +1470,7 @@ Personvernerklæring: https://m1zz.github.io/SlideSnap/nb/privacy.html
 
 ### 키워드
 
-oppsummering,forelesning,tavle,seminar,notater,ocr,pdf,student,pensum,eksamen,presentasjon,ki
+oppsummering,forelesning,tavle,seminar,notater,ocr,pdf,student,pensum,eksamen,presentasjon,ki,ppt
 
 ### 마케팅 URL
 
@@ -1547,7 +1547,7 @@ Privacybeleid: https://m1zz.github.io/SlideSnap/nl/privacy.html
 
 ### 키워드
 
-samenvatting,college,les,presentatie,whiteboard,ocr,pdf,notities,studie,bord,tentamen,ai
+samenvatting,college,les,presentatie,whiteboard,ocr,pdf,notities,studie,bord,tentamen,ai,ppt,uni
 
 ### 마케팅 URL
 
