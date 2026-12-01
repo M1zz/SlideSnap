@@ -119,7 +119,7 @@ enum PPTXExporter {
     // MARK: - 이미지 정보
 
     /// 파일 시그니처로 형식을 판별해 ppt/media 에 쓸 확장자를 돌려준다.
-    private static func imageExtension(of data: Data) -> String? {
+    static func imageExtension(of data: Data) -> String? {
         let bytes = [UInt8](data.prefix(8))
         if bytes.starts(with: [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]) { return "png" }
         if bytes.starts(with: [0xFF, 0xD8, 0xFF]) { return "jpeg" }
@@ -127,7 +127,7 @@ enum PPTXExporter {
     }
 
     /// 화면에 보이는 방향 기준 픽셀 크기. EXIF 방향이 90°/270° 회전(5~8)이면 가로·세로를 바꾼다.
-    private static func displayPixelSize(of data: Data) -> (width: Double, height: Double)? {
+    static func displayPixelSize(of data: Data) -> (width: Double, height: Double)? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [String: Any],
               let w = (props[kCGImagePropertyPixelWidth as String] as? NSNumber)?.doubleValue,

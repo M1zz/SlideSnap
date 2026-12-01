@@ -47,7 +47,7 @@ enum ProFeature: String, CaseIterable, Identifiable {
     case recording
     /// 기기 안 Apple 언어 모델로 발표 요약
     case summary
-    /// PowerPoint · Markdown 내보내기
+    /// PowerPoint · Keynote · Markdown 내보내기
     case notesExport
     // iCloud 동기화는 모두에게 무료다 — iPhone 으로 찍고 iPad · Mac · Vision Pro 에서 공부하는 길이라 막지 않는다.
 

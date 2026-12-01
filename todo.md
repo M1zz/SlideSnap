@@ -1,5 +1,16 @@
 # SlideSnap TODO
 
+## Keynote(.key)로 내보내기 (2026-12-01)
+- [x] 발표 화면 ⋯ 메뉴 · 선택 모드 공유 메뉴 · '파일 · 클라우드에 저장'의 "PowerPoint로 내보내기 (Keynote)" 한 줄을 "PowerPoint로 내보내기"(.pptx) · "Keynote로 내보내기"(.key) 두 줄로. 잠금은 그대로 Pro(`ProFeature.notesExport`)
+- [x] `KeynoteExporter.swift` — .key 는 비공개 형식이라 Keynote 14.5 로 만든 한 장짜리 발표(`KeynoteTemplate.plist`)를 틀로 삼아 장표를 복제한다. 16:9 검은 바탕 · 그림 가운데 맞춤 · 메모와 받아쓴 말은 발표자 노트(PowerPoint 와 같다). 틀은 `scripts/make_keynote_template.py 틀.key` 로 다시 만든다
+- [x] 내용이 같은 그림이 두 장표에 있으면 그림 파일 하나를 같이 쓴다 — 같은 SHA-1 의 그림 항목이 둘이면 Keynote 가 열다가 죽는다(시험 중 확인)
+- [x] 맥에서 확인: Keynote 16.0(Creator Studio)에서 1 · 7 · 40 · 120장 열림, 발표자 노트(여러 문단 · 이모지) · 그림 자리 맞음, 고쳐서 저장 → 다시 열기 됨. Keynote 14.5 에서 1 · 5장 열림 · 이미지로 내보낸 모습 확인(세로 · PNG · EXIF 회전 포함)
+- [x] 새 문구 3개 24개 언어 · iOS 시뮬레이터 · Mac Catalyst(서명 없이) · visionOS 시뮬레이터 빌드 통과
+- [ ] 실기기: 앱에서 Keynote 로 내보내기 → 공유 시트에서 Keynote 로 열기 / 파일에 저장 뒤 열기. iPhone · iPad 의 Keynote 에서는 아직 못 열어 봤다(맥에서만 확인)
+- [ ] Keynote 14.5 로 5장 넘는 발표 · 14 보다 오래된 Keynote 에서 열리는지 — 못 봤다. 틀을 14.5 로 만들어서 그보다 오래된 Keynote 는 "새 버전이 필요하다"고 할 수 있다
+- [ ] 페이월 비교표 · 기능 그림("PowerPoint · Markdown 내보내기"), 스토어 글 · 웹사이트 · 인앱 상품 설명에는 Keynote 를 아직 안 넣었다. 릴리즈 노트에도 넣기
+- ⚠️ Keynote 가 파일 형식을 바꾸면 새 Keynote 에서 안 열릴 수 있다(공개 형식이 아니다). 큰 Keynote 업데이트 뒤에는 내보낸 파일을 한 번 열어 볼 것
+
 ## 겹친 장표 정리 (2026-12-01)
 - [x] 발표 ▸ 더 보기 ▸ '겹친 장표 정리' — 같은 장표를 여러 번 찍은 것을 묶어 보여 주고 묶음마다 한 장만 남긴다(`DuplicateSlides.swift`). 손으로 찍은 것 · 사진에서 가져온 것 · 이어 찍은 것 모두 본다
 - [x] 판정: 장표 글자가 넉넉하면 낱말 겹침 80% 이상 + 그림 차이 28 이하, 글자가 없으면 그림 차이 6 이하(16×16 밝기 지문). 묶음의 첫 장표하고만 견준다

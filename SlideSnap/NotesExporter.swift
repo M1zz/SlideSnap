@@ -3,6 +3,7 @@ import Foundation
 /// 발표를 다른 앱에서 이어 쓸 수 있는 파일로 내보낸다.
 /// - Markdown(.zip): 노트 한 장 + images 폴더. Notion·Obsidian·Bear 등에서 가져오기로 연다.
 /// - PowerPoint(.pptx): 장표 한 장당 슬라이드 한 장, 그때 한 말은 발표자 노트로. Keynote·Google Slides에서도 열린다.
+/// - Keynote(.key): PowerPoint 와 같은 내용을 Keynote 의 파일로.
 enum NotesExporter {
 
     struct SlideExport {
@@ -96,6 +97,19 @@ enum NotesExporter {
         try PPTXExporter.makePPTX(
             title: title,
             slides: slides.map { PPTXExporter.SlideInput(imageURL: $0.imageURL, notes: $0.notes) },
+            outputURL: url
+        )
+        return url
+    }
+
+    // MARK: - Keynote
+
+    /// PowerPoint 와 같은 내용을 Keynote 의 파일(.key)로. Keynote 에서 바로 열려 변환을 거치지 않는다.
+    static func makeKeynote(title: String, slides: [SlideExport]) throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(sanitizeFileName(title) + ".key")
+        try? FileManager.default.removeItem(at: url)
+        try KeynoteExporter.makeKeynote(
+            slides: slides.map { KeynoteExporter.SlideInput(imageURL: $0.imageURL, notes: $0.notes) },
             outputURL: url
         )
         return url

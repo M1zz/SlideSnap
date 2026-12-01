@@ -102,7 +102,7 @@ struct PresentationDetailView: View {
         UIDevice.current.userInterfaceIdiom == .pad && sizeClass == .regular ? 220 : 110
     }
     @ObservedObject private var purchases = PurchaseManager.shared
-    /// 잠긴 내보내기(PDF 두 장 · 네 장씩, PowerPoint · Markdown)를 고르면 그 기능의 페이월.
+    /// 잠긴 내보내기(PDF 두 장 · 네 장씩, PowerPoint · Keynote · Markdown)를 고르면 그 기능의 페이월.
     @State private var paywallFeature: ProFeature?
 
     let presentationID: UUID
@@ -460,7 +460,7 @@ struct PresentationDetailView: View {
         return presentation.summary != nil || !presentation.allRecordings.isEmpty
     }
 
-    /// Markdown·PowerPoint 내보내기 버튼
+    /// Markdown·PowerPoint·Keynote 내보내기 버튼
     @ViewBuilder
     private func notesExportButtons(to destination: ExportDestination = .share) -> some View {
         Button {
@@ -471,7 +471,12 @@ struct PresentationDetailView: View {
         Button {
             exportNotes(.pptx, to: destination)
         } label: {
-            Label("PowerPoint로 내보내기 (Keynote)", systemImage: ProFeature.notesExport.icon("rectangle.on.rectangle"))
+            Label("PowerPoint로 내보내기", systemImage: ProFeature.notesExport.icon("rectangle.on.rectangle"))
+        }
+        Button {
+            exportNotes(.keynote, to: destination)
+        } label: {
+            Label("Keynote로 내보내기", systemImage: ProFeature.notesExport.icon("play.rectangle"))
         }
     }
 
@@ -792,7 +797,7 @@ struct PresentationDetailView: View {
 }
 
 extension PresentationDetailView {
-    enum NotesFormat { case markdown, pptx }
+    enum NotesFormat { case markdown, pptx, keynote }
 
     fileprivate func exportNotes(_ format: NotesFormat, to destination: ExportDestination = .share) {
         guard purchases.allows(.notesExport) else {
@@ -815,6 +820,8 @@ extension PresentationDetailView {
                         return try NotesExporter.makeMarkdownZip(title: title, date: date, summary: summary, slides: slides)
                     case .pptx:
                         return try NotesExporter.makePPTX(title: title, slides: slides)
+                    case .keynote:
+                        return try NotesExporter.makeKeynote(title: title, slides: slides)
                     }
                 }
             }.value
