@@ -14,7 +14,7 @@
 
 iPhone
 
-<img src="docs/screenshots/marketing/ko/01-share.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/02-list.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/03-slide.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/04-detail.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/05-search.png" width="150" alt="스크린샷">
+<img src="docs/screenshots/marketing/ko/02-share.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/03-list.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/01-slide.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/04-detail.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/05-search.png" width="150" alt="스크린샷">
 
 </div>
 

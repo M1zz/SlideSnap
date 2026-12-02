@@ -24,6 +24,9 @@ W, H = (1398, 2034) if DUO else (1242, 2688)   # 아이폰 듀오 바깥 화면 
 PREFIX = "duo-" if DUO else ""
 
 # 파일 → 레이아웃. 파일 이름 순서가 스토어에 보이는 순서다.
+# ⚠️ 2026-12-02: 스토어에서는 "비스듬히 찍어도 반듯하게"(slide) 를 맨 앞에 둔다 — 커밋된 그림은
+#    01-slide · 02-share · 03-list 순서다. 페이지를 보고도 받지 않는 몫이 컸다(허브 잠재력, 조회 → 받기 13%).
+#    이 스크립트로 다시 만들면 이름을 그 순서로 바꿔 둘 것.
 LAYOUT = {
     "01-share.png": "hero-bleed",
     "02-summary.png": "flat-rotate",   # 발표 노트: AI 요약 (notes.json 에 summary 가 있는 언어만)
