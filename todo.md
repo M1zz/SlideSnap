@@ -1,5 +1,13 @@
 # SlideSnap TODO
 
+## Plus 평생 → Pro 평생 올리기 (2026-12-02) — 허브 기록: 11월 행사로 Plus 평생 1,958명, 그중 올리기 결제 2건(0.1%)
+- [x] 페이월: Plus 평생을 가진 사람의 Pro 칸은 평생(올리기 · 차액)이 먼저 골라져 있다(전에는 연 구독이 먼저). 위에 "차액 ○○만 내면 돼요. 한 번 결제예요" 한 줄
+- [x] 발표 목록 맨 위에 올리기 안내 카드 — Plus 평생 · 아직 Pro 아님 · 자기 발표 1개 이상일 때만, 닫으면 다시 안 뜬다. 누르면 녹음 기능 페이월
+- [x] 기록: pro_upgrade_nudge_shown · opened · dismissed (허브에서 몇 명이 보고 눌렀나)
+- [x] 새 문구 4개 23개 언어 · iOS 시뮬레이터 빌드 통과
+- [ ] 실기기 · 샌드박스로 Plus 평생 계정에서 카드 → 페이월 → 올리기 결제까지. 화면을 눌러 보지는 못했다
+- [ ] 배포 2주 뒤 허브에서 shown 대비 opened, 올리기 결제 수 보기
+
 ## Keynote(.key)로 내보내기 (2026-12-01)
 - [x] 발표 화면 ⋯ 메뉴 · 선택 모드 공유 메뉴 · '파일 · 클라우드에 저장'의 "PowerPoint로 내보내기 (Keynote)" 한 줄을 "PowerPoint로 내보내기"(.pptx) · "Keynote로 내보내기"(.key) 두 줄로. 잠금은 그대로 Pro(`ProFeature.notesExport`)
 - [x] `KeynoteExporter.swift` — .key 는 비공개 형식이라 Keynote 14.5 로 만든 한 장짜리 발표(`KeynoteTemplate.plist`)를 틀로 삼아 장표를 복제한다. 16:9 검은 바탕 · 그림 가운데 맞춤 · 메모와 받아쓴 말은 발표자 노트(PowerPoint 와 같다). 틀은 `scripts/make_keynote_template.py 틀.key` 로 다시 만든다

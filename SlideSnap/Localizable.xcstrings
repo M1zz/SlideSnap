@@ -55608,6 +55608,574 @@
           }
         }
       }
+    },
+    "Plus 평생을 가지고 계셔서 Pro 평생은 차액 %@만 내면 돼요. 한 번 결제예요." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máte Plus doživotně, takže Pro doživotně stojí jen rozdíl: %@. Jednorázová platba."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har Plus livstid, så Pro livstid koster kun forskellen: %@. Engangsbetaling."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast Plus lebenslang – Pro lebenslang kostet nur die Differenz: %@. Einmalzahlung."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έχετε το Plus εφ' όρου ζωής, άρα το Pro εφ' όρου ζωής κοστίζει μόνο τη διαφορά: %@. Εφάπαξ πληρωμή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You own Plus Lifetime, so Pro Lifetime is just the difference: %@. One-time payment."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You own Plus Lifetime, so Pro Lifetime is just the difference: %@. One-time payment."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tienes Plus de por vida, así que Pro de por vida cuesta solo la diferencia: %@. Pago único."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinulla on elinikäinen Plus, joten elinikäinen Pro maksaa vain erotuksen: %@. Kertamaksu."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez Plus à vie : Pro à vie ne coûte que la différence, %@. Paiement unique."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda sudah punya Plus seumur hidup, jadi Pro seumur hidup cukup bayar selisihnya: %@. Sekali bayar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai Plus a vita, quindi Pro a vita costa solo la differenza: %@. Pagamento unico."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus 買い切りをお持ちなので、Pro 買い切りは差額 %@ だけです。1回限りのお支払いです。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har Plus livstid, så Pro livstid koster bare mellomlegget: %@. Engangsbetaling."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je hebt Plus levenslang, dus Pro levenslang kost alleen het verschil: %@. Eenmalige betaling."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masz Plus dożywotnio, więc Pro dożywotnio to tylko dopłata %@. Płatność jednorazowa."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você tem o Plus vitalício, então o Pro vitalício custa só a diferença: %@. Pagamento único."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У вас есть Plus навсегда, поэтому Pro навсегда — только доплата %@. Разовый платёж."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har Plus för alltid, så Pro för alltid kostar bara mellanskillnaden: %@. Engångsbetalning."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณมี Plus ตลอดชีพแล้ว จ่ายเพิ่มเพียงส่วนต่าง %@ ก็ได้ Pro ตลอดชีพ ชำระครั้งเดียว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ömür boyu Plus'ınız olduğu için ömür boyu Pro yalnızca aradaki fark: %@. Tek seferlik ödeme."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã có Plus trọn đời, nên Pro trọn đời chỉ cần trả phần chênh lệch %@. Thanh toán một lần."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已拥有 Plus 终身版，升级到 Pro 终身版只需补差价 %@。一次性付款。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已擁有 Plus 終身版，升級到 Pro 終身版只需補差價 %@。一次性付款。"
+          }
+        }
+      }
+    },
+    "강의에서 한 말까지 장표 옆에" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Co zaznělo na přednášce, hned u každého snímku"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det, der blev sagt, ved siden af hvert dias"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Gesagte direkt neben jeder Folie"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ό,τι ειπώθηκε, δίπλα σε κάθε διαφάνεια"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep what was said next to every slide"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep what was said next to every slide"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que se dijo en clase, junto a cada diapositiva"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puhuttu sana jokaisen dian viereen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui a été dit, à côté de chaque diapo"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apa yang diucapkan, tepat di samping setiap slide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quello che è stato detto, accanto a ogni slide"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "講義で話された内容もスライドの横に"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det som ble sagt, ved siden av hvert lysbilde"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat er gezegd werd, naast elke dia"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To, co padło na wykładzie, obok każdego slajdu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que foi dito na aula, ao lado de cada slide"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сказанное на лекции — рядом с каждым слайдом"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det som sades, bredvid varje bild"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เก็บสิ่งที่ผู้สอนพูดไว้ข้างสไลด์ทุกหน้า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derste söylenenler her slaytın yanında"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lời giảng ngay bên cạnh từng trang chiếu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把课上讲的话也放在幻灯片旁边"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把課堂上講的話也放在投影片旁邊"
+          }
+        }
+      }
+    },
+    "Pro는 찍으며 녹음하고 받아써서 장표마다 붙이고, 기기 안에서 요약까지 해요. Plus 평생이 있어 차액 %@만 내면 돼요." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro nahrává při focení, přepíše řeč ke každému snímku a shrne ji přímo v zařízení. S Plus doživotně doplatíte jen rozdíl: %@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro optager, mens du fotograferer, skriver det ud ved hvert dias og opsummerer på enheden. Med Plus livstid betaler du kun forskellen: %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro nimmt beim Fotografieren auf, schreibt es zu jeder Folie mit und fasst auf dem Gerät zusammen. Mit Plus lebenslang zahlst du nur die Differenz: %@."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pro ηχογραφεί καθώς φωτογραφίζετε, το μεταγράφει σε κάθε διαφάνεια και κάνει περίληψη στη συσκευή. Με το Plus εφ' όρου ζωής πληρώνετε μόνο τη διαφορά: %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro records while you capture, transcribes it onto each slide, and summarizes on device. With Plus Lifetime, you pay only the difference: %@."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro records while you capture, transcribes it onto each slide, and summarises on device. With Plus Lifetime, you pay only the difference: %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro graba mientras capturas, transcribe en cada diapositiva y resume en el dispositivo. Con Plus de por vida, solo pagas la diferencia: %@."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro nauhoittaa kuvatessasi, litteroi jokaisen dian viereen ja tiivistää laitteella. Elinikäisellä Plussalla maksat vain erotuksen: %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro enregistre pendant la capture, transcrit sur chaque diapo et résume sur l'appareil. Avec Plus à vie, vous ne payez que la différence : %@."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro merekam saat Anda memotret, menuliskannya di setiap slide, dan merangkum di perangkat. Dengan Plus seumur hidup, cukup bayar selisihnya: %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro registra mentre scatti, trascrive su ogni slide e riassume sul dispositivo. Con Plus a vita paghi solo la differenza: %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro なら撮りながら録音し、文字起こしを各スライドに付け、端末上で要約まで行います。Plus 買い切りをお持ちなので差額 %@ だけです。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro tar opp mens du fotograferer, skriver det ut ved hvert lysbilde og oppsummerer på enheten. Med Plus livstid betaler du bare mellomlegget: %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro neemt op terwijl je fotografeert, zet het als tekst bij elke dia en vat samen op je apparaat. Met Plus levenslang betaal je alleen het verschil: %@."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro nagrywa podczas robienia zdjęć, transkrybuje do każdego slajdu i streszcza na urządzeniu. Z Plus dożywotnio dopłacasz tylko %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pro grava enquanto você fotografa, transcreve em cada slide e resume no aparelho. Com o Plus vitalício, você paga só a diferença: %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro записывает звук во время съёмки, расшифровывает его к каждому слайду и делает краткое содержание прямо на устройстве. С Plus навсегда — доплата всего %@."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro spelar in medan du fotograferar, transkriberar till varje bild och sammanfattar på enheten. Med Plus för alltid betalar du bara mellanskillnaden: %@."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro บันทึกเสียงขณะถ่าย ถอดเป็นข้อความแนบไว้กับสไลด์แต่ละหน้า และสรุปให้บนเครื่อง คุณมี Plus ตลอดชีพ จ่ายเพิ่มเพียงส่วนต่าง %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro çekerken kayıt yapar, her slayda yazıya döker ve cihazda özetler. Ömür boyu Plus'ınız olduğu için yalnızca farkı ödersiniz: %@."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro ghi âm khi bạn chụp, chép lời vào từng trang chiếu và tóm tắt ngay trên máy. Có Plus trọn đời, bạn chỉ trả phần chênh lệch %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro 可边拍边录音，转成文字附在每张幻灯片上，还能在设备上生成摘要。你有 Plus 终身版，只需补差价 %@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro 可邊拍邊錄音，轉成文字附在每張投影片上，還能在裝置上產生摘要。你有 Plus 終身版，只需補差價 %@。"
+          }
+        }
+      }
+    },
+    "Pro 살펴보기" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prohlédnout Pro"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se Pro"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro ansehen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δείτε το Pro"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See Pro"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See Pro"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver Pro"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katso Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Découvrir Pro"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat Pro"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopri Pro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro を見る"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se Pro"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk Pro"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz Pro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver o Pro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подробнее о Pro"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se Pro"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดู Pro"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro'yu incele"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem Pro"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "了解 Pro"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "了解 Pro"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

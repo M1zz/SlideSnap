@@ -74,6 +74,10 @@ struct PresentationListView: View {
     @State private var paywallFeature: ProFeature?
     /// 찍은(공유받은) 장표를 가장 최근 발표에 담은 뒤 띄우는 페이월.
     @State private var showingSavedToRecentPaywall = false
+    /// Plus 평생 → Pro 평생 올리기 안내를 닫았는가. 한 번 닫으면 다시 서지 않는다.
+    @AppStorage("proUpgradeNudgeDismissed") private var upgradeNudgeDismissed = false
+    /// 안내가 섰다는 기록은 한 번만 — 목록을 스크롤할 때마다 다시 보내지 않게.
+    @State private var upgradeNudgeLogged = false
 
     /// 이 시간 이내에 촬영이 이어지면 같은 발표로 묶는다.
     private static let groupingWindow: TimeInterval = 5 * 60
@@ -555,6 +559,10 @@ struct PresentationListView: View {
     private var presentationsGrid: some View {
         ScrollView {
             // 아주 큰 글자에서는 한 줄에 카드 하나 — 두 칸이면 제목 · 날짜가 서너 글자에서 잘린다.
+            if showsUpgradeNudge {
+                upgradeNudge
+                    .padding([.horizontal, .top])
+            }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 300 : 150), spacing: 14)], spacing: 14) {
                 ForEach(store.presentations) { presentation in
                     if isSelecting {
@@ -658,6 +666,10 @@ struct PresentationListView: View {
 
     private var presentationsList: some View {
         List {
+            if showsUpgradeNudge {
+                upgradeNudge
+                    .listRowSeparator(.hidden)
+            }
             ForEach(store.presentations) { presentation in
                 if isSelecting {
                     Button {
@@ -696,6 +708,63 @@ struct PresentationListView: View {
                 }
             }
             .onDelete(perform: isSelecting ? nil : delete)
+        }
+    }
+
+    // MARK: - Plus 평생 → Pro 올리기
+
+    /// Plus 평생을 가진 사람(대부분 행사 코드로 받았다)에게 Pro 가 무엇을 더 여는지 한 번 알린다.
+    /// 잠긴 녹음 · 요약 단추를 스스로 눌러 보기 전에는 Pro 를 볼 길이 없었다.
+    /// 자기 발표가 하나라도 있을 때만 — 앱을 막 깐 사람에게 처음부터 더 사라고 하지 않는다.
+    private var showsUpgradeNudge: Bool {
+        !upgradeNudgeDismissed && !isSelecting
+            && purchases.isKnown && purchases.tier == .plus && purchases.ownsPlusLifetime
+            && purchases.product(ProProduct.upgrade) != nil
+            && !store.ownPresentations.isEmpty
+    }
+
+    private var upgradeNudge: some View {
+        let price = purchases.product(ProProduct.upgrade)?.displayPrice ?? ""
+        return HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "waveform.badge.mic")
+                .font(.title2)
+                .foregroundStyle(Color.accentColor)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("강의에서 한 말까지 장표 옆에")
+                    .font(.body.weight(.semibold))
+                Text("Pro는 찍으며 녹음하고 받아써서 장표마다 붙이고, 기기 안에서 요약까지 해요. Plus 평생이 있어 차액 \(price)만 내면 돼요.")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Pro 살펴보기") {
+                    LeeoAnalyticsCenter.track(.custom(name: "pro_upgrade_nudge_opened", parameters: [:]))
+                    paywallFeature = .recording
+                }
+                .buttonStyle(.borderedProminent)
+                .font(.body.weight(.semibold))
+                .padding(.top, 2)
+            }
+            Spacer(minLength: 0)
+            Button {
+                LeeoAnalyticsCenter.track(.custom(name: "pro_upgrade_nudge_dismissed", parameters: [:]))
+                withAnimation(.snappy) { upgradeNudgeDismissed = true }
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("닫기")
+        }
+        .padding(14)
+        .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .onAppear {
+            guard !upgradeNudgeLogged else { return }
+            upgradeNudgeLogged = true
+            LeeoAnalyticsCenter.track(.custom(name: "pro_upgrade_nudge_shown", parameters: [:]))
         }
     }
 

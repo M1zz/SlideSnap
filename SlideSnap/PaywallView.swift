@@ -147,8 +147,19 @@ struct PaywallView: View {
         if savedToRecent {
             return String(localized: "방금 찍은 장표는 가장 최근 발표에 담았어요. 새 발표로 따로 묶으려면 Plus가 필요해요.")
         }
-        guard highlight == .unlimitedPresentations else { return nil }
-        return String(localized: "무료로는 발표를 \(FreeLimit.presentations)개까지 만들어요. 이미 담은 발표는 그대로 보고 내보낼 수 있어요.")
+        if highlight == .unlimitedPresentations {
+            return String(localized: "무료로는 발표를 \(FreeLimit.presentations)개까지 만들어요. 이미 담은 발표는 그대로 보고 내보낼 수 있어요.")
+        }
+        // Plus 평생을 가진 사람에게는 구독보다 차액이 먼저다. 행사로 Plus 를 받은 사람이 가장 많다.
+        if upgradesFromPlusLifetime, let upgrade = product(.pro, .lifetime) {
+            return String(localized: "Plus 평생을 가지고 계셔서 Pro 평생은 차액 \(upgrade.displayPrice)만 내면 돼요. 한 번 결제예요.")
+        }
+        return nil
+    }
+
+    /// Plus 평생을 가졌고 아직 Pro 가 아니다 — Pro 평생은 올리기(차액) 상품이다.
+    private var upgradesFromPlusLifetime: Bool {
+        purchases.ownsPlusLifetime && purchases.tier == .plus
     }
 
     private func reasonLine(_ text: String) -> some View {
@@ -251,7 +262,9 @@ struct PaywallView: View {
 
     /// 고른 길. 고른 쪽 상품이 없으면(App Store 에 아직 없음) 있는 쪽으로 옮긴다.
     private func term(_ tier: ProTier) -> LeeoPlanTerm {
-        switch terms[tier] ?? .yearly {
+        // Plus 평생을 가진 사람의 Pro 는 평생(차액)이 먼저 골라져 있다 — 평생을 산 사람에게 연 구독부터 내밀지 않는다.
+        let initial: LeeoPlanTerm = tier == .pro && upgradesFromPlusLifetime ? .lifetime : .yearly
+        return switch terms[tier] ?? initial {
         case .yearly:   product(tier, .yearly) == nil && product(tier, .lifetime) != nil ? .lifetime : .yearly
         case .lifetime: product(tier, .lifetime) == nil && product(tier, .yearly) != nil ? .yearly : .lifetime
         }
