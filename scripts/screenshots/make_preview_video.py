@@ -79,9 +79,11 @@ def gray_frames(cfr: pathlib.Path, a: float, dur: float, fps: int = 20):
 
 def first_screen(cfr: pathlib.Path, t0: float) -> float:
     """앱의 첫 화면이 보인 시각: 런치 화면(한 가지 색) 뒤 처음으로 내용이 있는 프레임."""
+    # 그리기 시작한 한 프레임에 속지 않게, 내용이 있는 프레임이 0.2초 이어진 첫 순간을 고른다
     a = max(t0 - 1.0, 0)
-    for i, f in enumerate(gray_frames(cfr, a, 5.0)):
-        if f[40:200].std() > 18:
+    frames = gray_frames(cfr, a, 6.0)
+    for i in range(len(frames) - 4):
+        if all(f[40:200].std() > 6 for f in frames[i:i + 4]):
             return a + i / 20
     return t0
 
