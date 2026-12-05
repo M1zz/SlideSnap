@@ -60,7 +60,8 @@ BAND_BG, BAND_FG = "#FFFFFF", "#111111"
 
 def to_cfr(dst: pathlib.Path):
     """원본을 제출 크기 · 고정 30fps 로 푼다. 6.9" 녹화(1320x2868)는 위아래 4픽셀씩 덜어 886x1920 비율로."""
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(SRC), "-vf",
+    # ⚠️ 시뮬레이터 녹화는 DTS 가 뒤엉켜 있다. 그대로 읽으면 ffmpeg 가 프레임 시각을 몇 초씩 당겨 버린다(+igndts)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-fflags", "+igndts", "-i", str(SRC), "-vf",
                     f"crop=1320:2860:0:4,scale={W}:{H},fps=30,tpad=stop_mode=clone:stop_duration=30",
                     "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", str(dst)],
                    check=True)
