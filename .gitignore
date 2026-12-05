@@ -32,3 +32,6 @@ Carthage/Build/
 # Fastlane
 fastlane/report.xml
 fastlane/screenshots/
+
+# 미리보기 영상 녹화 원본 (scripts/screenshots/take_demo_video.sh)
+docs/screenshots/raw/video/

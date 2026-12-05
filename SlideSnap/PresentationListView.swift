@@ -164,6 +164,23 @@ struct PresentationListView: View {
         NavigationStack(path: $path) {
             reacting(alerting(presenting(routed)))
         }
+        #if DEBUG
+        .onReceive(NotificationCenter.default.publisher(for: DemoMode.step)) { note in
+            switch note.object as? String {
+            case "pop":
+                if !path.isEmpty { path.removeLast() }
+            case "search":
+                // 사람이 치듯 한 글자씩
+                let query = DemoMode.searchQuery
+                for n in 1...max(query.count, 1) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + Double(n) * 0.09) {
+                        searchText = String(query.prefix(n))
+                    }
+                }
+            default: break
+            }
+        }
+        #endif
     }
 
     /// 내용 · 제목 · 검색 · 다음 화면으로 가는 길 · 툴바.
@@ -921,6 +938,13 @@ struct PresentationListView: View {
                 }
                 demoStudyID = first.id
             }
+        case .demo:
+            isGridView = true
+            if let first, first.slides.count > 1 {
+                path.append(first.id)
+                path.append(SlideRoute(presentationID: first.id, slideID: first.slides[1].id))
+            }
+            DemoMode.start()
         case .share:
             isGridView = true
             let model = ShareModel()

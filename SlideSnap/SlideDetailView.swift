@@ -38,6 +38,10 @@ struct SlideDetailView: View {
         self.presentationID = presentationID
         self.slideID = slideID
         self._currentSlideID = State(initialValue: slideID)
+        #if DEBUG
+        // 미리보기 영상: 비스듬히 찍은 원본에서 시작해 보정본으로 넘어간다 (→ DemoMode.timeline)
+        if DemoMode.screen == .demo { self._showOriginal = State(initialValue: true) }
+        #endif
     }
 
     private var slides: [Slide] {
@@ -211,6 +215,11 @@ struct SlideDetailView: View {
             }
             .pickerStyle(.segmented)
             .padding()
+            #if DEBUG
+            .onReceive(NotificationCenter.default.publisher(for: DemoMode.step)) { note in
+                if note.object as? String == "corrected" { withAnimation(.easeInOut(duration: 0.5)) { showOriginal = false } }
+            }
+            #endif
         }
     }
 
