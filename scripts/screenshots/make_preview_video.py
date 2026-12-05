@@ -5,6 +5,7 @@
 사용법: python3 scripts/screenshots/make_preview_video.py <언어> [--out 결과.mp4]
   원본  docs/screenshots/raw/video/<언어>.mov · <언어>.t0   (scripts/screenshots/take_demo_video.sh 가 녹화한다, VIDEO_DIR 로 바꿀 수 있다)
   결과  docs/screenshots/preview/<스토어 로케일>/app-preview.mp4   (DeployBar 가 여기서 읽어 올린다)
+        en 은 폴더 없이 docs/screenshots/preview/app-preview.mp4 — 제 영상이 없는 모든 언어가 이것을 쓴다
 
 앱은 `-SSDemoScreen demo` 로 켜지면 정해 둔 시각에 스스로 움직인다(SlideSnap/DemoMode.swift 의 DemoMode.timeline).
 첫 화면이 뜬 순간을 앱이 적어 두고(<언어>.t0), 자막은 그 순간부터 **장면이 바뀌는 시각**에 놓는다.
@@ -26,11 +27,13 @@ import numpy as np
 LANG = sys.argv[1] if len(sys.argv) > 1 else "ko"
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 # 스토어 로케일
-STORE = {"en": "en-US"}.get(LANG, LANG)
+STORE = {"en": "en-US", "es": "es-ES", "de": "de-DE", "fr": "fr-FR", "nl": "nl-NL"}.get(LANG, LANG)
 RAW = pathlib.Path(os.environ.get("VIDEO_DIR", ROOT / "docs" / "screenshots" / "raw" / "video"))
 SRC, T0 = RAW / f"{LANG}.mov", RAW / f"{LANG}.t0"
+PREVIEW = ROOT / "docs" / "screenshots" / "preview"
 OUT = (pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv
-       else ROOT / "docs" / "screenshots" / "preview" / STORE / "app-preview.mp4")
+       else PREVIEW / "app-preview.mp4" if LANG == "en"   # 영어는 모든 언어의 공용 영상
+       else PREVIEW / STORE / "app-preview.mp4")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 W, H = 886, 1920
 
@@ -47,10 +50,22 @@ COPY = {
            "Every lecture, neatly filed",
            "Search the words on your slides",
            ("CatchSlide", "Capture, straighten & search")],
-    "ko": ["비스듬히 찍어도 반듯하게",
+    "ko": ["비스듬히 찍어도 스캔처럼 반듯하게",
            "강의 장표를 발표별로 한눈에",
            "장표 속 글자까지 검색",
            ("장표스냅", "찍으면 반듯하게, 발표별로 정리")],
+    "zh-Hans": ["斜着拍，也能像扫描一样摆正",
+                "每节课的PPT，按讲座自动归好",
+                "PPT里的文字也能搜到",
+                ("CatchSlide", "拍摄、矫正、全文搜索")],
+    "ja": ["斜め撮りも、まっすぐスキャン",
+           "スライドを講義ごとに自動で整理",
+           "スライドの文字まで検索できる",
+           ("CatchSlide", "撮って整えて、検索まで")],
+    "es": ["¿Foto torcida? Se endereza sola",
+           "Tus diapositivas, ordenadas por clase",
+           "Busca el texto de tus diapositivas",
+           ("CatchSlide", "Escáner de diapositivas de clase")],
 }
 
 # 자막 띠: 상태 막대 아래 툴바 자리를 덮는다(가운데는 장표 · 목록이 차지한다)
@@ -120,6 +135,12 @@ html, body {{ margin:0; width:{W}px; height:{H}px; background:transparent; overf
   font-family:-apple-system, "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", "Thonburi", sans-serif; }}
 :lang(ko) .line {{ word-break:keep-all; }}
 """
+# ⚠️ 헤드리스 Chrome 은 -apple-system 을 못 찾아 다음 글꼴(Apple SD Gothic Neo)로 그린다. 거기엔 á · ñ 같은 악센트 글자가
+#    없어 그 글자만 다른 글꼴로 튀고, 한자 · 가나도 한국어 모양으로 섞인다. 언어마다 그 언어 글꼴을 앞에 둔다(영어 · 한국어는 그대로).
+LEAD_FONT = {"ja": "Hiragino Sans", "zh-Hans": "PingFang SC", "zh-Hant": "PingFang TC", "th": "Thonburi"}.get(
+    LANG, None if LANG in ("en", "ko") else "Helvetica Neue")
+if LEAD_FONT:
+    BASE_CSS += f'html, body {{ font-family:"{LEAD_FONT}", sans-serif; }}\n'
 
 
 def caption_html(line: str) -> str:
