@@ -64,15 +64,25 @@ final class Store: ObservableObject {
 
     /// 저장은 한 줄로 선 뒤쪽 대기열에서 한다. 발표가 커지면(받아쓴 글 · 인식한 글) JSON 을 만들고
     /// 쓰는 데 시간이 들어서, 메인 스레드에서 하면 고칠 때마다 화면이 멈칫한다. 대기열이 한 줄이라 순서는 지켜진다.
+    ///
+    /// 같은 순간에 몰린 변경은 한 번만 적는다. iCloud 에서 레코드 수백 개를 받으면 레코드마다 불려
+    /// store.json 을 그만큼 통째로 다시 썼다(MetricKit disk_write). 이번 차례가 끝난 뒤의 모습 하나만 적는다.
     private func persist() {
-        let snapshot = presentations
-        let url = storeFileURL
-        Self.saveQueue.async {
-            guard let data = try? JSONEncoder().encode(snapshot) else { return }
-            try? data.write(to: url, options: .atomic)
-        }
         SlideLibrary.scheduleReindex()
+        guard !persistScheduled else { return }
+        persistScheduled = true
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.persistScheduled = false
+            let snapshot = self.presentations
+            let url = self.storeFileURL
+            Self.saveQueue.async {
+                guard let data = try? JSONEncoder().encode(snapshot) else { return }
+                try? data.write(to: url, options: .atomic)
+            }
+        }
     }
+    private var persistScheduled = false
 
     private static let saveQueue = DispatchQueue(label: "com.leeo.slidesnap.store.save", qos: .utility)
 

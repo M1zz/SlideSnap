@@ -138,7 +138,10 @@ final class CloudSync: ObservableObject {
         UserDefaults.standard.set(false, forKey: Self.enabledKey)
         engine = nil
         metadata = Metadata()
-        try? FileManager.default.removeItem(at: metadataURL)
+        metadataSave?.cancel()
+        // 이미 줄 선 쓰기 뒤에서 지운다 — 지운 파일이 되살아나지 않게
+        let url = metadataURL
+        Self.saveQueue.async { try? FileManager.default.removeItem(at: url) }
         lastSyncedAt = nil
         lastError = nil
     }
@@ -187,10 +190,24 @@ final class CloudSync: ObservableObject {
         metadata = decoded
     }
 
+    /// 엔진 이벤트마다 부른다. 이벤트마다 장표 수만큼 커지는 파일을 메인에서 통째로 다시 쓰면
+    /// 디스크 쓰기가 지나치게 많고(MetricKit disk_write) 화면도 멈칫한다 — 1초 안에 몰린 것은 한 번에, 메인 밖에서 적는다.
     private func saveMetadata() {
-        guard isEnabled, let data = try? JSONEncoder().encode(metadata) else { return }
-        try? data.write(to: metadataURL, options: .atomic)
+        guard isEnabled else { return }
+        metadataSave?.cancel()
+        metadataSave = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1))
+            guard let self, !Task.isCancelled, self.isEnabled else { return }
+            let snapshot = self.metadata
+            let url = self.metadataURL
+            Self.saveQueue.async {
+                guard let data = try? JSONEncoder().encode(snapshot) else { return }
+                try? data.write(to: url, options: .atomic)
+            }
+        }
     }
+    private var metadataSave: Task<Void, Never>?
+    private static let saveQueue = DispatchQueue(label: "com.leeo.slidesnap.sync.save", qos: .utility)
 
     private static func message(for error: Error) -> String {
         if let ck = error as? CKError {
