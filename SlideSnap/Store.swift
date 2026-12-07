@@ -306,6 +306,7 @@ final class Store: ObservableObject {
         )
         replaced.memo = current.memo
         replaced.studyMark = current.studyMark
+        replaced.tags = current.tags
         deleteFiles(of: current)
         presentations[pIndex].slides[sIndex] = replaced
         // 예전 그림으로 만든 복습 문제는 맞지 않으니 뺀다.
@@ -451,6 +452,22 @@ final class Store: ObservableObject {
         track(save: [.slide(slideID)])
     }
 
+    /// 장표를 시계 방향으로 90° 돌립니다. 원본 파일은 그대로 둡니다 (→ SlideFactory.rotate).
+    func rotateSlide(_ slideID: UUID, presentationID: UUID) async {
+        guard let slide = presentation(presentationID)?.slides.first(where: { $0.id == slideID }) else { return }
+        let directory = imagesDirectoryURL
+        let updated = await Task.detached(priority: .userInitiated) {
+            SlideFactory.rotate(slide: slide, in: directory)
+        }.value
+
+        guard let updated,
+              let pIdx = presentations.firstIndex(where: { $0.id == presentationID }),
+              let sIdx = presentations[pIdx].slides.firstIndex(where: { $0.id == slideID }) else { return }
+        presentations[pIdx].slides[sIdx] = updated
+        persist()
+        track(save: [.slide(slideID)])
+    }
+
     // MARK: - 가독성 보정
 
     /// 화면·공유·내보내기에 쓸 "보이는 이미지" 파일명. 가독성 보정이 켜져 있으면 보정본을 씁니다.
@@ -475,6 +492,32 @@ final class Store: ObservableObject {
         presentations[pIdx].slides[sIdx] = updated
         persist()
         track(save: [.slide(slideID)])
+    }
+
+    // MARK: - 태그
+
+    /// 장표에 태그를 달거나 뗀다.
+    func setTag(_ tag: String, on: Bool, slideID: UUID, presentationID: UUID) {
+        guard let name = SlideTag.clean(tag),
+              let pIndex = presentations.firstIndex(where: { $0.id == presentationID }),
+              let sIndex = presentations[pIndex].slides.firstIndex(where: { $0.id == slideID }) else { return }
+        var tags = presentations[pIndex].slides[sIndex].tags ?? []
+        let had = tags.contains { SlideTag.same($0, name) }
+        guard had != on else { return }
+        if on {
+            // 이미 쓰는 태그면 그 표기를 따른다("시험" 과 "시험 " 이 둘로 갈리지 않게).
+            tags.append(allTags.first { SlideTag.same($0, name) } ?? name)
+        } else {
+            tags.removeAll { SlideTag.same($0, name) }
+        }
+        presentations[pIndex].slides[sIndex].tags = tags
+        persist()
+        track(save: [.slide(slideID)])
+    }
+
+    /// 모든 발표에서 쓰고 있는 태그. 많이 단 것부터.
+    var allTags: [String] {
+        SlideTag.ranked(presentations.lazy.flatMap(\.slides))
     }
 
     // MARK: - 녹음
@@ -643,7 +686,7 @@ final class Store: ObservableObject {
 
     // MARK: - OCR 텍스트 검색
 
-    /// 모든 발표의 장표를 대상으로 제목/메모/인식 텍스트/받아쓴 말에서 검색합니다.
+    /// 모든 발표의 장표를 대상으로 제목/메모/태그/인식 텍스트/받아쓴 말에서 검색합니다.
     func searchSlides(_ rawQuery: String) -> [SlideSearchResult] {
         let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return [] }
@@ -658,8 +701,9 @@ final class Store: ObservableObject {
             for (index, slide) in presentation.slides.enumerated() {
                 let ocr = slide.recognizedText ?? ""
                 let spoken = presentation.transcriptText(for: slide) ?? ""
-                // 내 메모 → 장표 글자 → 그 장표를 보여 주던 동안 한 말 순서로 찾는다.
-                let text = [slide.memo ?? "", ocr, spoken].first(where: matches) ?? (spoken.isEmpty ? ocr : spoken)
+                // 내 메모 → 태그 → 장표 글자 → 그 장표를 보여 주던 동안 한 말 순서로 찾는다.
+                let tags = (slide.tags ?? []).joined(separator: " · ")
+                let text = [slide.memo ?? "", tags, ocr, spoken].first(where: matches) ?? (spoken.isEmpty ? ocr : spoken)
                 let textMatches = matches(text)
                 guard titleMatches || textMatches else { continue }
                 results.append(

@@ -431,6 +431,10 @@ final class CloudSync: ObservableObject {
                 var slide = slide
                 // 공부 표시를 모르는 예전 버전이 장표를 다시 보내도 표시는 지우지 않는다.
                 slide.studyMark = slide.studyMark ?? old.studyMark
+                // 돌리기도 같다. 되돌린 것은 nil 이 아니라 0 으로 오므로 구분된다.
+                slide.rotation = slide.rotation ?? old.rotation
+                // 태그도 같다. 모두 뗀 것은 nil 이 아니라 빈 목록으로 온다.
+                slide.tags = slide.tags ?? old.tags
                 presentations[index].slides[sIndex] = slide
             } else if let order {
                 presentations[index].slides = Self.ordered(presentations[index].slides + [slide], by: order)

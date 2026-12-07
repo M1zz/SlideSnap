@@ -33,6 +33,8 @@ extension ProTier {
                 detail: String(localized: "기기 안에서 발표를 요약하고 장표마다 복습 문제를 만들어요")) { SummaryArt() }),
             (.notesExport, LeeoShowcase(id: "export", title: String(localized: "PowerPoint · Markdown 내보내기"),
                 detail: String(localized: "장표와 요약 · 메모를 한 파일로 내보내요")) { ExportArt() }),
+            (.tags, LeeoShowcase(id: "tags", title: String(localized: "태그로 모아 보기"),
+                detail: String(localized: "시험에 나올 장표에 태그를 달고 그 장표만 모아 봐요")) { TagsArt() }),
             (nil, LeeoShowcase(id: "plus", title: String(localized: "Plus의 모든 것"),
                 detail: String(localized: "Plus에서 열리는 것을 모두 그대로 써요")) { EverythingInPlusArt() }),
         ]
@@ -257,6 +259,18 @@ private struct ExportArt: View {
 }
 
 /// Plus 의 모든 것: Plus 에서 열리는 셋을 한데
+private struct TagsArt: View {
+    var body: some View {
+        HStack(spacing: 10) {
+            ArtSlide(width: 84).opacity(0.45)
+            ArtSlide(width: 84)
+                .overlay(alignment: .topTrailing) { ArtBadge(systemImage: "tag.fill").offset(x: 14, y: -14) }
+            ArtSlide(width: 84).opacity(0.45)
+        }
+        .padding(20)
+    }
+}
+
 private struct EverythingInPlusArt: View {
     @Environment(\.leeoStyle) private var theme
 

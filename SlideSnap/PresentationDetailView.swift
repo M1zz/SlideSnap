@@ -110,6 +110,8 @@ struct PresentationDetailView: View {
     /// 새 디자인(밀착 인화지) 미리 써 보기. 기본 꺼짐 — 꺼져 있으면 지금 화면 그대로다 (→ ContactSheet.swift).
     @AppStorage(Contact.switchKey) private var newDesign = false
 
+    /// 고른 태그. 그 태그를 단 장표만 보인다(nil = 전체).
+    @State private var tagFilter: String?
     @State private var showingCamera = false
     /// 잘못 찍은 장표를 그 자리에서 다시 찍는다.
     @State private var retakeTarget: RetakeTarget?
@@ -521,8 +523,14 @@ struct PresentationDetailView: View {
                                               reached: SlideSnapTipMoments.reachedNow(in: store.presentations))
                     .padding([.horizontal, .top])
             }
+            let tags = presentation.tags
+            // 고른 태그를 모두 떼면 전체로 돌아간다.
+            let filter = tagFilter.flatMap { picked in tags.first { SlideTag.same($0, picked) } }
+            if !tags.isEmpty { tagBar(tags, picked: filter, in: presentation) }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: thumbMin), spacing: 10)], spacing: newDesign ? 14 : 10) {
-                ForEach(Array(presentation.slides.enumerated()), id: \.element.id) { index, slide in
+                // 번호는 모아 볼 때도 발표 안의 원래 번호다.
+                ForEach(Array(presentation.slides.enumerated()).filter { filter == nil || $0.element.hasTag(filter!) },
+                        id: \.element.id) { index, slide in
                     if isSelecting {
                         Button {
                             toggleSelect(slide.id)
@@ -581,6 +589,43 @@ struct PresentationDetailView: View {
             }
             .padding()
         }
+    }
+
+    /// 이 발표에서 쓴 태그 한 줄. 누르면 그 태그를 단 장표만 모아 본다.
+    private func tagBar(_ tags: [String], picked: String?, in presentation: Presentation) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                tagChip(Text("전체"), count: presentation.slides.count, selected: picked == nil) {
+                    tagFilter = nil
+                }
+                ForEach(tags, id: \.self) { tag in
+                    tagChip(Text(verbatim: tag), count: presentation.slides.filter { $0.hasTag(tag) }.count,
+                            selected: picked == tag) {
+                        tagFilter = picked == tag ? nil : tag
+                    }
+                }
+            }
+            .padding(.horizontal)
+        }
+        .padding(.top, 10)
+    }
+
+    private func tagChip(_ title: Text, count: Int, selected: Bool, action: @escaping () -> Void) -> some View {
+        let fill: Color = newDesign ? Contact.green : .accentColor
+        let onFill: Color = newDesign ? Contact.onGreen : .white
+        let ink: Color = newDesign ? Contact.paper : .primary
+        return Button(action: action) {
+            (title + Text(verbatim: " \(count)"))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(selected ? onFill : ink)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(selected ? fill : Color.clear, in: Capsule())
+                .overlay(Capsule().stroke(selected ? Color.clear : (newDesign ? Contact.line : Color(.separator)), lineWidth: 1))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     /// 장표를 한 칸 앞(-1)이나 뒤(+1)로 옮긴다.
@@ -669,10 +714,8 @@ struct PresentationDetailView: View {
         return ContactFrame(image: store.loadImage(slide.thumbFile), number: number,
                             known: slide.studyMark == .known, selected: selected) {
             ZStack {
-                if slide.memo != nil {
-                    MemoBadge()
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
-                }
+                SlideMarks(slide: slide)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                 if slide.corners == nil && !isSelecting {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .font(.caption)
@@ -731,11 +774,9 @@ struct PresentationDetailView: View {
                 .padding(5)
                 .accessibilityLabel(Text("장표 \(number)"))
 
-            if slide.memo != nil {
-                MemoBadge()
-                    .padding(2)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
-            }
+            SlideMarks(slide: slide)
+                .padding(2)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
 
             // 모서리 탐지 실패 → 보정 없이 원본 그대로인 장표 표시
             if slide.corners == nil && !isSelecting {

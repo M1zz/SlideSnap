@@ -9,7 +9,7 @@
 //   · 무료: 원근 보정 · 무음 · 자동 촬영, 발표별 묶기 · 합치기, 사진 앱 가져오기 · 공유 확장, 글자 인식 · 검색,
 //           이미지 공유 · PDF 한 장씩, 위젯, 발표 10개
 //   · Plus: 발표 무제한, 또렷하게 보정, PDF 두 장 · 네 장씩
-//   · Pro:  Plus 전부 + 녹음 · 받아쓰기, 기기 안 요약, PowerPoint · Markdown 내보내기, iCloud 동기화
+//   · Pro:  Plus 전부 + 녹음 · 받아쓰기, 기기 안 요약, PowerPoint · Markdown 내보내기, 태그로 모아 보기
 //
 //  ⚠️ 이미 만든 발표 · 장표 · 녹음 · 받아쓴 글 · 요약은 칸과 관계없이 보고 듣고 내보내고 지울 수 있다.
 //     잠그는 것은 **새로 만드는 것**과 **잠긴 것을 새로 켜는 것**뿐이다.
@@ -49,6 +49,8 @@ enum ProFeature: String, CaseIterable, Identifiable {
     case summary
     /// PowerPoint · Keynote · Markdown 내보내기
     case notesExport
+    /// 장표에 태그 달기(예: 시험문제). 이미 단 태그를 보고 모으고 떼는 것은 늘 된다.
+    case tags
     // iCloud 동기화는 모두에게 무료다 — iPhone 으로 찍고 iPad · Mac · Vision Pro 에서 공부하는 길이라 막지 않는다.
 
     var id: String { rawValue }
@@ -57,7 +59,7 @@ enum ProFeature: String, CaseIterable, Identifiable {
     var tier: ProTier {
         switch self {
         case .unlimitedPresentations, .enhance, .pdfLayouts: .plus
-        case .recording, .summary, .notesExport:      .pro
+        case .recording, .summary, .notesExport, .tags: .pro
         }
     }
 }

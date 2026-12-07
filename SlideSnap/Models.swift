@@ -24,6 +24,18 @@ struct Quad: Codable, Equatable {
         bottomRight: CGPoint(x: 0.9, y: 0.9),
         bottomLeft: CGPoint(x: 0.1, y: 0.9)
     )
+
+    /// 그림을 시계 방향으로 90° 돌렸을 때 같은 자리를 가리키는 사각형.
+    /// 점 (x, y) 는 (1 - y, x) 로 가고, 왼쪽 아래였던 모서리가 왼쪽 위가 된다.
+    func rotatedClockwise() -> Quad {
+        func turn(_ p: CGPoint) -> CGPoint { CGPoint(x: 1 - p.y, y: p.x) }
+        return Quad(
+            topLeft: turn(bottomLeft),
+            topRight: turn(topLeft),
+            bottomRight: turn(topRight),
+            bottomLeft: turn(bottomRight)
+        )
+    }
 }
 
 /// 촬영한 장표 한 장
@@ -36,7 +48,8 @@ struct Slide: Identifiable, Codable, Equatable {
     var correctedFile: String
     /// 그리드용 썸네일 파일명
     var thumbFile: String
-    /// 보정에 사용된 모서리 좌표 (nil이면 보정 없이 원본 그대로)
+    /// 보정에 사용된 모서리 좌표 (nil이면 보정 없이 원본 그대로).
+    /// `rotation` 만큼 돌려 바로 세운 원본 기준이다.
     var corners: Quad?
     /// 자동 감지로 보정되었는지 여부
     var autoDetected: Bool
@@ -50,6 +63,15 @@ struct Slide: Identifiable, Codable, Equatable {
     var memo: String?
     /// 공부하기에서 고른 표시. nil = 아직 공부하지 않음.
     var studyMark: StudyMark?
+    /// 사용자가 돌린 횟수(시계 방향 90° 단위, 0...3). nil = 돌린 적 없음(기존 데이터 호환).
+    /// 원본 파일은 찍힌 그대로 두고 이 값만 적는다 — 보정본 · 썸네일은 돌린 방향으로 다시 만든다.
+    var rotation: Int?
+
+    /// 사용자가 단 태그(예: "시험문제"). nil = 단 적 없음, [] = 모두 뗌.
+    var tags: [String]?
+
+    /// 원본을 바로 세우려면 시계 방향으로 몇 번 돌려야 하는지(0...3).
+    var quarterTurns: Int { (((rotation ?? 0) % 4) + 4) % 4 }
 
     /// 가독성 보정이 켜져 있는지.
     var isEnhanced: Bool { enhanced == true && enhancedFile != nil }
@@ -131,6 +153,9 @@ struct Presentation: Identifiable, Codable, Equatable {
 
     var allRecordings: [Recording] { recordings ?? [] }
 
+    /// 이 발표의 장표에 달린 태그. 많이 단 것부터, 같으면 이름순.
+    var tags: [String] { SlideTag.ranked(slides) }
+
     /// 장표를 찍던 순간이 담긴 녹음과 그 안의 위치.
     func audioPosition(for slide: Slide) -> (recording: Recording, offset: TimeInterval)? {
         guard let recording = allRecordings.first(where: { $0.covers(slide.createdAt) }) else { return nil }
@@ -171,5 +196,41 @@ struct Presentation: Identifiable, Codable, Equatable {
             .sorted { $0.t < $1.t }
         guard let first = candidates.first else { return nil }
         return candidates.last(where: { $0.t <= time })?.id ?? first.id
+    }
+}
+
+/// 장표 태그. 따로 목록을 두지 않는다 — 어느 장표에든 달려 있는 이름이 곧 태그 목록이다.
+enum SlideTag {
+    /// 앞뒤 공백을 떼고 한 줄로 만든다. 빈 이름이면 nil.
+    static func clean(_ raw: String) -> String? {
+        let name = raw.split(whereSeparator: \.isNewline).joined(separator: " ")
+            .trimmingCharacters(in: .whitespaces)
+        return name.isEmpty ? nil : String(name.prefix(30))
+    }
+
+    /// 같은 태그인지. 대소문자 · 악센트는 가리지 않는다.
+    static func same(_ a: String, _ b: String) -> Bool {
+        a.compare(b, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
+    }
+
+    /// 장표들에 달린 태그를 많이 단 것부터, 같으면 이름순으로.
+    static func ranked(_ slides: some Sequence<Slide>) -> [String] {
+        var counts: [(name: String, count: Int)] = []
+        for tag in slides.flatMap({ $0.tags ?? [] }) {
+            if let index = counts.firstIndex(where: { same($0.name, tag) }) {
+                counts[index].count += 1
+            } else {
+                counts.append((tag, 1))
+            }
+        }
+        return counts
+            .sorted { $0.count != $1.count ? $0.count > $1.count : $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            .map(\.name)
+    }
+}
+
+extension Slide {
+    func hasTag(_ tag: String) -> Bool {
+        tags?.contains { SlideTag.same($0, tag) } ?? false
     }
 }

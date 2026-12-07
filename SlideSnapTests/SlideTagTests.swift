@@ -1,0 +1,39 @@
+import XCTest
+@testable import SlideSnap
+
+final class SlideTagTests: XCTestCase {
+
+    private func slide(_ tags: [String]?) -> Slide {
+        var slide = Slide(id: UUID(), createdAt: Date(), originalFile: "o", correctedFile: "c", thumbFile: "t",
+                          corners: nil, autoDetected: false)
+        slide.tags = tags
+        return slide
+    }
+
+    func test_이름을_다듬는다() {
+        XCTAssertEqual(SlideTag.clean("  시험문제 \n"), "시험문제")
+        XCTAssertNil(SlideTag.clean("   "))
+        XCTAssertEqual(SlideTag.clean(String(repeating: "가", count: 50))?.count, 30)
+    }
+
+    func test_대소문자가_달라도_같은_태그다() {
+        XCTAssertTrue(slide(["Exam"]).hasTag("exam"))
+        XCTAssertFalse(slide(nil).hasTag("exam"))
+    }
+
+    func test_많이_단_태그가_앞에_온다() {
+        let slides = [slide(["중요"]), slide(["시험문제", "중요"]), slide(["시험문제"]), slide(["시험문제"]), slide([])]
+        XCTAssertEqual(SlideTag.ranked(slides), ["시험문제", "중요"])
+    }
+
+    func test_태그는_Pro_에서_열린다() {
+        XCTAssertEqual(ProFeature.tags.tier, .pro)
+    }
+
+    func test_태그를_모르는_옛_저장_파일도_읽는다() throws {
+        let old = #"{"id":"\#(UUID().uuidString)","createdAt":0,"originalFile":"o","correctedFile":"c","thumbFile":"t","autoDetected":false}"#
+        let slide = try JSONDecoder().decode(Slide.self, from: Data(old.utf8))
+        XCTAssertNil(slide.tags)
+        XCTAssertEqual(slide.quarterTurns, 0)
+    }
+}

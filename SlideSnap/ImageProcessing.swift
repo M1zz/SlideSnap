@@ -154,6 +154,20 @@ enum ImageProcessor {
 }
 
 extension UIImage {
+    /// 시계 방향으로 90° 씩 돌린 그림. 픽셀은 그대로 두고 방향만 적으므로 가볍다(화면에 띄울 때는 이것으로 충분하다).
+    /// 픽셀까지 돌려야 하면 뒤에 `orientationNormalized()` 를 붙인다.
+    func turned(quarterTurns: Int) -> UIImage {
+        guard let cgImage, imageOrientation == .up else { return self }
+        let orientation: UIImage.Orientation
+        switch ((quarterTurns % 4) + 4) % 4 {
+        case 1: orientation = .right
+        case 2: orientation = .down
+        case 3: orientation = .left
+        default: return self
+        }
+        return UIImage(cgImage: cgImage, scale: scale, orientation: orientation)
+    }
+
     /// EXIF 회전 정보를 실제 픽셀에 반영해 orientation이 .up인 이미지로 만듭니다.
     func orientationNormalized() -> UIImage {
         guard imageOrientation != .up else { return self }
@@ -303,7 +317,9 @@ enum SlideFactory {
     /// 모서리를 새로 지정해 보정본을 다시 만듭니다. quad가 nil이면 원본 그대로 사용합니다.
     static func reprocess(slide: Slide, quad: Quad?, in directory: URL) -> Slide? {
         let originalURL = directory.appendingPathComponent(slide.originalFile)
-        guard let original = UIImage(contentsOfFile: originalURL.path) else { return nil }
+        guard let stored = UIImage(contentsOfFile: originalURL.path) else { return nil }
+        // 원본 파일은 찍힌 그대로다. 사용자가 돌려 둔 만큼 돌려 세운 뒤에 편다.
+        let original = stored.turned(quarterTurns: slide.quarterTurns).orientationNormalized()
 
         var updated = slide
         let corrected: UIImage
@@ -336,6 +352,17 @@ enum SlideFactory {
             }
         }
 
+        return updated
+    }
+
+    /// 장표를 시계 방향으로 90° 돌립니다. 원본 파일은 건드리지 않고 돌린 횟수만 적은 뒤,
+    /// 모서리도 같이 돌려 보정본 · 가독성 보정본 · 썸네일 · 인식한 글자를 다시 만듭니다.
+    static func rotate(slide: Slide, in directory: URL) -> Slide? {
+        var turned = slide
+        turned.rotation = (slide.quarterTurns + 1) % 4
+        guard var updated = reprocess(slide: turned, quad: slide.corners?.rotatedClockwise(), in: directory) else { return nil }
+        // 돌리기는 모서리를 손으로 고친 것이 아니다.
+        updated.autoDetected = slide.autoDetected
         return updated
     }
 

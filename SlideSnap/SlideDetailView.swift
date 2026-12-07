@@ -19,6 +19,8 @@ struct SlideDetailView: View {
     @State private var showingDeleteConfirm = false
     @State private var shareItem: ShareItem?
     @State private var isEnhancing = false
+    @State private var isRotating = false
+    @State private var showingTags = false
     /// 잘못 찍은 장표를 그 자리에서 다시 찍는다.
     @State private var retakeTarget: RetakeTarget?
 
@@ -88,6 +90,13 @@ struct SlideDetailView: View {
                         .padding(20)
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
                 }
+            } else if isRotating {
+                ZStack {
+                    Color.black.opacity(0.25).ignoresSafeArea()
+                    ProgressView()
+                        .padding(20)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+                }
             }
         }
         .onChange(of: playback.currentTime) { _, time in
@@ -116,50 +125,7 @@ struct SlideDetailView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    if let slide = currentSlide {
-                        Button {
-                            toggleEnhance(slide)
-                        } label: {
-                            Label(slide.isEnhanced ? String(localized: "가독성 보정 끄기") : String(localized: "가독성 보정"),
-                                  systemImage: slide.isEnhanced ? "wand.and.stars.inverse" : ProFeature.enhance.icon("wand.and.stars"))
-                        }
-                    }
-
-                    if Capture.isAvailable, let index = currentIndex {
-                        Button {
-                            retakeTarget = RetakeTarget(id: currentSlideID, number: index + 1)
-                        } label: {
-                            Label("다시 찍기", systemImage: "arrow.triangle.2.circlepath.camera")
-                        }
-                    }
-
-                    Button {
-                        showingAdjust = true
-                    } label: {
-                        Label("모서리 조정", systemImage: "crop.rotate")
-                    }
-
-                    Button {
-                        if let slide = currentSlide {
-                            shareItem = ShareItem(url: store.imageURL(store.displayFile(for: slide)))
-                        }
-                    } label: {
-                        Label("이미지 공유", systemImage: "square.and.arrow.up")
-                    }
-
-                    if let headline = slideHeadline {
-                        Button {
-                            askInLectureQ(headline)
-                        } label: {
-                            Label("질문 노트에 질문 남기기", systemImage: "questionmark.bubble")
-                        }
-                    }
-
-                    Button(role: .destructive) {
-                        showingDeleteConfirm = true
-                    } label: {
-                        Label("삭제", systemImage: "trash")
-                    }
+                    moreMenu
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }
@@ -167,13 +133,16 @@ struct SlideDetailView: View {
             }
         }
         .sheet(isPresented: $showingAdjust) {
-            if let slide = currentSlide, let original = store.loadImage(slide.originalFile) {
+            if let slide = currentSlide, let original = uprightOriginal(slide) {
                 CornerAdjustView(image: original, initialQuad: slide.corners ?? .defaultInset) { newQuad in
                     Task {
                         await store.updateCorners(newQuad, slideID: slide.id, presentationID: presentationID)
                     }
                 }
             }
+        }
+        .sheet(isPresented: $showingTags) {
+            SlideTagsView(presentationID: presentationID, slideID: currentSlideID)
         }
         .sheet(item: $shareItem) { item in
             ShareSheet(items: [item.url])
@@ -189,6 +158,77 @@ struct SlideDetailView: View {
                 deleteCurrent()
             }
             Button("취소", role: .cancel) {}
+        }
+    }
+
+    /// 더 보기 메뉴의 내용. 본문이 길어 타입 검사가 버거워지지 않게 따로 둔다.
+    @ViewBuilder
+    private var moreMenu: some View {
+        if let slide = currentSlide {
+            Button {
+                toggleEnhance(slide)
+            } label: {
+                Label(slide.isEnhanced ? String(localized: "가독성 보정 끄기") : String(localized: "가독성 보정"),
+                      systemImage: slide.isEnhanced ? "wand.and.stars.inverse" : ProFeature.enhance.icon("wand.and.stars"))
+            }
+        }
+
+        if Capture.isAvailable, let index = currentIndex {
+            Button {
+                retakeTarget = RetakeTarget(id: currentSlideID, number: index + 1)
+            } label: {
+                Label("다시 찍기", systemImage: "arrow.triangle.2.circlepath.camera")
+            }
+        }
+
+        Button {
+            showingAdjust = true
+        } label: {
+            Label("모서리 조정", systemImage: "crop.rotate")
+        }
+
+        if let slide = currentSlide {
+            Button {
+                rotate(slide)
+            } label: {
+                Label("오른쪽으로 돌리기", systemImage: "rotate.right")
+            }
+        }
+
+        if let slide = currentSlide {
+            let tagged = !(slide.tags ?? []).isEmpty
+            Button {
+                // 태그 달기는 Pro 기능이다. 이미 단 태그를 보고 떼는 것은 늘 된다.
+                if tagged || purchases.allows(.tags) {
+                    showingTags = true
+                } else {
+                    paywallFeature = .tags
+                }
+            } label: {
+                Label("태그", systemImage: tagged ? "tag.fill" : ProFeature.tags.icon("tag"))
+            }
+        }
+
+        Button {
+            if let slide = currentSlide {
+                shareItem = ShareItem(url: store.imageURL(store.displayFile(for: slide)))
+            }
+        } label: {
+            Label("이미지 공유", systemImage: "square.and.arrow.up")
+        }
+
+        if let headline = slideHeadline {
+            Button {
+                askInLectureQ(headline)
+            } label: {
+                Label("질문 노트에 질문 남기기", systemImage: "questionmark.bubble")
+            }
+        }
+
+        Button(role: .destructive) {
+            showingDeleteConfirm = true
+        } label: {
+            Label("삭제", systemImage: "trash")
         }
     }
 
@@ -521,7 +561,7 @@ struct SlideDetailView: View {
 
     private func slideImage(_ slide: Slide) -> some View {
         Group {
-            if let image = store.loadImage(showOriginal ? slide.originalFile : store.displayFile(for: slide)) {
+            if let image = showOriginal ? uprightOriginal(slide) : store.loadImage(store.displayFile(for: slide)) {
                 ZoomableImage(image: image)
                     .padding(.horizontal, 12)
                     // VoiceOver: 장표 번호와 인식한 글자를 읽어 준다.
@@ -541,6 +581,21 @@ struct SlideDetailView: View {
         return text.isEmpty
             ? Text("장표 \(number)")
             : Text("장표 \(number)") + Text(verbatim: ", ") + Text("장표 글자: \(text)")
+    }
+
+    /// 원본 사진. 파일은 찍힌 그대로이고, 사용자가 돌려 둔 만큼 돌려 세워 보여 준다.
+    private func uprightOriginal(_ slide: Slide) -> UIImage? {
+        store.loadImage(slide.originalFile)?.turned(quarterTurns: slide.quarterTurns)
+    }
+
+    /// 장표를 오른쪽으로 90° 돌린다. 거꾸로 찍힌 장표는 두 번 누른다.
+    private func rotate(_ slide: Slide) {
+        guard !isRotating else { return }
+        isRotating = true
+        Task {
+            await store.rotateSlide(slide.id, presentationID: presentationID)
+            isRotating = false
+        }
     }
 
     /// 가독성 보정을 켜거나 끈다.
@@ -583,6 +638,37 @@ struct MemoBadge: View {
             .background(.black.opacity(0.55), in: Circle())
             .padding(3)
             .accessibilityLabel("메모 있음")
+    }
+}
+
+/// 태그가 달린 장표 썸네일 구석에 붙는 작은 표시.
+struct TagBadge: View {
+    let tags: [String]
+    var size: CGFloat = 11
+
+    var body: some View {
+        Image(systemName: "tag.fill")
+            .font(.system(size: size, weight: .semibold))
+            .foregroundStyle(.white)
+            .padding(size * 0.4)
+            .background(.black.opacity(0.55), in: Circle())
+            .padding(3)
+            .accessibilityLabel(Text("태그: \(tags.joined(separator: ", "))"))
+    }
+}
+
+/// 썸네일 왼쪽 아래의 표시들 — 메모 · 태그.
+struct SlideMarks: View {
+    let slide: Slide
+
+    var body: some View {
+        let tags = slide.tags ?? []
+        if slide.memo != nil || !tags.isEmpty {
+            HStack(spacing: -4) {
+                if slide.memo != nil { MemoBadge() }
+                if !tags.isEmpty { TagBadge(tags: tags) }
+            }
+        }
     }
 }
 
