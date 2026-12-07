@@ -267,6 +267,10 @@ struct SettingsView: View {
                     Label("리뷰 남기기", systemImage: "star")
                 }
             }
+            // Siri와 단축어 — 무엇을 말하면 되는지 (LeeoKit, 문구 원본은 SlideIntents.swift)
+            NavigationLink { LeeoShortcutsView(appName: SlideSnapSpec.displayName) } label: {
+                Label(LeeoShortcutsText.entry, systemImage: "square.2.layers.3d")
+            }
             // 앞으로 만들 기능 — 원본은 SlideSnapRoadmap.swift
             NavigationLink { RoadmapScreen() } label: {
                 Label(LeeoRoadmapText.entry, systemImage: "calendar")
