@@ -84,7 +84,7 @@ final class CloudSync: ObservableObject {
         var recording: Recording
     }
 
-    private var metadataURL: URL {
+    private nonisolated static var metadataURL: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("cloud-sync.json")
@@ -95,14 +95,16 @@ final class CloudSync: ObservableObject {
     }
 
     /// 앱 시작 시 저장소와 연결한다. 동기화가 켜져 있으면 엔진을 띄운다.
+    ///
+    /// 기록 파일 읽기와 CKContainer · 엔진 만들기는 메인 밖에서 한다 — 앱 시작이 멈칫하지 않게.
+    /// 엔진이 뜨기 전에 생긴 변경은 `pending` 에 줄 세웠다가 엔진이 뜨면 그대로 넘기고,
+    /// 그 사이 부른 `syncNow` 는 엔진이 뜰 때까지 기다린다. 그래서 빠지는 올리기가 없다.
     func attach(_ store: Store) {
         guard self.store == nil else { return }
         self.store = store
         store.sync = self
         guard isEnabled else { return }
-        loadMetadata()
-        lastSyncedAt = metadata.lastSyncedAt
-        startEngine()
+        starting = Task { await startEngine(loadingMetadata: true) }
     }
 
     // MARK: - 켜기 / 끄기
@@ -125,7 +127,9 @@ final class CloudSync: ObservableObject {
         UserDefaults.standard.set(true, forKey: Self.enabledKey)
         metadata = Metadata()
         saveMetadata()
-        startEngine()
+        let start = Task { await startEngine(loadingMetadata: false) }
+        starting = start
+        await start.value
         // 처음 켜면 이 기기의 기존 데이터를 모두 올린다(다른 기기 데이터와는 합쳐진다).
         engine?.state.add(pendingDatabaseChanges: [.saveZone(CKRecordZone(zoneID: Self.zoneID))])
         if let store { track(save: store.allRecordIDs) }
@@ -136,11 +140,14 @@ final class CloudSync: ObservableObject {
     func disable() {
         isEnabled = false
         UserDefaults.standard.set(false, forKey: Self.enabledKey)
+        generation += 1
+        starting = nil
+        pending = []
         engine = nil
         metadata = Metadata()
         metadataSave?.cancel()
         // 이미 줄 선 쓰기 뒤에서 지운다 — 지운 파일이 되살아나지 않게
-        let url = metadataURL
+        let url = Self.metadataURL
         Self.saveQueue.async { try? FileManager.default.removeItem(at: url) }
         lastSyncedAt = nil
         lastError = nil
@@ -148,6 +155,7 @@ final class CloudSync: ObservableObject {
 
     /// 지금 바로 주고받는다(앱이 앞으로 올 때 등).
     func syncNow() async {
+        await starting?.value
         guard let engine else { return }
         isSyncing = true
         defer { isSyncing = false }
@@ -164,7 +172,11 @@ final class CloudSync: ObservableObject {
     // MARK: - 로컬 변경 알림
 
     func track(save: [SyncRecordID] = [], delete: [SyncRecordID] = []) {
-        guard let engine else { return }
+        guard let engine else {
+            // 켜져 있는데 엔진이 아직 뜨는 중이면 줄 세워 두었다가 뜨면 넘긴다.
+            if isEnabled { pending.append((save, delete)) }
+            return
+        }
         var changes: [CKSyncEngine.PendingRecordZoneChange] = []
         changes += save.map { .saveRecord($0.ckRecordID) }
         changes += delete.map { .deleteRecord($0.ckRecordID) }
@@ -175,19 +187,41 @@ final class CloudSync: ObservableObject {
 
     // MARK: - 엔진
 
-    private func startEngine() {
-        let configuration = CKSyncEngine.Configuration(
-            database: CKContainer(identifier: Self.containerID).privateCloudDatabase,
-            stateSerialization: metadata.engineState,
-            delegate: self
-        )
-        engine = CKSyncEngine(configuration)
+    /// 엔진이 뜨기 전에 들어온 로컬 변경(순서대로).
+    private var pending: [(save: [SyncRecordID], delete: [SyncRecordID])] = []
+    /// 엔진을 띄우는 중이면 그 작업. `syncNow` 가 기다린다.
+    private var starting: Task<Void, Never>?
+    /// 끌 때마다 올린다 — 끄기 전에 시작한 띄우기가 늦게 끝나도 엔진을 붙이지 않게.
+    private var generation = 0
+
+    /// 기록 파일 읽기와 엔진 만들기를 메인 밖에서 하고, 다 되면 줄 세운 변경을 넘긴다.
+    private func startEngine(loadingMetadata: Bool) async {
+        let current = generation
+        if loadingMetadata {
+            let loaded = await Task.detached(priority: .userInitiated) { Self.readMetadata() }.value
+            guard current == generation else { return }
+            if let loaded { metadata = loaded }
+            lastSyncedAt = metadata.lastSyncedAt
+        }
+        let state = metadata.engineState
+        let engine = await Task.detached(priority: .userInitiated) { [self] in
+            CKSyncEngine(CKSyncEngine.Configuration(
+                database: CKContainer(identifier: Self.containerID).privateCloudDatabase,
+                stateSerialization: state,
+                delegate: self
+            ))
+        }.value
+        guard current == generation else { return }
+        self.engine = engine
+        starting = nil
+        let queued = pending
+        pending = []
+        for change in queued { track(save: change.save, delete: change.delete) }
     }
 
-    private func loadMetadata() {
-        guard let data = try? Data(contentsOf: metadataURL),
-              let decoded = try? JSONDecoder().decode(Metadata.self, from: data) else { return }
-        metadata = decoded
+    private nonisolated static func readMetadata() -> Metadata? {
+        guard let data = try? Data(contentsOf: metadataURL) else { return nil }
+        return try? JSONDecoder().decode(Metadata.self, from: data)
     }
 
     /// 엔진 이벤트마다 부른다. 이벤트마다 장표 수만큼 커지는 파일을 메인에서 통째로 다시 쓰면
@@ -199,7 +233,7 @@ final class CloudSync: ObservableObject {
             try? await Task.sleep(for: .seconds(1))
             guard let self, !Task.isCancelled, self.isEnabled else { return }
             let snapshot = self.metadata
-            let url = self.metadataURL
+            let url = Self.metadataURL
             Self.saveQueue.async {
                 guard let data = try? JSONEncoder().encode(snapshot) else { return }
                 try? data.write(to: url, options: .atomic)
