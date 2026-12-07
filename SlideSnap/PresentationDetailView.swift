@@ -107,6 +107,9 @@ struct PresentationDetailView: View {
 
     let presentationID: UUID
 
+    /// 새 디자인(밀착 인화지) 미리 써 보기. 기본 꺼짐 — 꺼져 있으면 지금 화면 그대로다 (→ ContactSheet.swift).
+    @AppStorage(Contact.switchKey) private var newDesign = false
+
     @State private var showingCamera = false
     /// 잘못 찍은 장표를 그 자리에서 다시 찍는다.
     @State private var retakeTarget: RetakeTarget?
@@ -150,7 +153,7 @@ struct PresentationDetailView: View {
                 if presentation.slides.isEmpty {
                     emptyState
                 } else {
-                    grid(presentation)
+                    roll(grid(presentation), presentation)
                 }
             } else {
                 Color.clear
@@ -291,7 +294,8 @@ struct PresentationDetailView: View {
                 ? String(localized: "장표 선택")
                 : String(localized: "\(selectedIDs.count)장 선택")
         }
-        return presentation?.title ?? ""
+        // 새 디자인은 제목을 인화지 위에 크게 적는다.
+        return newDesign ? "" : presentation?.title ?? ""
     }
 
     // MARK: - 툴바
@@ -318,6 +322,26 @@ struct PresentationDetailView: View {
                     Label("삭제", systemImage: "trash")
                 }
                 .disabled(selectedIDs.isEmpty)
+            }
+        } else if newDesign {
+            // 새 디자인: 공부하기 · 이어 찍기는 아래 단추로 내려가고, 나머지는 모두 ⋯ 안에 있다.
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button {
+                        showingNotes = true
+                    } label: {
+                        Label("발표 노트", systemImage: hasNotes ? "sparkles.rectangle.stack.fill" : "sparkles.rectangle.stack")
+                    }
+                    moreMenuItems
+                } label: {
+                    if isExporting {
+                        ProgressView()
+                    } else {
+                        Image(systemName: "ellipsis")
+                    }
+                }
+                .disabled(isExporting)
+                .accessibilityLabel("더 보기")
             }
         } else {
             if !(presentation?.slides.isEmpty ?? true) {
@@ -350,40 +374,7 @@ struct PresentationDetailView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button {
-                        startRename()
-                    } label: {
-                        Label("이름 변경", systemImage: "pencil")
-                    }
-                    Button {
-                        showingPhotoImport = true
-                    } label: {
-                        Label("사진에서 가져오기", systemImage: "photo.on.rectangle.angled")
-                    }
-                    if !(presentation?.slides.isEmpty ?? true) {
-                        Divider()
-                        Button {
-                            shareImages()
-                        } label: {
-                            Label("전체 이미지 공유", systemImage: "photo.on.rectangle")
-                        }
-                        pdfMenu()
-                        notesExportButtons()
-                        saveToFilesMenu()
-                        Divider()
-                        Button {
-                            enterSelection()
-                        } label: {
-                            Label("선택", systemImage: "checkmark.circle")
-                        }
-                        if (presentation?.slides.count ?? 0) >= 2 {
-                            Button {
-                                showingDuplicates = true
-                            } label: {
-                                Label("겹친 장표 정리", systemImage: "rectangle.on.rectangle.slash")
-                            }
-                        }
-                    }
+                    moreMenuItems
                 } label: {
                     if isExporting {
                         ProgressView()
@@ -393,6 +384,45 @@ struct PresentationDetailView: View {
                 }
                 .disabled(isExporting)
                 .accessibilityLabel("더 보기")
+            }
+        }
+    }
+
+    /// 더 보기 메뉴의 내용 — 이름 변경 · 가져오기 · 공유와 내보내기 · 선택 · 겹친 장표 정리. 지금 화면과 새 디자인이 같이 쓴다.
+    @ViewBuilder
+    private var moreMenuItems: some View {
+        Button {
+            startRename()
+        } label: {
+            Label("이름 변경", systemImage: "pencil")
+        }
+        Button {
+            showingPhotoImport = true
+        } label: {
+            Label("사진에서 가져오기", systemImage: "photo.on.rectangle.angled")
+        }
+        if !(presentation?.slides.isEmpty ?? true) {
+            Divider()
+            Button {
+                shareImages()
+            } label: {
+                Label("전체 이미지 공유", systemImage: "photo.on.rectangle")
+            }
+            pdfMenu()
+            notesExportButtons()
+            saveToFilesMenu()
+            Divider()
+            Button {
+                enterSelection()
+            } label: {
+                Label("선택", systemImage: "checkmark.circle")
+            }
+            if (presentation?.slides.count ?? 0) >= 2 {
+                Button {
+                    showingDuplicates = true
+                } label: {
+                    Label("겹친 장표 정리", systemImage: "rectangle.on.rectangle.slash")
+                }
             }
         }
     }
@@ -484,13 +514,14 @@ struct PresentationDetailView: View {
 
     private func grid(_ presentation: Presentation) -> some View {
         ScrollView {
+            if newDesign { rollHeader(presentation) }
             // 응원 부탁 — 장표를 꽤 담아 온 Pro 에게만, 드물게(촬영을 마치고 돌아온 자리)
             if !isSelecting && purchases.tier == .pro {
                 LeeoTipAskSlot<SlideSnapSpec>(tipJar: SlideSnapTip.tipJar,
                                               reached: SlideSnapTipMoments.reachedNow(in: store.presentations))
                     .padding([.horizontal, .top])
             }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: thumbMin), spacing: 10)], spacing: 10) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: thumbMin), spacing: 10)], spacing: newDesign ? 14 : 10) {
                 ForEach(Array(presentation.slides.enumerated()), id: \.element.id) { index, slide in
                     if isSelecting {
                         Button {
@@ -567,7 +598,117 @@ struct PresentationDetailView: View {
         }
     }
 
+    // MARK: - 새 디자인: 한 통의 밀착 인화지 (→ ContactSheet.swift)
+
+    /// 검은 바탕과, 아래의 "공부하기 · 남은 N장" 하나 + 이어 찍기.
+    @ViewBuilder
+    private func roll(_ base: some View, _ presentation: Presentation) -> some View {
+        if newDesign {
+            base
+                .background(Contact.ink.ignoresSafeArea())
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if !isSelecting {
+                        let remaining = presentation.slides.filter { $0.studyMark != .known }.count
+                        HStack(spacing: 8) {
+                            Button {
+                                showingStudy = true
+                            } label: {
+                                if remaining > 0 {
+                                    Text("공부하기 · 남은 \(remaining)장")
+                                } else {
+                                    Text("공부하기")
+                                }
+                            }
+                            .buttonStyle(ContactFillButtonStyle())
+                            .keyboardShortcut("l")
+                            if Capture.isAvailable {
+                                Button {
+                                    showingCamera = true
+                                } label: {
+                                    Image(systemName: "camera.fill")
+                                        .frame(minWidth: 28)
+                                }
+                                .buttonStyle(ContactOutlineButtonStyle(fills: false))
+                                .accessibilityLabel("촬영하기")
+                            }
+                        }
+                        .frame(maxWidth: 520)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .frame(maxWidth: .infinity)
+                        .background(Contact.ink)
+                    }
+                }
+        } else {
+            base
+        }
+    }
+
+    /// 제목과, 필름 가장자리 글자처럼 적은 날짜 · 장 수 · 아는 장 수.
+    private func rollHeader(_ presentation: Presentation) -> some View {
+        let known = presentation.slides.filter { $0.studyMark == .known }.count
+        return VStack(alignment: .leading, spacing: 4) {
+            Text(presentation.title)
+                .font(.title2.weight(.bold))
+                .foregroundStyle(Contact.paper)
+                .accessibilityAddTraits(.isHeader)
+            (Text(verbatim: Contact.date(presentation.createdAt, time: false) + " · ")
+             + Text("\(presentation.slides.count)장")
+             + (known > 0 ? Text(verbatim: " · ") + Text("알았어요 \(known)장") : Text(verbatim: "")))
+                .font(Contact.mono(.caption))
+                .foregroundStyle(Contact.film)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal)
+        .padding(.top, 4)
+    }
+
+    /// 번호 붙은 인화지 한 칸. 표시(메모 · 인식 못 함 · 고르기)는 지금 화면과 같은 뜻이다.
+    private func contactThumbnail(_ slide: Slide, number: Int) -> some View {
+        let selected = selectedIDs.contains(slide.id)
+        return ContactFrame(image: store.loadImage(slide.thumbFile), number: number,
+                            known: slide.studyMark == .known, selected: selected) {
+            ZStack {
+                if slide.memo != nil {
+                    MemoBadge()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                }
+                if slide.corners == nil && !isSelecting {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .font(.caption)
+                        .foregroundStyle(Contact.paper)
+                        .padding(4)
+                        .background(Contact.ink.opacity(0.75), in: Circle())
+                        .padding(5)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .accessibilityLabel("장표를 인식하지 못해 원본 그대로예요. 모서리 조정에서 직접 지정할 수 있어요.")
+                }
+                if isSelecting {
+                    Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                        .font(.title3)
+                        .foregroundStyle(selected ? Contact.green : Contact.paper)
+                        .background(Circle().fill(Contact.ink.opacity(0.6)))
+                        .padding(5)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .accessibilityHidden(true)
+                }
+            }
+        }
+        .opacity(isSelecting && !selected ? 0.6 : 1)
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
     private func thumbnail(_ slide: Slide, number: Int) -> some View {
+        if newDesign {
+            contactThumbnail(slide, number: number)
+        } else {
+            legacyThumbnail(slide, number: number)
+        }
+    }
+
+    /// 지금 화면의 장표 칸.
+    private func legacyThumbnail(_ slide: Slide, number: Int) -> some View {
         let selected = selectedIDs.contains(slide.id)
         return ZStack(alignment: .bottomTrailing) {
             SlideThumb(image: store.loadImage(slide.thumbFile))

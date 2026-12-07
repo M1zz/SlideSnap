@@ -11,6 +11,8 @@ struct SlideSnapApp: App {
     /// 구독 중인 사람에게 6개월째 · 갱신 7일 전에 한 번씩 보이는 '구독 졸업' (→ LeeoGraduation).
     @State private var showingGraduation = false
     @Environment(\.scenePhase) private var scenePhase
+    /// 새 디자인(밀착 인화지)을 켜면 라이트 모드에서도 앱이 늘 검다. 기본 꺼짐 (→ ContactSheet.swift).
+    @AppStorage(Contact.switchKey) private var newDesign = false
 
     init() {
         // 금고(예약 복원 · 업데이트 직전 백업) → 실행 카운트 → 페이월 퍼널 → 크래시 · 멈춤 진단을 한 번에 켠다.
@@ -28,6 +30,7 @@ struct SlideSnapApp: App {
                 .foldAware()
                 // 유료가 되면 콘페티, 모두에게 한 번은 감사 (LeeoKit — 판정은 LeeoStore 가 한다).
                 .leeoCelebrations(appName: SlideSnapSpec.displayName)
+                .preferredColorScheme(newDesign ? .dark : nil)
                 #if DEBUG
                 // `-reviewShot <상품 ID>` 면 앱 대신 그 상품의 심사 이미지 장면을 세운다 (→ ReviewShot.swift).
                 .reviewShotScene()

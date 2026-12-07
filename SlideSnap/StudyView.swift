@@ -19,7 +19,11 @@ struct StudyView: View {
     @EnvironmentObject private var purchases: PurchaseManager
     @Environment(\.dismiss) private var dismiss
 
-    private enum Scope: Hashable { case all, review }
+    /// 새 디자인(밀착 인화지) 미리 써 보기. 기본 꺼짐 — 꺼져 있으면 지금 화면 그대로다 (→ ContactSheet.swift).
+    @AppStorage(Contact.switchKey) private var newDesign = false
+
+    /// `remaining`(아직 '알았어요' 가 아닌 장표)은 새 디자인의 "공부하기 · 남은 N장" 만 쓴다.
+    private enum Scope: Hashable { case all, review, remaining }
 
     @State private var scope: Scope = .all
     /// 이번 바퀴에 도는 장표들. 바퀴를 시작할 때 정해 두고, 도중에 표시가 바뀌어도 그대로 돈다.
@@ -50,15 +54,16 @@ struct StudyView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color(.systemGroupedBackground))
-            .navigationTitle(presentation?.title ?? "")
+            .background(newDesign ? Contact.ink : Color(.systemGroupedBackground))
+            .navigationTitle(newDesign ? "" : presentation?.title ?? "")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarContent }
             .safeAreaInset(edge: .top) { header }
         }
         .onAppear {
             guard !started else { return }
-            startRound(.all)
+            // 새 디자인은 남은 장표부터 돈다. 다 알면 처음부터 전체.
+            startRound(newDesign && startIndex == 0 && !slides(.remaining).isEmpty ? .remaining : .all)
             index = min(startIndex, max(deck.count - 1, 0))
             revealed = startRevealed
         }
@@ -74,7 +79,11 @@ struct StudyView: View {
 
     private func slides(_ scope: Scope) -> [Slide] {
         let all = presentation?.slides ?? []
-        return scope == .all ? all : all.filter { $0.studyMark == .review }
+        switch scope {
+        case .all: return all
+        case .review: return all.filter { $0.studyMark == .review }
+        case .remaining: return all.filter { $0.studyMark != .known }
+        }
     }
 
     private func startRound(_ scope: Scope) {
@@ -102,7 +111,8 @@ struct StudyView: View {
 
     @ViewBuilder
     private var header: some View {
-        if !finished, !deck.isEmpty {
+        // 새 디자인은 진행을 위 가운데 "04 / 06" 으로 적고, 범위는 ⋯ 안에 둔다.
+        if !newDesign, !finished, !deck.isEmpty {
             VStack(spacing: 10) {
                 let reviewCount = slides(.review).count
                 if reviewCount > 0 || scope == .review {
@@ -126,7 +136,17 @@ struct StudyView: View {
 
     // MARK: - 카드
 
+    @ViewBuilder
     private func card(_ slide: Slide, in presentation: Presentation) -> some View {
+        if newDesign {
+            contactCard(slide, in: presentation)
+        } else {
+            legacyCard(slide, in: presentation)
+        }
+    }
+
+    /// 지금 화면의 카드.
+    private func legacyCard(_ slide: Slide, in presentation: Presentation) -> some View {
         let quiz = presentation.quizCard(for: slide.id)
         return ScrollView {
             VStack(spacing: 20) {
@@ -246,9 +266,167 @@ struct StudyView: View {
         .background(.bar)
     }
 
+    // MARK: - 새 디자인: 불 꺼진 강의실의 스크린 (→ ContactSheet.swift)
+
+    /// 장표가 스크린처럼 뜨고 네 귀퉁이에 초록 꺾쇠. 메모와 장표 글자는 먼저 떠올려 본 뒤 눌러서 본다.
+    private func contactCard(_ slide: Slide, in presentation: Presentation) -> some View {
+        let quiz = presentation.quizCard(for: slide.id)
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                Group {
+                    if let image = store.loadImage(store.displayFile(for: slide)) {
+                        Image(uiImage: image).resizable().scaledToFit()
+                    } else {
+                        SlideThumb(image: nil, placeholderIcon: "photo", placeholder: Contact.line)
+                            .aspectRatio(16.0 / 10.0, contentMode: .fit)
+                    }
+                }
+                .overlay {
+                    ContactCorners().stroke(Contact.green, style: StrokeStyle(lineWidth: 3, lineJoin: .miter))
+                }
+                .frame(maxHeight: 520)
+                .frame(maxWidth: .infinity)
+                .accessibilityLabel("장표")
+
+                Text("먼저 떠올려 보세요")
+                    .font(Contact.mono(.caption))
+                    .foregroundStyle(Contact.film)
+                    .padding(.top, 24)
+                Text(quiz?.question ?? String(localized: "이 장표에서 배운 것을 떠올려 본 뒤 답을 보세요."))
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Contact.paper)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 5)
+
+                Rectangle().fill(Contact.line).frame(height: 1)
+                    .padding(.top, 16)
+
+                if revealed {
+                    contactBack(slide, quiz: quiz)
+                        .padding(.top, 14)
+                        .transition(.opacity)
+                } else {
+                    Button {
+                        withAnimation(.snappy) { revealed = true }
+                    } label: {
+                        Text("눌러서 메모와 장표 글자 보기")
+                            .font(.body)
+                            .foregroundStyle(Contact.film)
+                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .keyboardShortcut(.space, modifiers: [])
+                }
+            }
+            .frame(maxWidth: 720, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.top, 14)
+            .padding(.bottom, 24)
+            .frame(maxWidth: .infinity)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { contactActions(slide) }
+    }
+
+    /// 뒷면 — 답, 내 메모, 장표 글자. 카드 없이 줄글로.
+    private func contactBack(_ slide: Slide, quiz: QuizCard?) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            if let quiz {
+                contactBackSection("답", text: quiz.answer)
+            }
+            if let memo = slide.memo {
+                contactBackSection("메모", text: memo)
+            }
+            if let text = slide.recognizedText?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
+                contactBackSection("장표 글자", text: text)
+            }
+            if quiz == nil, slide.memo == nil, (slide.recognizedText ?? "").isEmpty {
+                Text("이 장표에는 글자나 메모가 없어요. 떠올린 내용이 맞았는지 스스로 골라 주세요.")
+                    .font(.callout)
+                    .foregroundStyle(Contact.film)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func contactBackSection(_ title: LocalizedStringKey, text: String) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(title)
+                .font(Contact.mono(.caption))
+                .foregroundStyle(Contact.film)
+            Text(text)
+                .font(.body)
+                .foregroundStyle(Contact.paper)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    /// 아래 단추 — 다시 볼래요(흰 테두리) · 알았어요(초록). 답을 펼치지 않고도 고를 수 있다. 키보드: ← · →, 스페이스는 펼치기.
+    private func contactActions(_ slide: Slide) -> some View {
+        HStack(spacing: 8) {
+            Button("다시 볼래요") { mark(.review, slide) }
+                .buttonStyle(ContactOutlineButtonStyle())
+                .keyboardShortcut(.leftArrow, modifiers: [])
+            Button("알았어요") { mark(.known, slide) }
+                .buttonStyle(ContactFillButtonStyle())
+                .keyboardShortcut(.rightArrow, modifiers: [])
+        }
+        .frame(maxWidth: 520)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity)
+        .background(Contact.ink)
+    }
+
+    /// 한 바퀴 끝. 초록은 모두 잡았을 때만.
+    private func contactSummary(_ presentation: Presentation) -> some View {
+        let round = presentation.slides.filter { deck.contains($0.id) }
+        let known = round.filter { $0.studyMark == .known }.count
+        let review = slides(.review).count
+        return VStack(spacing: 24) {
+            Image(systemName: review == 0 ? "checkmark" : "arrow.triangle.2.circlepath")
+                .font(.system(size: 44, weight: .bold))
+                .foregroundStyle(review == 0 ? Contact.green : Contact.paper)
+                .accessibilityHidden(true)
+            VStack(spacing: 8) {
+                Text("한 바퀴 끝났어요")
+                    .font(.title2.weight(.bold))
+                    .foregroundStyle(Contact.paper)
+                Text("알았어요 \(known)장 · 다시 볼래요 \(round.count - known)장")
+                    .font(Contact.mono(.footnote))
+                    .foregroundStyle(Contact.film)
+                    .multilineTextAlignment(.center)
+            }
+            VStack(spacing: 8) {
+                if review > 0 {
+                    Button("다시 볼 장표 \(review)장 공부하기") { startRound(.review) }
+                        .buttonStyle(ContactFillButtonStyle(green: false))
+                    Button("처음부터 다시") { startRound(.all) }
+                        .buttonStyle(ContactOutlineButtonStyle())
+                } else {
+                    Button("처음부터 다시") { startRound(.all) }
+                        .buttonStyle(ContactFillButtonStyle(green: false))
+                }
+            }
+            .frame(maxWidth: 360)
+        }
+        .padding(32)
+    }
+
     // MARK: - 한 바퀴 끝
 
+    @ViewBuilder
     private func summary(_ presentation: Presentation) -> some View {
+        if newDesign {
+            contactSummary(presentation)
+        } else {
+            legacySummary(presentation)
+        }
+    }
+
+    /// 지금 화면의 한 바퀴 끝.
+    private func legacySummary(_ presentation: Presentation) -> some View {
         let round = presentation.slides.filter { deck.contains($0.id) }
         let known = round.filter { $0.studyMark == .known }.count
         let review = slides(.review).count
@@ -293,11 +471,39 @@ struct StudyView: View {
         ToolbarItem(placement: .cancellationAction) {
             Button("닫기", systemImage: "xmark") { dismiss() }
         }
+        if newDesign, !finished, !deck.isEmpty {
+            ToolbarItem(placement: .principal) {
+                Text(verbatim: "\(Contact.number(index + 1)) / \(Contact.number(deck.count))")
+                    .font(Contact.mono(.subheadline))
+                    .foregroundStyle(Contact.film)
+            }
+        }
         ToolbarItem(placement: .primaryAction) {
             if makingQuiz {
                 ProgressView(value: quizProgress)
                     .frame(width: 80)
                     .accessibilityLabel("복습 문제를 만드는 중이에요")
+            } else if newDesign {
+                // 새 디자인: 복습 문제 만들기와 범위 고르기를 ⋯ 하나에 모은다.
+                Menu {
+                    if Summarizer.status == .available {
+                        Button {
+                            makeQuiz()
+                        } label: {
+                            Label(presentation?.quiz == nil ? "AI 복습 문제 만들기" : "복습 문제 다시 만들기",
+                                  systemImage: ProFeature.summary.icon("sparkles"))
+                        }
+                        Divider()
+                    }
+                    Button("전체 \(slides(.all).count)") { startRound(.all) }
+                    let reviewCount = slides(.review).count
+                    if reviewCount > 0 {
+                        Button("다시 볼 것 \(reviewCount)") { startRound(.review) }
+                    }
+                } label: {
+                    Image(systemName: "ellipsis")
+                }
+                .accessibilityLabel("더 보기")
             } else if Summarizer.status == .available {
                 Button {
                     makeQuiz()

@@ -37,6 +37,12 @@ struct PresentationListView: View {
 
     @State private var searchText = ""
 
+    /// 새 디자인(밀착 인화지) 미리 써 보기. 기본 꺼짐 — 꺼져 있으면 지금 화면 그대로다 (→ ContactSheet.swift).
+    @AppStorage(Contact.switchKey) private var newDesign = false
+    /// 새 디자인에서 검색칸을 펼쳤는가.
+    @State private var contactSearching = false
+    @FocusState private var contactSearchFocused: Bool
+
     #if DEBUG
     /// 스크린샷 데모 모드에서 띄우는 공유 화면.
     @State private var demoShareModel: ShareModel?
@@ -185,10 +191,9 @@ struct PresentationListView: View {
 
     /// 내용 · 제목 · 검색 · 다음 화면으로 가는 길 · 툴바.
     private var routed: some View {
-        content
-        .navigationTitle(isSelecting ? String(localized: "\(selectedIDs.count)개 선택") : "")
-        .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $searchText, prompt: "장표 텍스트·제목 검색")
+        chrome(content
+            .navigationTitle(isSelecting ? String(localized: "\(selectedIDs.count)개 선택") : "")
+            .navigationBarTitleDisplayMode(.inline))
         .navigationDestination(for: UUID.self) { id in
             PresentationDetailView(presentationID: id)
                 .onAppear { stackTop = (id, nil) }
@@ -198,6 +203,20 @@ struct PresentationListView: View {
                 .onAppear { stackTop = (route.presentationID, route) }
         }
         .toolbar { toolbarContent }
+    }
+
+    /// 화면 틀. 지금 화면은 내비게이션 막대와 검색칸, 새 디자인은 검은 바탕에 제목 줄과 아래 셔터.
+    @ViewBuilder
+    private func chrome(_ base: some View) -> some View {
+        if newDesign {
+            base
+                .toolbar(.hidden, for: .navigationBar)
+                .safeAreaInset(edge: .top, spacing: 0) { contactHeader }
+                .safeAreaInset(edge: .bottom, spacing: 0) { contactFooter }
+                .background(Contact.ink.ignoresSafeArea())
+        } else {
+            base.searchable(text: $searchText, prompt: "장표 텍스트·제목 검색")
+        }
     }
 
     /// 카메라 · 사진 · 피드백 · 설정 · 페이월처럼 위로 띄우는 화면.
@@ -250,7 +269,8 @@ struct PresentationListView: View {
         }
         .fullScreenCover(isPresented: Binding(get: { demoStudyID != nil }, set: { if !$0 { demoStudyID = nil } })) {
             if let demoStudyID {
-                StudyView(presentationID: demoStudyID, startIndex: 3, startRevealed: true)
+                // 새 디자인은 답을 가린 첫 모습이 요점이라 펼치지 않는다.
+                StudyView(presentationID: demoStudyID, startIndex: 3, startRevealed: !newDesign)
                     .environmentObject(store)
                     .environmentObject(purchases)
             }
@@ -549,8 +569,11 @@ struct PresentationListView: View {
                 } description: {
                     Text("강의 장표를 찍거나, 찍어 둔 사진을 가져오세요.")
                 } actions: {
-                    Button("장표 찍기", systemImage: "camera") { openCamera() }
-                        .buttonStyle(.borderedProminent)
+                    // 새 디자인은 아래 셔터가 "장표 찍기" 다.
+                    if !newDesign {
+                        Button("장표 찍기", systemImage: "camera") { openCamera() }
+                            .buttonStyle(.borderedProminent)
+                    }
                     Button("사진에서 가져오기", systemImage: "photo.on.rectangle.angled") { showingPhotoImport = true }
                 }
             } else {
@@ -564,10 +587,195 @@ struct PresentationListView: View {
                         .buttonStyle(.borderedProminent)
                 }
             }
+        } else if newDesign {
+            contactList
         } else if isGridView {
             presentationsGrid
         } else {
             presentationsList
+        }
+    }
+
+    // MARK: - 새 디자인: 밀착 인화지 (→ ContactSheet.swift)
+
+    /// 강의마다 번호 붙은 장표가 한 줄로 선다. 색 표지 카드 · 목록/그리드 고르기는 없다.
+    private var contactList: some View {
+        List {
+            if showsUpgradeNudge {
+                upgradeNudge
+                    .listRowSeparator(.hidden)
+                    .listRowBackground(Contact.ink)
+            }
+            ForEach(store.presentations) { presentation in
+                let shown = split && !isSelecting && presentation.id == shownPresentationID
+                let picked = isSelecting && selectedIDs.contains(presentation.id)
+                Button {
+                    if isSelecting { toggleSelect(presentation.id) } else { open(presentation.id) }
+                } label: {
+                    ContactLectureRow(presentation: presentation, shown: shown,
+                                      picked: isSelecting ? picked : nil, image: store.loadImage)
+                }
+                .buttonStyle(.plain)
+                .listRowBackground(Contact.ink)
+                .listRowSeparatorTint(Contact.line)
+                .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
+                .accessibilityAddTraits(shown || picked ? .isSelected : [])
+                .swipeActions(edge: .leading) {
+                    if !isSelecting {
+                        Button {
+                            startRename(presentation)
+                        } label: {
+                            Label("이름 변경", systemImage: "pencil")
+                        }
+                        .tint(Contact.line)
+                    }
+                }
+                .contextMenu {
+                    if !isSelecting {
+                        Button {
+                            startRename(presentation)
+                        } label: {
+                            Label("이름 변경", systemImage: "pencil")
+                        }
+                        Button(role: .destructive) {
+                            store.deletePresentation(presentation.id)
+                        } label: {
+                            Label("삭제", systemImage: "trash")
+                        }
+                    }
+                }
+            }
+            .onDelete(perform: isSelecting ? nil : delete)
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+    }
+
+    /// 새 디자인에서 검색칸이 펼쳐져 있는가(치는 중이거나 찾는 말이 있다).
+    private var contactSearchActive: Bool { contactSearching || !searchText.isEmpty }
+
+    /// 위 줄: 앱 이름, 검색, 더 보기(사진에서 가져오기 · 빈 발표 · 합치기 · 설정). 합칠 발표를 고르는 중이면 취소 · 합치기.
+    private var contactHeader: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 6) {
+                if isSelecting {
+                    Button("취소") { exitSelection() }
+                    Spacer(minLength: 8)
+                    Text("\(selectedIDs.count)개 선택")
+                        .font(Contact.mono(.subheadline))
+                        .foregroundStyle(Contact.film)
+                    Spacer(minLength: 8)
+                    Button {
+                        showingMergeConfirm = true
+                    } label: {
+                        Text(selectedIDs.count >= 2 ? "합치기 (\(selectedIDs.count))" : "합치기" as LocalizedStringKey)
+                            .fontWeight(.bold)
+                    }
+                    .disabled(selectedIDs.count < 2)
+                    .opacity(selectedIDs.count < 2 ? 0.45 : 1)
+                } else {
+                    Text(verbatim: SlideSnapSpec.displayName)
+                        .font(.title2.weight(.bold))
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer(minLength: 8)
+                    Button {
+                        if contactSearchActive {
+                            searchText = ""
+                            contactSearching = false
+                        } else {
+                            contactSearching = true
+                            contactSearchFocused = true
+                        }
+                    } label: {
+                        Image(systemName: "magnifyingglass")
+                            .font(.title3)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel("장표 텍스트·제목 검색")
+                    .keyboardShortcut("f")
+                    contactMoreMenu
+                }
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(Contact.paper)
+            .frame(minHeight: 44)
+            if contactSearchActive, !isSelecting {
+                HStack(spacing: 8) {
+                    TextField("장표 텍스트·제목 검색", text: $searchText)
+                        .focused($contactSearchFocused)
+                        .submitLabel(.search)
+                        .autocorrectionDisabled()
+                        .foregroundStyle(Contact.paper)
+                    Button {
+                        searchText = ""
+                        contactSearching = false
+                    } label: {
+                        Image(systemName: "xmark")
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Contact.film)
+                    .accessibilityLabel("닫기")
+                }
+                .overlay(alignment: .bottom) { Rectangle().fill(Contact.paper).frame(height: 1) }
+                .padding(.bottom, 8)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 4)
+        .background(Contact.ink)
+    }
+
+    private var contactMoreMenu: some View {
+        Menu {
+            Button {
+                guard allowsNewPresentation() else { return }
+                showingPhotoImport = true
+            } label: {
+                Label("사진에서 가져오기", systemImage: newPresentationIcon("photo.on.rectangle.angled"))
+            }
+            Button {
+                guard allowsNewPresentation() else { return }
+                newTitle = Store.defaultTitle()
+                showingNewAlert = true
+            } label: {
+                Label("빈 발표 만들기", systemImage: newPresentationIcon("rectangle.badge.plus"))
+            }
+            .keyboardShortcut("n")
+            if store.presentations.count >= 2 {
+                Button {
+                    enterSelection()
+                } label: {
+                    Label("발표 합치기", systemImage: "arrow.triangle.merge")
+                }
+            }
+            Divider()
+            Button {
+                showingSettings = true
+            } label: {
+                Label("설정", systemImage: "gearshape")
+            }
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(.title3)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel("더 보기")
+    }
+
+    /// 아래 가운데 셔터. 찍는 기기에서만, 고르는 중 · 찾는 중에는 비킨다.
+    @ViewBuilder
+    private var contactFooter: some View {
+        if Capture.isAvailable, !isSelecting, !contactSearchActive {
+            ContactShutter { openCamera() }
+                .keyboardShortcut("k")
+                .padding(.top, 8)
+                .padding(.bottom, 6)
+                .frame(maxWidth: .infinity)
+                .background(Contact.ink)
         }
     }
 
@@ -793,12 +1001,24 @@ struct PresentationListView: View {
         if results.isEmpty {
             ContentUnavailableView.search(text: searchText)
         } else {
-            List(results) { result in
+            contactPlain(List(results) { result in
                 let route = SlideRoute(presentationID: result.presentationID, slideID: result.id)
                 openLink(route, open: { openSlide(route) }) {
                     searchRow(result)
                 }
-            }
+                .listRowBackground(newDesign ? Contact.ink : nil)
+                .listRowSeparatorTint(newDesign ? Contact.line : nil)
+            })
+        }
+    }
+
+    /// 새 디자인에서는 검색 결과도 둥근 카드 없이 검은 바탕 위의 줄로 놓는다. 지금 화면은 그대로.
+    @ViewBuilder
+    private func contactPlain(_ list: some View) -> some View {
+        if newDesign {
+            list.listStyle(.plain).scrollContentBackground(.hidden)
+        } else {
+            list
         }
     }
 
