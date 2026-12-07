@@ -654,7 +654,7 @@ struct PresentationListView: View {
     /// 새 디자인에서 검색칸이 펼쳐져 있는가(치는 중이거나 찾는 말이 있다).
     private var contactSearchActive: Bool { contactSearching || !searchText.isEmpty }
 
-    /// 위 줄: 앱 이름, 검색, 더 보기(사진에서 가져오기 · 빈 발표 · 합치기 · 설정). 합칠 발표를 고르는 중이면 취소 · 합치기.
+    /// 위 줄: 목록 제목(저장된 장표), 검색, 더 보기(사진에서 가져오기 · 빈 발표 · 합치기 · 설정). 합칠 발표를 고르는 중이면 취소 · 합치기.
     private var contactHeader: some View {
         VStack(spacing: 0) {
             HStack(spacing: 6) {
@@ -674,7 +674,7 @@ struct PresentationListView: View {
                     .disabled(selectedIDs.count < 2)
                     .opacity(selectedIDs.count < 2 ? 0.45 : 1)
                 } else {
-                    Text(verbatim: SlideSnapSpec.displayName)
+                    Text("저장된 장표")
                         .font(.title2.weight(.bold))
                         .accessibilityAddTraits(.isHeader)
                     Spacer(minLength: 8)
