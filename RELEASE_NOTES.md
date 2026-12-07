@@ -3,6 +3,176 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.50.1
+
+### 앱스토어 (한국어)
+
+거꾸로 찍힌 장표를 바로 돌릴 수 있어요
+태그를 달아 필요한 장표만 모아 봐요
+Keynote 파일로 내보낼 수 있어요
+앱이 더 빨리 열려요
+
+### App Store (English)
+
+Rotate a slide that was shot sideways
+Tag slides to see just the ones you need
+Export your slides as a Keynote file
+The app opens faster
+
+### App Store (en-GB)
+
+Rotate a slide that was shot sideways
+Tag slides to see just the ones you need
+Export your slides as a Keynote file
+The app opens faster
+
+### App Store (zh-Hans)
+
+拍歪的幻灯片可以直接旋转
+添加标签，只看需要的幻灯片
+可导出为 Keynote 文件
+应用启动更快
+
+### App Store (zh-Hant)
+
+拍歪的投影片可以直接旋轉
+加上標籤，只看需要的投影片
+可輸出為 Keynote 檔案
+App 開啟更快
+
+### App Store (Japanese)
+
+横向きに写ったスライドを回転できます
+タグを付けて必要なスライドだけ表示
+Keynoteファイルに書き出せます
+アプリの起動が速くなりました
+
+### App Store (Russian)
+
+Поверните слайд, снятый боком
+Отмечайте слайды тегами и смотрите нужные
+Экспорт слайдов в файл Keynote
+Приложение открывается быстрее
+
+### App Store (Spanish)
+
+Gira una diapositiva que salió torcida
+Etiqueta diapositivas y ve solo esas
+Exporta tus diapositivas a Keynote
+La app se abre más rápido
+
+### App Store (German)
+
+Seitlich aufgenommene Folien drehen
+Folien taggen und gezielt anzeigen
+Folien als Keynote-Datei exportieren
+Die App startet schneller
+
+### App Store (French)
+
+Pivotez une diapo prise de travers
+Taguez vos diapos pour les retrouver
+Exportez vos diapos au format Keynote
+L’app s’ouvre plus vite
+
+### App Store (Italian)
+
+Ruota una slide scattata di lato
+Aggiungi tag e vedi solo le slide utili
+Esporta le slide come file Keynote
+L’app si apre più in fretta
+
+### App Store (pt-BR)
+
+Gire um slide que saiu de lado
+Marque slides e veja só os que importam
+Exporte seus slides para o Keynote
+O app abre mais rápido
+
+### App Store (Thai)
+
+หมุนสไลด์ที่ถ่ายมาเอียงได้แล้ว
+ติดแท็กแล้วดูเฉพาะสไลด์ที่ต้องการ
+ส่งออกเป็นไฟล์ Keynote ได้
+แอปเปิดเร็วขึ้น
+
+### App Store (Vietnamese)
+
+Xoay slide bị chụp ngang
+Gắn thẻ để chỉ xem các slide cần thiết
+Xuất slide thành tệp Keynote
+Ứng dụng mở nhanh hơn
+
+### App Store (Czech)
+
+Otočte snímek vyfocený na bok
+Označte snímky štítkem a zobrazte jen je
+Exportujte snímky do Keynote
+Aplikace se otevírá rychleji
+
+### App Store (Danish)
+
+Roter et slide, der blev taget på siden
+Tag slides, og se kun dem, du vil
+Eksportér dine slides til Keynote
+Appen åbner hurtigere
+
+### App Store (Greek)
+
+Περιστρέψτε μια πλάγια διαφάνεια
+Βάλτε ετικέτες και δείτε όσες θέλετε
+Εξαγωγή διαφανειών σε αρχείο Keynote
+Η εφαρμογή ανοίγει πιο γρήγορα
+
+### App Store (Finnish)
+
+Käännä sivuttain kuvattu dia
+Merkitse diat tunnisteilla ja kokoa ne
+Vie diat Keynote-tiedostona
+Sovellus avautuu nopeammin
+
+### App Store (Indonesian)
+
+Putar slide yang terfoto miring
+Beri tag dan lihat slide yang perlu saja
+Ekspor slide sebagai file Keynote
+Aplikasi terbuka lebih cepat
+
+### App Store (Norwegian)
+
+Roter lysbilder som ble tatt sidelengs
+Merk lysbilder og se bare de du trenger
+Eksporter lysbildene til Keynote
+Appen åpnes raskere
+
+### App Store (Dutch)
+
+Draai een scheef gefotografeerde dia
+Tag dia’s en bekijk alleen die dia’s
+Exporteer je dia’s als Keynote-bestand
+De app opent sneller
+
+### App Store (Polish)
+
+Obróć slajd sfotografowany bokiem
+Oznacz slajdy tagiem i zobacz tylko je
+Eksportuj slajdy do pliku Keynote
+Aplikacja otwiera się szybciej
+
+### App Store (Swedish)
+
+Rotera en bild som togs på sidan
+Tagga bilder och visa bara de taggade
+Exportera bilderna som en Keynote-fil
+Appen öppnas snabbare
+
+### App Store (Turkish)
+
+Yan çekilen slaytı döndürün
+Etiketleyin, yalnızca o slaytları görün
+Slaytları Keynote dosyası olarak aktarın
+Uygulama daha hızlı açılıyor
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어)
