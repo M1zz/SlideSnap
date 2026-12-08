@@ -3,6 +3,152 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.50.2
+
+### 앱스토어 (한국어)
+
+Siri에게 발표의 글자를 가져와 달라고 하세요
+Siri로 발표를 PDF로 만들 수 있어요
+단축어로 다른 앱의 사진을 장표로 가져와요
+
+### App Store (English)
+
+Ask Siri for the text of a presentation
+Siri can turn a presentation into a PDF
+Bring in photos as slides with Shortcuts
+
+### App Store (en-GB)
+
+Ask Siri for the text of a presentation
+Siri can turn a presentation into a PDF
+Bring in photos as slides with Shortcuts
+
+### App Store (zh-Hans)
+
+可以让 Siri 取出一场演讲的文字
+可以让 Siri 把演讲导出为 PDF
+用快捷指令把其他 App 的照片导入为幻灯片
+
+### App Store (zh-Hant)
+
+可以請 Siri 取出一場簡報的文字
+可以請 Siri 把簡報輸出為 PDF
+用捷徑把其他 App 的照片匯入為投影片
+
+### App Store (Japanese)
+
+Siriに頼んで発表の文字を取り出せます
+Siriで発表をPDFにできます
+ショートカットで他のアプリの写真をスライドに取り込めます
+
+### App Store (Russian)
+
+Попросите Siri достать текст презентации
+Siri превратит презентацию в PDF
+Команды добавляют фото как слайды
+
+### App Store (Spanish)
+
+Pide a Siri el texto de una presentación
+Siri convierte una presentación en PDF
+Importa fotos como láminas con Atajos
+
+### App Store (German)
+
+Frag Siri nach dem Text eines Vortrags
+Siri macht aus einem Vortrag ein PDF
+Fotos per Kurzbefehl als Folien sichern
+
+### App Store (French)
+
+Siri extrait le texte d’une présentation
+Siri transforme une présentation en PDF
+Importez des photos avec Raccourcis
+
+### App Store (Italian)
+
+Siri ti dà il testo di una presentazione
+Siri trasforma una presentazione in PDF
+Importa foto come slide con Comandi
+
+### App Store (pt-BR)
+
+Peça à Siri o texto de uma apresentação
+A Siri converte uma apresentação em PDF
+Importe fotos como slides com Atalhos
+
+### App Store (Thai)
+
+ขอให้ Siri ดึงข้อความจากงานนำเสนอได้
+ให้ Siri แปลงงานนำเสนอเป็น PDF ได้
+ใช้คำสั่งลัดนำรูปจากแอปอื่นมาเป็นสไลด์
+
+### App Store (Vietnamese)
+
+Nhờ Siri lấy phần chữ của bài trình bày
+Siri chuyển bài trình bày thành PDF
+Dùng Phím tắt để nhập ảnh thành slide
+
+### App Store (Czech)
+
+Požádejte Siri o text prezentace
+Siri udělá z prezentace PDF
+Zkratky přidají fotky jako slajdy
+
+### App Store (Danish)
+
+Bed Siri om teksten fra en præsentation
+Siri laver en præsentation om til PDF
+Hent billeder ind som slides med Genveje
+
+### App Store (Greek)
+
+Το Siri σάς δίνει το κείμενο παρουσίασης
+Το Siri κάνει μια παρουσίαση PDF
+Εισαγωγή φωτογραφιών με τις Συντομεύσεις
+
+### App Store (Finnish)
+
+Pyydä Siriltä esityksen teksti
+Siri tekee esityksestä PDF:n
+Tuo kuvia dioiksi Pikakomennoilla
+
+### App Store (Indonesian)
+
+Minta Siri mengambil teks presentasi
+Siri mengubah presentasi menjadi PDF
+Impor foto jadi slide lewat Pintasan
+
+### App Store (Norwegian)
+
+Be Siri om teksten fra en presentasjon
+Siri gjør en presentasjon om til PDF
+Hent bilder som lysbilder med Snarveier
+
+### App Store (Dutch)
+
+Vraag Siri de tekst van een presentatie
+Siri maakt een pdf van een presentatie
+Zet foto’s om in dia’s met Opdrachten
+
+### App Store (Polish)
+
+Poproś Siri o tekst z prezentacji
+Siri zamieni prezentację w PDF
+Importuj zdjęcia jako slajdy ze Skrótów
+
+### App Store (Swedish)
+
+Be Siri om texten från en presentation
+Siri gör om en presentation till PDF
+Hämta in bilder som slides med Genvägar
+
+### App Store (Turkish)
+
+Siri’den bir sunumun metnini isteyin
+Siri bir sunumu PDF’e dönüştürür
+Kestirmeler ile fotoğrafları slayt yapın
+
 ## 2026.50.1
 
 ### 앱스토어 (한국어)
