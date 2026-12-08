@@ -30,6 +30,9 @@ struct SlideSnapApp: App {
                 .foldAware()
                 // 유료가 되면 콘페티, 모두에게 한 번은 감사 (LeeoKit — 판정은 LeeoStore 가 한다).
                 .leeoCelebrations(appName: SlideSnapSpec.displayName)
+                // 장표를 찍어 담은 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견).
+                //   근거(긍정 행동)는 촬영할 때 CameraCaptureView 가 센다.
+                .leeoSatisfactionCheck(SlideSnapSpec.self)
                 .preferredColorScheme(newDesign ? .dark : nil)
                 #if DEBUG
                 // `-reviewShot <상품 ID>` 면 앱 대신 그 상품의 심사 이미지 장면을 세운다 (→ ReviewShot.swift).
