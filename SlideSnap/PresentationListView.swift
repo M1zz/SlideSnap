@@ -1082,6 +1082,8 @@ struct PresentationListView: View {
             } else {
                 open(presentation.id)
                 UsageLog.snapshot(store, now: true)
+                // 핵심 행동 — 장표가 실제로 들어왔다(허브 '새로 온 사람이 남나').
+                LeeoAnalyticsCenter.track(.coreAction("import"))
             }
         }
     }
@@ -1112,6 +1114,7 @@ struct PresentationListView: View {
             if let lastID {
                 path = NavigationPath()
                 open(lastID)
+                LeeoAnalyticsCenter.track(.coreAction("import"))
             }
             if savedToRecent { showingSavedToRecentPaywall = true }
         }
@@ -1265,6 +1268,8 @@ struct PresentationListView: View {
             open(id)
             // 찍고 나온 것을 남긴다 — 장표가 아직 처리 중일 수 있어 숫자는 잠깐 뒤에 센다.
             UsageLog.event("capture")
+            // 핵심 행동 — 장표를 찍었다(허브 '새로 온 사람이 남나'). 하루 한 번만 나간다.
+            LeeoAnalyticsCenter.track(.coreAction("capture"))
             Task {
                 try? await Task.sleep(for: .seconds(5))
                 UsageLog.snapshot(store, now: true)
