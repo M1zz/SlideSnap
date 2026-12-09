@@ -13,6 +13,7 @@
 //    -SSDemoScreen search:<검색어>  장표 글자 검색 결과
 //    -SSDemoScreen share           공유 익스텐션 화면 (App Group의 DemoShare/ 사진으로)
 //    -SSDemoScreen paywall         요금제(무료 발표를 다 채운 자리에서 연 페이월)
+//    -SSDemoScreen firstCapture    첫 촬영 뒤 한 번 뜨는 페이월(첫 발표의 첫 장표로 보정 전후)
 //    -SSDemoScreen study           첫 발표 공부하기 — 메모를 단 넷째 장표의 답을 펼친 모습
 //    -SSDemoScreen demo            미리보기 영상: 정해진 시각에 스스로 한 바퀴 돈다 (→ DemoMode.timeline)
 //    -SSDemoMemo<n> <메모>         첫 발표의 n번째(0부터) 장표에 메모를 단다 (어느 화면과도 함께)
@@ -27,7 +28,7 @@ import Foundation
 
 enum DemoMode {
     enum Screen: Equatable {
-        case list, detail, slide(Int), notes, search(String), share, paywall, settings, study, demo
+        case list, detail, slide(Int), notes, search(String), share, paywall, firstCapture, settings, study, demo
     }
 
     static var screen: Screen? {
@@ -39,6 +40,7 @@ enum DemoMode {
         case "notes": return .notes
         case "share": return .share
         case "paywall": return .paywall
+        case "firstCapture": return .firstCapture
         case "settings": return .settings
         case "study": return .study
         case "demo": return .demo

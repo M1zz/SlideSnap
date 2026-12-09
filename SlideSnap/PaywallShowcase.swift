@@ -15,14 +15,17 @@ import LeeoKit
 
 extension ProTier {
     /// 이 칸에서 새로 열리는 것의 그림. `first` 가 이 칸이면 그 장을 맨 앞에 둔다.
-    func showcases(first: ProFeature? = nil) -> [LeeoShowcase] {
+    /// `ownSlide` 가 있으면 또렷하게 보정 그림을 그 사람이 방금 찍은 장표의 전후로 바꾼다.
+    func showcases(first: ProFeature? = nil, ownSlide: OwnSlidePair? = nil) -> [LeeoShowcase] {
         var pages: [(ProFeature?, LeeoShowcase)] = switch self {
         case .free: []
         case .plus: [
             (.unlimitedPresentations, LeeoShowcase(id: "presentations", title: String(localized: "발표 무제한"),
                 detail: String(localized: "한 학기 강의도 학회 세션도 개수 걱정 없이 묶어요")) { PresentationsArt() }),
             (.enhance, LeeoShowcase(id: "enhance", title: String(localized: "또렷하게 보정"),
-                detail: String(localized: "그림자와 흐린 대비를 걷어 글자를 살려요")) { EnhanceArt() }),
+                detail: String(localized: "그림자와 흐린 대비를 걷어 글자를 살려요")) {
+                    if let ownSlide { OwnEnhanceArt(pair: ownSlide) } else { EnhanceArt() }
+                }),
             (.pdfLayouts, LeeoShowcase(id: "pdf", title: String(localized: "PDF 두 장 · 네 장씩"),
                 detail: String(localized: "한 쪽에 장표를 모아 종이를 아껴 인쇄해요")) { PDFLayoutArt() }),
         ]
@@ -130,6 +133,39 @@ private struct EnhanceArt: View {
                 .overlay(alignment: .topTrailing) { ArtBadge(systemImage: "wand.and.stars").offset(x: 14, y: -18) }
         }
         .padding(16)
+    }
+}
+
+/// 방금 찍은 장표 한 장의 보정 전후. 그림이 아니라 그 사람의 장표라서 무엇이 달라지는지 바로 보인다.
+struct OwnSlidePair {
+    let before: UIImage
+    let after: UIImage
+}
+
+/// 또렷하게 보정 — 방금 찍은 장표: 위가 지금, 아래가 보정한 것
+private struct OwnEnhanceArt: View {
+    let pair: OwnSlidePair
+
+    var body: some View {
+        VStack(spacing: 8) {
+            shot(pair.before)
+            Image(systemName: "arrow.down")
+                .font(.headline.weight(.bold))
+                .foregroundStyle(.secondary)
+            shot(pair.after)
+                .overlay(alignment: .topTrailing) { ArtBadge(systemImage: "wand.and.stars").offset(x: 12, y: -12) }
+        }
+        .padding(16)
+        .accessibilityHidden(true)
+    }
+
+    private func shot(_ image: UIImage) -> some View {
+        Image(uiImage: image)
+            .resizable()
+            .scaledToFit()
+            .frame(maxHeight: 100)
+            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+            .shadow(color: .black.opacity(0.1), radius: 4, y: 2)
     }
 }
 

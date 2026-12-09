@@ -21,6 +21,8 @@ struct PaywallView: View {
     var highlight: ProFeature?
     /// 무료 발표를 다 채운 채 찍어서, 찍은 장표를 가장 최근 발표에 담았는가.
     var savedToRecent = false
+    /// 첫 발표를 찍은 직후 한 번 뜨는 페이월이면, 그때 찍은 장표 한 장(보정 전). 또렷하게 보정을 그 장표로 보인다.
+    var ownSlide: UIImage? = nil
     /// 설정의 요금제 줄에서 **화면으로 넘어와** 열렸다 — 바깥 내비게이션을 쓰고 닫기 단추를 두지 않는다.
     var embedded = false
 
@@ -42,6 +44,8 @@ struct PaywallView: View {
     @State private var loadingProducts = true
     /// App Store 의 코드 사용 시트(오퍼 코드 · 선물받은 코드).
     @State private var redeemingCode = false
+    /// `ownSlide` 를 보정한 짝. 만드는 사이에는 그림 그대로다.
+    @State private var ownPair: OwnSlidePair?
 
     var body: some View {
         Group {
@@ -65,8 +69,14 @@ struct PaywallView: View {
             }
         }
         .task {
-            LeeoAnalyticsCenter.track(.paywallShown(reason: highlight?.rawValue ?? "profile"))
+            LeeoAnalyticsCenter.track(.paywallShown(reason: ownSlide != nil ? "firstCapture" : highlight?.rawValue ?? "profile"))
             await loadPlans()
+        }
+        .task {
+            guard let ownSlide else { return }
+            let before = ownSlide.downsampled(maxDimension: 900)
+            let after = await Task.detached(priority: .userInitiated) { ImageProcessor.enhanceReadability(before) }.value
+            if let after { ownPair = OwnSlidePair(before: before, after: after) }
         }
         #if DEBUG
         .onAppear { if let id = ReviewShot.productID { preselect(id) } }
@@ -93,7 +103,7 @@ struct PaywallView: View {
 
     private var page: some View {
         // 고른 칸의 기능 그림을 옆으로 넘겨 보인다. 들어온 자리의 기능이 첫 장이다 (→ PaywallShowcase.swift).
-        LeeoShowcasePaywall(showcases: shownTier.showcases(first: highlight)) {
+        LeeoShowcasePaywall(showcases: shownTier.showcases(first: highlight, ownSlide: ownPair)) {
             if let reason { reasonLine(reason) }
         } plans: {
             VStack(spacing: 12) {
@@ -144,6 +154,9 @@ struct PaywallView: View {
 
     /// 한도에 부딪혀 들어왔을 때 무엇에 막혔는지, 하던 것은 어떻게 됐는지 먼저 말한다.
     private var reason: String? {
+        if ownSlide != nil {
+            return String(localized: "방금 찍은 장표예요. Plus에서는 이렇게 또렷하게 볼 수 있어요.")
+        }
         if savedToRecent {
             return String(localized: "방금 찍은 장표는 가장 최근 발표에 담았어요. 새 발표로 따로 묶으려면 Plus가 필요해요.")
         }

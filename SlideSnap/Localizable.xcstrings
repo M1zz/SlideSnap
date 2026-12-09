@@ -62262,6 +62262,148 @@
           }
         }
       }
+    },
+    "방금 찍은 장표예요. Plus에서는 이렇게 또렷하게 볼 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is the slide you just took. With Plus, it looks this sharp."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is the slide you just took. With Plus, it looks this sharp."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tohle je snímek, který jste právě vyfotili. S Plus vypadá takhle ostře."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det er det dias, du lige har taget. Med Plus ser det så skarpt ud."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist die Folie, die du gerade aufgenommen hast. Mit Plus sieht sie so scharf aus."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτή είναι η διαφάνεια που μόλις τράβηξες. Με το Plus φαίνεται τόσο καθαρή."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta es la diapositiva que acabas de tomar. Con Plus se ve así de nítida."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä on juuri ottamasi dia. Plussalla se näyttää näin terävältä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voici la diapo que vous venez de prendre. Avec Plus, elle est aussi nette."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ini slide yang baru kamu foto. Dengan Plus, hasilnya setajam ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa è la slide che hai appena scattato. Con Plus diventa così nitida."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いま撮ったスライドです。Plus なら、ここまでくっきり見られます。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dette er lysbildet du nettopp tok. Med Plus blir det så skarpt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit is de dia die je net hebt gemaakt. Met Plus ziet hij er zo scherp uit."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To slajd, który właśnie zrobiłeś. Z Plus wygląda tak wyraźnie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este é o slide que você acabou de tirar. Com o Plus, ele fica nítido assim."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это слайд, который вы только что сняли. С Plus он выглядит вот так чётко."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det här är bilden du just tog. Med Plus blir den så här skarp."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นี่คือสไลด์ที่คุณเพิ่งถ่าย ใช้ Plus แล้วจะคมชัดแบบนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az önce çektiğin slayt bu. Plus ile bu kadar net görünür."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây là trang chiếu bạn vừa chụp. Với Plus, nó rõ nét như thế này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是你刚拍的幻灯片。用 Plus，它就能这么清晰。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是你剛拍的投影片。用 Plus，就能這麼清晰。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -80,6 +80,9 @@ struct PresentationListView: View {
     @State private var paywallFeature: ProFeature?
     /// 찍은(공유받은) 장표를 가장 최근 발표에 담은 뒤 띄우는 페이월.
     @State private var showingSavedToRecentPaywall = false
+    /// 첫 발표를 찍은 직후 한 번 띄우는 페이월 — 그때 찍은 장표 한 장. 무료 칸 사람에게 평생 한 번뿐이다.
+    @State private var firstCaptureSlide: FirstCaptureSlide?
+    @AppStorage("firstCapturePaywallShown") private var firstCapturePaywallShown = false
     /// Plus 평생 → Pro 평생 올리기 안내를 닫았는가. 한 번 닫으면 다시 서지 않는다.
     @AppStorage("proUpgradeNudgeDismissed") private var upgradeNudgeDismissed = false
     /// 안내가 섰다는 기록은 한 번만 — 목록을 스크롤할 때마다 다시 보내지 않게.
@@ -286,6 +289,7 @@ struct PresentationListView: View {
         .sheet(isPresented: $showingSavedToRecentPaywall) {
             PaywallView(highlight: .unlimitedPresentations, savedToRecent: true)
         }
+        .sheet(item: $firstCaptureSlide) { PaywallView(highlight: .enhance, ownSlide: $0.image) }
     }
 
     /// 알림창 — 의견 부탁 · 새 발표 · 제목 수정 · 합치기.
@@ -535,7 +539,7 @@ struct PresentationListView: View {
                 return feedbackPrompt.shouldPrompt
                     && !showingCamera && !showingOnboarding && !showingFeedback && !showingSettings
                     && !showingNewAlert && path.isEmpty
-                    && paywallFeature == nil && !showingSavedToRecentPaywall
+                    && paywallFeature == nil && !showingSavedToRecentPaywall && firstCaptureSlide == nil
             },
             // 닫는 것은 알림창의 단추들이 한다(dismiss · optOut). 여기서 상태를 바꾸지 않는다 —
             // 카메라 · 시트가 떠서 알림창이 내려갈 때 SwiftUI 가 화면을 그리는 중에 false 를 쓰는데,
@@ -1147,6 +1151,11 @@ struct PresentationListView: View {
             searchText = query
         case .paywall:
             paywallFeature = .unlimitedPresentations
+        case .firstCapture:
+            if let slide = first?.slides.first,
+               let image = UIImage(contentsOfFile: store.imageURL(slide.correctedFile).path) {
+                firstCaptureSlide = FirstCaptureSlide(image: image)
+            }
         case .settings:
             showingSettings = true
         case .study:
@@ -1260,9 +1269,29 @@ struct PresentationListView: View {
                 try? await Task.sleep(for: .seconds(5))
                 UsageLog.snapshot(store, now: true)
             }
-            if cameraOverLimit { showingSavedToRecentPaywall = true }
+            if cameraOverLimit {
+                showingSavedToRecentPaywall = true
+            } else {
+                offerAfterFirstCapture(id)
+            }
         } else if cameraCreatedNew {
             store.discardDraft(id)
+        }
+    }
+
+    /// 장표를 찍고 나온 무료 칸 사람에게 평생 한 번, 그 장표로 또렷하게 보정을 보여 준다(이미 쓰던 사람은 다음 촬영 뒤).
+    /// 쓸모를 막 느낀 자리라 사려는 마음이 가장 큰 때다. 찍은 장표를 잠깐 본 뒤에 뜨고, 닫으면 다시 뜨지 않는다.
+    /// 안내에서 해 본 예시 장표는 세지 않는다 — 자기 장표를 찍은 뒤라야 한다.
+    private func offerAfterFirstCapture(_ id: UUID) {
+        guard !firstCapturePaywallShown, purchases.isKnown, purchases.tier == .free else { return }
+        firstCapturePaywallShown = true
+        Task {
+            // 장표 처리가 끝나고 찍은 것이 화면에 보일 때까지.
+            try? await Task.sleep(for: .seconds(3))
+            guard let slide = store.presentation(id)?.slides.first,
+                  let image = UIImage(contentsOfFile: store.imageURL(slide.correctedFile).path),
+                  !showingCamera, paywallFeature == nil, !showingSavedToRecentPaywall else { return }
+            firstCaptureSlide = FirstCaptureSlide(image: image)
         }
     }
 
@@ -1296,6 +1325,12 @@ struct PresentationListView: View {
         formatter.setLocalizedDateFormatFromTemplate("yMdEHHmm")
         return formatter.string(from: date)
     }
+}
+
+/// 첫 촬영 뒤 페이월에 실을 장표 한 장.
+private struct FirstCaptureSlide: Identifiable {
+    let id = UUID()
+    let image: UIImage
 }
 
 // MARK: - 아이폰 듀오 결과 쪽
