@@ -3,6 +3,128 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.50.3
+
+### 앱스토어 (한국어)
+
+업데이트하면 새로 좋아진 점을 바로 보여 드려요
+더 안정적이고 매끄럽게 다듬었어요
+
+### App Store (en, en)
+
+See what's new right after each update
+Smoother and more reliable overall
+
+### App Store (en-GB)
+
+See what's new right after each update
+Smoother and more reliable overall
+
+### App Store (zh-Hans, zh-Hans)
+
+每次更新后，立即看到新的改进
+整体更稳定、更流畅
+
+### App Store (zh-Hant, zh-Hant)
+
+每次更新後，立刻看到新的改進
+整體更穩定、更流暢
+
+### App Store (ja, ja)
+
+アップデート後に新しくなった点をすぐ確認できます
+全体の安定性と動きを改善しました
+
+### App Store (Russian, ru)
+
+После обновления сразу видно, что нового
+Приложение стало стабильнее и плавнее
+
+### App Store (Spanish, es)
+
+Descubre las novedades justo al actualizar
+Más estable y fluida en general
+
+### App Store (German, de)
+
+Neuerungen siehst du direkt nach dem Update
+Insgesamt stabiler und flüssiger
+
+### App Store (French, fr)
+
+Découvrez les nouveautés dès la mise à jour
+Plus stable et plus fluide
+
+### App Store (Italian, it)
+
+Scopri le novità subito dopo l'aggiornamento
+Più stabile e fluida in generale
+
+### App Store (pt-BR, pt-BR)
+
+Veja as novidades logo depois de atualizar
+Mais estável e fluido no geral
+
+### App Store (Thai, th)
+
+ดูสิ่งใหม่ได้ทันทีหลังอัปเดต
+ทำงานเสถียรและลื่นไหลขึ้น
+
+### App Store (Vietnamese, vi)
+
+Xem ngay điểm mới sau mỗi lần cập nhật
+Ổn định và mượt mà hơn
+
+### App Store (Czech, cs)
+
+Novinky uvidíte hned po aktualizaci
+Celkově stabilnější a plynulejší
+
+### App Store (Danish, da)
+
+Se nyhederne lige efter opdateringen
+Generelt mere stabil og smidig
+
+### App Store (Greek, el)
+
+Δείτε τι νέο υπάρχει μόλις ενημερώσετε
+Πιο σταθερή και ομαλή λειτουργία
+
+### App Store (Finnish, fi)
+
+Näet uudistukset heti päivityksen jälkeen
+Vakaampi ja sujuvampi kokonaisuus
+
+### App Store (Indonesian, id)
+
+Lihat yang baru langsung setelah memperbarui
+Lebih stabil dan lancar
+
+### App Store (Norwegian, nb)
+
+Se nyhetene rett etter oppdateringen
+Mer stabil og jevnere i bruk
+
+### App Store (Dutch, nl)
+
+Zie direct na de update wat er nieuw is
+Stabieler en soepeler in gebruik
+
+### App Store (Polish, pl)
+
+Nowości zobaczysz zaraz po aktualizacji
+Stabilniejsze i płynniejsze działanie
+
+### App Store (Swedish, sv)
+
+Se nyheterna direkt efter uppdateringen
+Stabilare och smidigare överlag
+
+### App Store (Turkish, tr)
+
+Güncellemeden hemen sonra yenilikleri görün
+Daha kararlı ve akıcı çalışma
+
 ## 2026.50.2
 
 ### 앱스토어 (한국어)
