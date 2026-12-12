@@ -529,6 +529,24 @@ final class Store: ObservableObject {
         SlideTag.ranked(presentations.lazy.flatMap(\.slides))
     }
 
+    // MARK: - 태그 날짜
+
+    /// 태그에 건 날짜(예: "기말고사" → 12월 20일). 그 날까지 볼 장표라는 뜻이다.
+    /// 이 기기에만 둔다 — 기기 사이로는 아직 넘어가지 않는다(로드맵 tags.due.sync).
+    @Published private(set) var tagDates: [String: Date] = {
+        let stored = UserDefaults.standard.dictionary(forKey: Store.tagDatesKey) as? [String: Double] ?? [:]
+        return stored.mapValues(Date.init(timeIntervalSince1970:))
+    }()
+    private static let tagDatesKey = "tags.dates"
+
+    func date(forTag tag: String) -> Date? { tagDates[SlideTag.key(tag)] }
+
+    /// 태그에 날짜를 걸거나(nil 이면) 지운다.
+    func setDate(_ date: Date?, forTag tag: String) {
+        tagDates[SlideTag.key(tag)] = date
+        UserDefaults.standard.set(tagDates.mapValues(\.timeIntervalSince1970), forKey: Self.tagDatesKey)
+    }
+
     // MARK: - 녹음
 
     /// 촬영하며 녹음한 파일을 발표에 붙인다. 아직 초안이면 목록에 올린다(장표 없이 녹음만 한 강의도 남긴다).

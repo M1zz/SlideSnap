@@ -16,6 +16,17 @@ final class SlideTagTests: XCTestCase {
         XCTAssertEqual(SlideTag.clean(String(repeating: "가", count: 50))?.count, 30)
     }
 
+    func test_태그_날짜까지_남은_날을_센다() {
+        let calendar = Calendar.current
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 12, hour: 23))!
+        let exam = calendar.date(from: DateComponents(year: 2026, month: 12, day: 20, hour: 9))!
+        XCTAssertEqual(SlideTag.daysLeft(until: exam, from: now), 8)
+        XCTAssertEqual(SlideTag.daysLeft(until: now, from: now), 0)
+        XCTAssertNotNil(SlideTag.dueLabel(now, from: now))
+        XCTAssertNil(SlideTag.dueLabel(now, from: exam))
+        XCTAssertEqual(SlideTag.key("Éxam"), SlideTag.key("exam"))
+    }
+
     func test_즐겨찾기는_태그로_달린다() {
         XCTAssertEqual(SlideTag.clean(SlideTag.star), SlideTag.star)
         XCTAssertTrue(slide(["시험문제", SlideTag.star]).hasTag(SlideTag.star))

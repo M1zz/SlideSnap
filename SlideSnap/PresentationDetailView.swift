@@ -129,6 +129,9 @@ struct PresentationDetailView: View {
     /// 저장은 했지만 그림 파일을 찾지 못해 빠진 장표 수
     @State private var skippedOnSave: Int?
 
+    /// 날짜를 걸려고 고른 태그
+    @State private var datingTag: DatingTag?
+
     // 이름 변경
     @State private var showingRenameAlert = false
     @State private var renameText = ""
@@ -166,6 +169,11 @@ struct PresentationDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbarContent }
         .paywall(for: $paywallFeature)
+        .sheet(item: $datingTag) { tag in
+            TagDateSheet(tag: tag.name, date: store.date(forTag: tag.name) ?? .now) {
+                store.setDate($0, forTag: tag.name)
+            }
+        }
         #if os(iOS) && !targetEnvironment(macCatalyst)
         .fullScreenCover(isPresented: $showingCamera) {
             CameraCaptureView(presentationID: presentationID)
@@ -659,9 +667,25 @@ struct PresentationDetailView: View {
                     tagFilter = nil
                 }
                 ForEach(tags, id: \.self) { tag in
+                    let due = store.date(forTag: tag)
                     tagChip(Text(verbatim: tag), count: presentation.slides.filter { $0.hasTag(tag) }.count,
-                            selected: picked == tag) {
+                            selected: picked == tag, due: due) {
                         tagFilter = picked == tag ? nil : tag
+                    }
+                    // 길게 눌러 날짜를 건다 — "기말고사" 를 12월 20일까지.
+                    .contextMenu {
+                        Button {
+                            if purchases.allows(.tags) { datingTag = DatingTag(name: tag) } else { paywallFeature = .tags }
+                        } label: {
+                            Label("날짜 정하기", systemImage: ProFeature.tags.icon("calendar"))
+                        }
+                        if due != nil {
+                            Button(role: .destructive) {
+                                store.setDate(nil, forTag: tag)
+                            } label: {
+                                Label("날짜 지우기", systemImage: "calendar.badge.minus")
+                            }
+                        }
                     }
                 }
             }
@@ -670,12 +694,15 @@ struct PresentationDetailView: View {
         .padding(.top, 10)
     }
 
-    private func tagChip(_ title: Text, count: Int, selected: Bool, action: @escaping () -> Void) -> some View {
+    /// - Parameter due: 태그에 건 날짜. 남은 날을 옆에 적고, 지났으면 흐리게 둔다.
+    private func tagChip(_ title: Text, count: Int, selected: Bool, due: Date? = nil,
+                         action: @escaping () -> Void) -> some View {
+        let left = due.flatMap { SlideTag.dueLabel($0) }
         let fill: Color = newDesign ? Contact.green : .accentColor
         let onFill: Color = newDesign ? Contact.onGreen : .white
         let ink: Color = newDesign ? Contact.paper : .primary
         return Button(action: action) {
-            (title + Text(verbatim: " \(count)"))
+            (title + Text(verbatim: " \(count)") + Text(verbatim: left.map { " · \($0)" } ?? ""))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(selected ? onFill : ink)
                 .padding(.horizontal, 12)
@@ -685,6 +712,7 @@ struct PresentationDetailView: View {
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+        .opacity(due != nil && left == nil && !selected ? 0.45 : 1)
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
@@ -1098,5 +1126,43 @@ private struct SlideReorderDropDelegate: DropDelegate {
     func performDrop(info: DropInfo) -> Bool {
         dragging = nil
         return true
+    }
+}
+
+// MARK: - 태그 날짜
+
+private struct DatingTag: Identifiable {
+    let name: String
+    var id: String { name }
+}
+
+/// 태그에 날짜를 거는 달력. 제목이 태그 이름이다.
+private struct TagDateSheet: View {
+    let tag: String
+    @State var date: Date
+    let onSave: (Date) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            DatePicker(selection: $date, displayedComponents: .date) { Text(verbatim: tag) }
+                .datePickerStyle(.graphical)
+                .labelsHidden()
+                .padding(.horizontal)
+                .navigationTitle(Text(verbatim: tag))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("취소") { dismiss() }
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("저장") {
+                            onSave(date)
+                            dismiss()
+                        }
+                    }
+                }
+        }
+        .presentationDetents([.medium, .large])
     }
 }

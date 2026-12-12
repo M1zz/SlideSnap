@@ -221,6 +221,25 @@ enum SlideTag {
         a.compare(b, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
     }
 
+    /// 태그 날짜를 찾는 열쇠 — `same` 과 같은 기준으로 접은 이름.
+    static func key(_ tag: String) -> String {
+        tag.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+    }
+
+    /// 오늘부터 그 날까지 남은 날 수. 그 날이면 0, 지났으면 음수.
+    static func daysLeft(until date: Date, from now: Date = .now, calendar: Calendar = .current) -> Int {
+        calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: date)).day ?? 0
+    }
+
+    /// 태그 옆에 적는 남은 날("오늘" · "내일" · "8일 후"). 지난 날짜면 nil.
+    static func dueLabel(_ date: Date, from now: Date = .now) -> String? {
+        let days = daysLeft(until: date, from: now)
+        guard days >= 0 else { return nil }
+        let formatter = RelativeDateTimeFormatter()
+        formatter.dateTimeStyle = .named
+        return formatter.localizedString(from: DateComponents(day: days))
+    }
+
     /// 장표들에 달린 태그를 많이 단 것부터, 같으면 이름순으로.
     static func ranked(_ slides: some Sequence<Slide>) -> [String] {
         var counts: [(name: String, count: Int)] = []
