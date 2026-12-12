@@ -145,6 +145,10 @@ struct Presentation: Identifiable, Codable, Equatable {
     var summary: PresentationSummary?
     /// AI가 장표마다 만든 복습 문제 (nil = 아직 만들지 않음)
     var quiz: [QuizCard]?
+    /// 즐겨찾기한 발표인가 (nil = 한 적 없음, 기존 데이터 호환)
+    var favorite: Bool?
+
+    var isFavorite: Bool { favorite ?? false }
 
     /// 이 장표의 복습 문제.
     func quizCard(for slideID: UUID) -> QuizCard? {
@@ -201,6 +205,10 @@ struct Presentation: Identifiable, Codable, Equatable {
 
 /// 장표 태그. 따로 목록을 두지 않는다 — 어느 장표에든 달려 있는 이름이 곧 태그 목록이다.
 enum SlideTag {
+    /// 즐겨찾기 — 별표 한 번으로 다는 태그. 태그와 같은 길(모아 보기 · 동기화 · 표시)을 그대로 쓴다.
+    /// 언어를 타지 않게 이름 대신 기호로 둔다.
+    static let star = "★"
+
     /// 앞뒤 공백을 떼고 한 줄로 만든다. 빈 이름이면 nil.
     static func clean(_ raw: String) -> String? {
         let name = raw.split(whereSeparator: \.isNewline).joined(separator: " ")

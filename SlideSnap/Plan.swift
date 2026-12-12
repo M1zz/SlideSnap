@@ -51,6 +51,8 @@ enum ProFeature: String, CaseIterable, Identifiable {
     case notesExport
     /// 장표에 태그 달기(예: 시험문제). 이미 단 태그를 보고 모으고 떼는 것은 늘 된다.
     case tags
+    /// 세워 두기 — 폰을 세워 두면 장표가 바뀔 때마다 알아서 담고 녹음한다 (→ CameraCaptureView.standMode)
+    case standMode
     // iCloud 동기화는 모두에게 무료다 — iPhone 으로 찍고 iPad · Mac · Vision Pro 에서 공부하는 길이라 막지 않는다.
 
     var id: String { rawValue }
@@ -59,7 +61,7 @@ enum ProFeature: String, CaseIterable, Identifiable {
     var tier: ProTier {
         switch self {
         case .unlimitedPresentations, .enhance, .pdfLayouts: .plus
-        case .recording, .summary, .notesExport, .tags: .pro
+        case .recording, .summary, .notesExport, .tags, .standMode: .pro
         }
     }
 }

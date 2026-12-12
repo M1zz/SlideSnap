@@ -72,6 +72,7 @@ final class CloudSync: ObservableObject {
         var slideOrder: [UUID]
         var summary: PresentationSummary?
         var quiz: [QuizCard]?
+        var favorite: Bool?
     }
 
     private struct SlidePayload: Codable {
@@ -273,7 +274,8 @@ final class CloudSync: ObservableObject {
                 createdAt: presentation.createdAt,
                 slideOrder: presentation.slides.map(\.id),
                 summary: presentation.summary,
-                quiz: presentation.quiz
+                quiz: presentation.quiz,
+                favorite: presentation.favorite
             )
             guard let data = try? encoder.encode(payload) else { return nil }
             let record = baseRecord(type: "Presentation", id: recordID)
@@ -386,6 +388,8 @@ final class CloudSync: ObservableObject {
                 presentations[index].summary = payload.summary
                 // 복습 문제를 모르는 예전 버전이 발표를 다시 보내도 문제는 지우지 않는다.
                 presentations[index].quiz = payload.quiz ?? presentations[index].quiz
+                // 즐겨찾기도 같다 — 끌 때는 nil 이 아니라 false 를 보낸다.
+                presentations[index].favorite = payload.favorite ?? presentations[index].favorite
                 presentations[index].slides = Self.ordered(presentations[index].slides + orphanSlides, by: payload.slideOrder)
                 if !orphanRecordings.isEmpty {
                     presentations[index].recordings = presentations[index].allRecordings + orphanRecordings
@@ -398,7 +402,8 @@ final class CloudSync: ObservableObject {
                     slides: Self.ordered(orphanSlides, by: payload.slideOrder),
                     recordings: orphanRecordings.isEmpty ? nil : orphanRecordings,
                     summary: payload.summary,
-                    quiz: payload.quiz
+                    quiz: payload.quiz,
+                    favorite: payload.favorite
                 )
                 // 목록은 최근 발표가 위 — 만든 시각 순서에 맞춰 끼운다.
                 let insertAt = presentations.firstIndex(where: { $0.createdAt < payload.createdAt }) ?? presentations.count

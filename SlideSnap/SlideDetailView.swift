@@ -54,6 +54,25 @@ struct SlideDetailView: View {
         slides.firstIndex { $0.id == currentSlideID }
     }
 
+    /// 즐겨찾기 별표. 다는 것은 태그처럼 Pro 기능이고, 떼는 것은 늘 된다.
+    @ViewBuilder
+    private var starButton: some View {
+        if let slide = currentSlide {
+            let on = slide.hasTag(SlideTag.star)
+            Button {
+                if on || purchases.allows(.tags) {
+                    store.setTag(SlideTag.star, on: !on, slideID: slide.id, presentationID: presentationID)
+                } else {
+                    paywallFeature = .tags
+                }
+            } label: {
+                Image(systemName: on ? "star.fill" : ProFeature.tags.icon("star"))
+            }
+            .accessibilityLabel("즐겨찾기")
+            .accessibilityAddTraits(on ? .isSelected : [])
+        }
+    }
+
     private var currentSlide: Slide? {
         slides.first { $0.id == currentSlideID }
     }
@@ -123,6 +142,7 @@ struct SlideDetailView: View {
         .paywall(for: $paywallFeature)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) { starButton }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     moreMenu
@@ -657,14 +677,31 @@ struct TagBadge: View {
     }
 }
 
-/// 썸네일 왼쪽 아래의 표시들 — 메모 · 태그.
+/// 즐겨찾기한 장표의 별표.
+struct StarBadge: View {
+    var size: CGFloat = 11
+
+    var body: some View {
+        Image(systemName: "star.fill")
+            .font(.system(size: size, weight: .semibold))
+            .foregroundStyle(.yellow)
+            .padding(size * 0.4)
+            .background(.black.opacity(0.55), in: Circle())
+            .padding(3)
+            .accessibilityLabel("즐겨찾기")
+    }
+}
+
+/// 썸네일 왼쪽 아래의 표시들 — 즐겨찾기 · 메모 · 태그.
 struct SlideMarks: View {
     let slide: Slide
 
     var body: some View {
-        let tags = slide.tags ?? []
-        if slide.memo != nil || !tags.isEmpty {
+        let starred = slide.hasTag(SlideTag.star)
+        let tags = (slide.tags ?? []).filter { !SlideTag.same($0, SlideTag.star) }
+        if slide.memo != nil || starred || !tags.isEmpty {
             HStack(spacing: -4) {
+                if starred { StarBadge() }
                 if slide.memo != nil { MemoBadge() }
                 if !tags.isEmpty { TagBadge(tags: tags) }
             }

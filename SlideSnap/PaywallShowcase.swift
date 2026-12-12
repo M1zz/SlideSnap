@@ -38,6 +38,8 @@ extension ProTier {
                 detail: String(localized: "장표와 요약 · 메모를 한 파일로 내보내요")) { ExportArt() }),
             (.tags, LeeoShowcase(id: "tags", title: String(localized: "태그로 모아 보기"),
                 detail: String(localized: "시험에 나올 장표에 태그를 달고 그 장표만 모아 봐요")) { TagsArt() }),
+            (.standMode, LeeoShowcase(id: "stand", title: String(localized: "세워 두기"),
+                detail: String(localized: "폰을 세워 두면 장표가 바뀔 때마다 알아서 담아요")) { StandArt() }),
             (nil, LeeoShowcase(id: "plus", title: String(localized: "Plus의 모든 것"),
                 detail: String(localized: "Plus에서 열리는 것을 모두 그대로 써요")) { EverythingInPlusArt() }),
         ]
@@ -196,6 +198,26 @@ private struct PDFLayoutArt: View {
 // MARK: - Pro
 
 /// 녹음 · 받아쓰기: 장표 아래 소리 물결, 그 아래 받아쓴 글
+/// 세워 둔 폰 한 대와, 그 앞에서 차례로 담기는 장표들.
+private struct StandArt: View {
+    @Environment(\.leeoStyle) private var theme
+
+    var body: some View {
+        HStack(alignment: .bottom, spacing: 18) {
+            VStack(spacing: 6) {
+                ArtSlide(width: 70)
+                ArtSlide(width: 70, tint: theme.accent)
+                ArtSlide(width: 70)
+            }
+            Image(systemName: "iphone")
+                .font(.system(size: 64, weight: .light))
+                .foregroundStyle(theme.accent)
+                .rotationEffect(.degrees(-8))
+        }
+        .padding(16)
+    }
+}
+
 private struct RecordingArt: View {
     @Environment(\.leeoStyle) private var theme
     private let bars: [CGFloat] = [10, 22, 34, 18, 40, 26, 14, 30, 38, 20, 12, 28, 36, 16, 24, 10]

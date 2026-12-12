@@ -462,6 +462,7 @@ struct PlanComparisonTable: View {
             Row(title: String(localized: "AI 요약 · 복습 문제"), feature: .summary, free: .no, plus: .no, pro: .yes),
             Row(title: String(localized: "PowerPoint · Markdown 내보내기"), feature: .notesExport, free: .no, plus: .no, pro: .yes),
             Row(title: String(localized: "태그로 모아 보기"), feature: .tags, free: .no, plus: .no, pro: .yes),
+            Row(title: String(localized: "세워 두기"), feature: .standMode, free: .no, plus: .no, pro: .yes),
         ]
     }
 

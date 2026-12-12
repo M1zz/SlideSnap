@@ -94,7 +94,8 @@ final class CameraController: NSObject, ObservableObject {
     /// 감지 프레임이 센서 방향에서 시계 방향으로 돌아간 각도(초점 위치 변환용)
     private var frameRotationAngle: CGFloat = 90
     /// 감지 주기: 30fps에서 3프레임마다 = 초당 10번. 잠긴 동안은 6프레임마다로 늦춰 배터리·발열을 아낀다.
-    private var detectionInterval: Int { stableFrames >= lockFrames ? 6 : 3 }
+    /// 세워 두기에서는 화면이 초당 몇 장만 들어오므로 들어오는 대로 다 본다.
+    private var detectionInterval: Int { standFlag ? 1 : stableFrames >= lockFrames ? 6 : 3 }
     /// 이만큼 연달아 안정되면 잠금(약 0.5초)
     private let lockFrames = 5
     /// 이만큼 연달아 놓쳐야 테두리를 지운다(약 0.3초)
@@ -109,6 +110,7 @@ final class CameraController: NSObject, ObservableObject {
 
     // 자동 촬영 상태 (videoQueue에서만 접근)
     private var autoCaptureFlag = true            // autoCaptureEnabled의 스레드 안전 사본
+    private var standFlag = false                 // 세워 두기 중인가 (→ setStandMode)
     private var lastAutoCaptureAt: CFTimeInterval = 0
     private let autoCaptureCooldown: CFTimeInterval = 5.0   // 최소 자동 촬영 간격(초) — 너무 빠른 연속 촬영 방지
 
@@ -234,6 +236,38 @@ final class CameraController: NSObject, ObservableObject {
             if self.isConfigured && !self.session.isRunning {
                 self.session.startRunning()
                 self.log.info("startRunning returned +\(CACurrentMediaTime() - self.startRequestedAt, format: .fixed(precision: 2))s")
+            }
+        }
+    }
+
+    // MARK: - 세워 두기
+
+    /// 세워 두는 동안 초당 받는 화면 수. 장표는 몇 초에 한 번 바뀌므로 이 정도면 놓치지 않는다.
+    private static let standFrameRate: Double = 4
+
+    /// 세워 두기 — 폰을 세워 놓고 강의 내내 켜 두는 방식.
+    /// 손에 들고 찍을 때처럼 초당 30장을 받으면 한 시간 넘게 버티지 못하므로, 센서가 내보내는 화면 수부터 줄인다.
+    /// 사진 크기는 그대로라 담기는 장표의 화질은 같다. 켜져 있는 동안은 자동 촬영 설정과 상관없이 알아서 담는다.
+    func setStandMode(_ on: Bool) {
+        videoQueue.async { [weak self] in self?.standFlag = on }
+        sessionQueue.async { [weak self] in
+            guard let device = self?.videoDevice else { return }
+            do {
+                try device.lockForConfiguration()
+                if on {
+                    let slowest = device.activeFormat.videoSupportedFrameRateRanges.map(\.minFrameRate).min() ?? 30
+                    let rate = max(slowest.rounded(.up), Self.standFrameRate)
+                    let duration = CMTime(value: 1, timescale: CMTimeScale(rate))
+                    device.activeVideoMinFrameDuration = duration
+                    device.activeVideoMaxFrameDuration = duration
+                } else {
+                    // .invalid 는 '이 포맷의 기본값으로' 라는 뜻이다.
+                    device.activeVideoMinFrameDuration = .invalid
+                    device.activeVideoMaxFrameDuration = .invalid
+                }
+                device.unlockForConfiguration()
+            } catch {
+                return
             }
         }
     }
@@ -523,7 +557,7 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
     /// - 쿨다운은 전환 순간의 흐릿한 중간 프레임이 중복 촬영되는 것만 막는다.
     private func maybeAutoCapture() {
         // 직전 신호의 결과(저장/버림)를 기다리는 동안은 새로 내지 않는다.
-        guard autoCaptureFlag, !autoCapturePending else { return }
+        guard autoCaptureFlag || standFlag, !autoCapturePending else { return }
         let now = CACurrentMediaTime()
         guard now - lastAutoCaptureAt > autoCaptureCooldown else { return }
 

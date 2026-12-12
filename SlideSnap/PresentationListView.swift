@@ -20,7 +20,7 @@ struct PresentationListView: View {
     @State private var feedbackInitialType: FeedbackType = .improvement
 
     /// 목록/그리드 보기 선택(기억됨). 그리드는 썸네일 미리보기를 보여준다.
-    @AppStorage("presentationsGridView") private var isGridView = false
+    @AppStorage("presentationsGridView") private var isGridView = true
 
     @State private var renamingID: UUID?
     @State private var renameText = ""
@@ -400,38 +400,9 @@ struct PresentationListView: View {
                 .disabled(selectedIDs.count < 2)
             }
         } else {
-            ToolbarItem(placement: .topBarLeading) {
-                Menu {
-                    Button {
-                        showingSettings = true
-                    } label: {
-                        Label("설정", systemImage: "gearshape")
-                    }
-                    if store.presentations.count >= 2 {
-                        Divider()
-                        Button {
-                            enterSelection()
-                        } label: {
-                            Label("발표 합치기", systemImage: "arrow.triangle.merge")
-                        }
-                    }
-                } label: {
-                    Image(systemName: "ellipsis.circle")
-                }
-                .accessibilityLabel("더 보기")
-            }
-            if !store.presentations.isEmpty {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.2)) { isGridView.toggle() }
-                    } label: {
-                        Image(systemName: isGridView ? "list.bullet" : "square.grid.2x2")
-                    }
-                    .accessibilityLabel(isGridView ? Text("목록으로 보기") : Text("그리드로 보기"))
-                }
-            }
-            if Capture.isAvailable {
-                ToolbarItem(placement: .topBarTrailing) {
+            // 늘 보이는 것은 둘뿐이다 — 가끔 쓰는 것은 모두 '더 보기' 안에, 찍기만 밖에.
+            ToolbarItem(placement: .topBarTrailing) {
+                if Capture.isAvailable {
                     Button {
                         openCamera()
                     } label: {
@@ -439,30 +410,71 @@ struct PresentationListView: View {
                     }
                     .accessibilityLabel("촬영하기")
                     .keyboardShortcut("k")
+                } else {
+                    // 찍지 못하는 기기(Mac · Vision Pro)에서는 가져오기가 첫 동작이다.
+                    Button {
+                        importFromPhotos()
+                    } label: {
+                        Image(systemName: newPresentationIcon("photo.on.rectangle.angled"))
+                    }
+                    .accessibilityLabel("사진에서 가져오기")
                 }
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
+            ToolbarItem(placement: .topBarTrailing) { moreMenu }
+        }
+    }
+
+    /// 더 보기 — 새 발표 · 보기 방식 · 합치기 · 설정.
+    private var moreMenu: some View {
+        Menu {
+            Section {
+                if Capture.isAvailable {
                     Button {
-                        guard allowsNewPresentation() else { return }
-                        newTitle = Store.defaultTitle()
-                        showingNewAlert = true
-                    } label: {
-                        Label("빈 발표 만들기", systemImage: newPresentationIcon("rectangle.badge.plus"))
-                    }
-                    .keyboardShortcut("n")
-                    Button {
-                        guard allowsNewPresentation() else { return }
-                        showingPhotoImport = true
+                        importFromPhotos()
                     } label: {
                         Label("사진에서 가져오기", systemImage: newPresentationIcon("photo.on.rectangle.angled"))
                     }
-                } label: {
-                    Image(systemName: "plus")
                 }
-                .accessibilityLabel("새 발표")
+                Button {
+                    guard allowsNewPresentation() else { return }
+                    newTitle = Store.defaultTitle()
+                    showingNewAlert = true
+                } label: {
+                    Label("빈 발표 만들기", systemImage: newPresentationIcon("rectangle.badge.plus"))
+                }
+                .keyboardShortcut("n")
             }
+            if !store.presentations.isEmpty {
+                Picker(selection: $isGridView.animation(.easeInOut(duration: 0.2))) {
+                    Label("목록으로 보기", systemImage: "list.bullet").tag(false)
+                    Label("그리드로 보기", systemImage: "square.grid.2x2").tag(true)
+                } label: {
+                    EmptyView()
+                }
+            }
+            Section {
+                if store.presentations.count >= 2 {
+                    Button {
+                        enterSelection()
+                    } label: {
+                        Label("발표 합치기", systemImage: "arrow.triangle.merge")
+                    }
+                }
+                Button {
+                    showingSettings = true
+                } label: {
+                    Label("설정", systemImage: "gearshape")
+                }
+            }
+        } label: {
+            Image(systemName: "ellipsis.circle")
         }
+        .accessibilityLabel("더 보기")
+    }
+
+    private func importFromPhotos() {
+        guard allowsNewPresentation() else { return }
+        showingPhotoImport = true
     }
 
     // MARK: - 무료 발표 한도
@@ -636,6 +648,7 @@ struct PresentationListView: View {
                 }
                 .contextMenu {
                     if !isSelecting {
+                        favoriteButton(presentation)
                         Button {
                             startRename(presentation)
                         } label: {
@@ -828,6 +841,7 @@ struct PresentationListView: View {
                         }
                         .accessibilityAddTraits(split && presentation.id == shownPresentationID ? .isSelected : [])
                         .contextMenu {
+                            favoriteButton(presentation)
                             Button {
                                 startRename(presentation)
                             } label: {
@@ -869,6 +883,9 @@ struct PresentationListView: View {
                     .padding(.vertical, 3)
                     .background(.black.opacity(0.55), in: Capsule())
                     .padding(6)
+            }
+            .overlay(alignment: .topTrailing) {
+                if presentation.isFavorite { StarBadge(size: 13).padding(3) }
             }
 
             VStack(alignment: .leading, spacing: 2) {
@@ -928,6 +945,7 @@ struct PresentationListView: View {
                         .tint(.blue)
                     }
                     .contextMenu {
+                        favoriteButton(presentation)
                         Button {
                             startRename(presentation)
                         } label: {
@@ -1308,14 +1326,40 @@ struct PresentationListView: View {
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(presentation.title)
-                    .font(.headline)
+                HStack(spacing: 5) {
+                    if presentation.isFavorite {
+                        Image(systemName: "star.fill")
+                            .font(.caption)
+                            .foregroundStyle(.yellow)
+                            .accessibilityLabel("즐겨찾기")
+                    }
+                    Text(presentation.title)
+                        .font(.headline)
+                }
                 Text("\(Self.dateString(presentation.createdAt)) · 장표 \(presentation.slides.count)장")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
         }
         .padding(.vertical, 2)
+    }
+
+    /// 길게 눌러 여는 메뉴의 즐겨찾기. 넣는 것은 Pro 기능이고, 빼는 것은 늘 된다.
+    private func favoriteButton(_ presentation: Presentation) -> some View {
+        let on = presentation.isFavorite
+        return Button {
+            if on || purchases.allows(.tags) {
+                store.setFavorite(!on, presentationID: presentation.id)
+            } else {
+                paywallFeature = .tags
+            }
+        } label: {
+            if on {
+                Label("즐겨찾기 해제", systemImage: "star.slash")
+            } else {
+                Label("즐겨찾기", systemImage: ProFeature.tags.icon("star"))
+            }
+        }
     }
 
     private func delete(at offsets: IndexSet) {

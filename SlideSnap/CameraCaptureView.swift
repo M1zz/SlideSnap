@@ -85,6 +85,48 @@ private struct DetectionLayer: View {
     }
 }
 
+/// 세워 두기 동안 화면을 덮는 검은 판. 몇 장 담았는지만 흐리게 보이고, 누르면 카메라로 돌아온다.
+/// 장표를 한동안 못 찾으면(폰이 밀렸거나 가려졌다) 한 번 울리고 알려 준다.
+private struct StandOverlay: View {
+    @ObservedObject var detection: LiveDetection
+    let count: Int
+    let onExit: () -> Void
+    @State private var lost = false
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            VStack(spacing: 10) {
+                Image(systemName: lost ? "exclamationmark.triangle.fill" : "iphone")
+                    .font(.title)
+                Text(lost ? "장표가 안 보여요" : "세워 두는 중")
+                    .font(.headline)
+                Text("\(count)장")
+                    .font(.subheadline.monospacedDigit())
+                Text("화면을 누르면 돌아와요")
+                    .font(.footnote)
+            }
+            .foregroundStyle(lost ? Color.orange : Color.white.opacity(0.4))
+            .multilineTextAlignment(.center)
+            .padding()
+        }
+        .contentShape(Rectangle())
+        .onTapGesture(perform: onExit)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .task(id: detection.quad == nil) {
+            guard detection.quad == nil else {
+                lost = false
+                return
+            }
+            try? await Task.sleep(for: .seconds(10))
+            guard !Task.isCancelled else { return }
+            lost = true
+            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+        }
+    }
+}
+
 /// 감지 상태 안내 글 — 장표를 잡았는지 알려 준다.
 private struct DetectionStatusLabel: View {
     @ObservedObject var detection: LiveDetection
@@ -215,6 +257,7 @@ struct CameraCaptureView: View {
     @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     let presentationID: UUID
     /// 촬영이 한 장이라도 일어나면 부모에게 알린다(빈 발표 삭제 방지 + 그리드 이동 판단).
@@ -241,6 +284,12 @@ struct CameraCaptureView: View {
     /// 촬영하면서 녹음할지(기억됨)
     @AppStorage("camera.recordAudio") private var recordAudio = false
     @State private var showMicDenied = false
+    /// 세워 두기 중인가 — 화면을 끄지 않고 어둡게 둔 채, 장표가 바뀔 때마다 알아서 담는다.
+    @State private var standMode = false
+    /// 세워 두기에 들어가기 전의 화면 밝기(나올 때 되돌린다).
+    @State private var brightnessBeforeStand: CGFloat?
+    /// 세워 두기가 녹음을 켰다(나올 때 같이 끈다). 원래 녹음하던 사람의 녹음은 건드리지 않는다.
+    @State private var standStartedRecording = false
     @State private var captureCount = 0
     @State private var processingCount = 0
     @State private var lastThumbnail: UIImage?
@@ -289,6 +338,7 @@ struct CameraCaptureView: View {
                 }
                 Spacer()
                 zoomIndicator
+                standButton
                 if !Self.sideControls { bottomBar }
             }
             .overlay(alignment: .trailing) {
@@ -300,8 +350,21 @@ struct CameraCaptureView: View {
             }
             .allowsHitTesting(false)
         }
+        .overlay {
+            if standMode {
+                StandOverlay(detection: camera.detection, count: captureCount) { setStandMode(false) }
+            }
+        }
         .coordinateSpace(.named(Self.space))
         .statusBarHidden()
+        .onChange(of: scenePhase) { _, phase in
+            // 다른 앱으로 나가면 카메라가 멈춘다. 어두운 화면만 남아 '담는 중'으로 보이지 않게 끝낸다.
+            if phase == .background { setStandMode(false) }
+        }
+        .onChange(of: recorder.isRecording) { _, _ in
+            // 녹음이 끝나면 녹음기가 화면 꺼짐 막기를 푼다. 세워 두는 중이면 다시 막는다.
+            if standMode { UIApplication.shared.isIdleTimerDisabled = true }
+        }
         .paywall(for: $paywallFeature)
         .onAppear {
             camera.start()
@@ -316,6 +379,7 @@ struct CameraCaptureView: View {
             recorder.onFinish = { [store] recording in store.addRecording(recording, to: id) }
         }
         .onDisappear {
+            setStandMode(false)
             camera.stop()
             recorder.stop()
         }
@@ -577,6 +641,57 @@ struct CameraCaptureView: View {
             recorder.start()
         } else {
             recorder.stop()
+        }
+    }
+
+    // MARK: - 세워 두기
+
+    /// 장표를 맞춰 놓고 누르면 화면이 어두워지고, 그 뒤로는 손대지 않아도 된다.
+    @ViewBuilder
+    private var standButton: some View {
+        if activeRetake == nil, !camera.authorizationDenied {
+            Button {
+                setStandMode(true)
+            } label: {
+                Label("세워 두기", systemImage: ProFeature.standMode.icon("iphone"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(.black.opacity(0.4), in: Capsule())
+            }
+            .padding(.bottom, 12)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        }
+    }
+
+    private func setStandMode(_ on: Bool) {
+        guard on != standMode else { return }
+        if on {
+            guard purchases.allows(.standMode) else {
+                paywallFeature = .standMode
+                return
+            }
+            if !recorder.isRecording {
+                recorder.start()
+                standStartedRecording = true
+            }
+        } else if standStartedRecording {
+            standStartedRecording = false
+            if !recordingOn { recorder.stop() }
+        }
+        standMode = on
+        camera.setStandMode(on)
+        // 녹음 중이면 녹음기가 화면 꺼짐을 막고 있으니, 풀 때는 건드리지 않는다.
+        if on || !recorder.isRecording { UIApplication.shared.isIdleTimerDisabled = on }
+        // 화면이 검어도 LCD 는 뒤 조명이 켜져 있다. 밝기를 낮췄다가 나올 때 되돌린다.
+        let screen = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.screen }.first
+        if on {
+            brightnessBeforeStand = screen?.brightness
+            screen?.brightness = min(screen?.brightness ?? 0, 0.1)
+        } else if let before = brightnessBeforeStand {
+            screen?.brightness = before
+            brightnessBeforeStand = nil
         }
     }
 

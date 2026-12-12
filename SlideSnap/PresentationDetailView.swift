@@ -346,24 +346,8 @@ struct PresentationDetailView: View {
                 .accessibilityLabel("더 보기")
             }
         } else {
-            if !(presentation?.slides.isEmpty ?? true) {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showingStudy = true
-                    } label: {
-                        Label("공부하기", systemImage: "graduationcap")
-                    }
-                    .keyboardShortcut("l")
-                }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    showingNotes = true
-                } label: {
-                    Image(systemName: hasNotes ? "sparkles.rectangle.stack.fill" : "sparkles.rectangle.stack")
-                }
-                .accessibilityLabel("발표 노트")
-            }
+            // 위에는 제목과 찍기 · 더 보기만 둔다. 아이콘이 넷이면 제목이 밀려나 어느 발표인지 알 수 없다.
+            // 공부하기 · 발표 노트는 더 보기 맨 위에 있다.
             if Capture.isAvailable {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -376,6 +360,24 @@ struct PresentationDetailView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
+                    // 이 발표로 하는 일 — 아이콘만으로는 무엇인지 알 수 없어 이름과 한 줄 설명을 같이 적는다.
+                    Section {
+                        if !(presentation?.slides.isEmpty ?? true) {
+                            Button {
+                                showingStudy = true
+                            } label: {
+                                Label("공부하기", systemImage: "graduationcap")
+                                Text("카드처럼 넘기며 떠올려 보기")
+                            }
+                            .keyboardShortcut("l")
+                        }
+                        Button {
+                            showingNotes = true
+                        } label: {
+                            Label("발표 노트", systemImage: hasNotes ? "sparkles.rectangle.stack.fill" : "sparkles.rectangle.stack")
+                            Text("요약 · 녹음 · 받아쓴 글")
+                        }
+                    }
                     moreMenuItems
                 } label: {
                     if isExporting {
@@ -566,6 +568,7 @@ struct PresentationDetailView: View {
                             moveSlide(at: index, by: 1, in: presentation)
                         }
                         .contextMenu {
+                            starButton(slide)
                             Button {
                                 shareBundle = ShareBundle(items: [store.imageURL(store.displayFile(for: slide))])
                             } label: {
@@ -586,10 +589,67 @@ struct PresentationDetailView: View {
                         }
                     }
                 }
+                if !newDesign && !isSelecting && filter == nil {
+                    emptySlots(after: presentation.slides.count)
+                }
             }
             .padding()
         }
     }
+
+    /// 장표가 몇 장뿐이면 화면이 휑하다. 다음 장표가 들어갈 자리를 점선 칸으로 보여 준다.
+    /// 첫 칸은 누르면 바로 이어 찍는다(찍지 못하는 기기에서는 사진에서 가져온다).
+    @ViewBuilder
+    private func emptySlots(after count: Int) -> some View {
+        ForEach(0..<max(Self.filledSlots - count, 0), id: \.self) { slot in
+            let shape = RoundedRectangle(cornerRadius: 8)
+            // 옅은 바탕을 깔고 점선을 굵게 — 선만 있을 때는 어두운 화면에서 보이지 않았다.
+            let outline = shape
+                .fill(Color(.secondarySystemFill))
+                .overlay(shape.strokeBorder(Color.secondary.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, dash: [6, 4])))
+                .frame(minWidth: 0, maxWidth: .infinity)
+                .frame(height: 90)
+            if slot == 0 {
+                Button {
+                    if Capture.isAvailable { showingCamera = true } else { showingPhotoImport = true }
+                } label: {
+                    outline
+                        .overlay {
+                            Image(systemName: Capture.isAvailable ? "camera.fill" : "photo.on.rectangle.angled")
+                                .font(.title2)
+                                .foregroundStyle(Color.accentColor)
+                        }
+                        .contentShape(shape)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Capture.isAvailable ? Text("촬영하기") : Text("사진에서 가져오기"))
+            } else {
+                outline
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
+    /// 장표를 길게 눌러 여는 메뉴의 즐겨찾기. 다는 것은 Pro 기능이고, 떼는 것은 늘 된다.
+    private func starButton(_ slide: Slide) -> some View {
+        let on = slide.hasTag(SlideTag.star)
+        return Button {
+            if on || purchases.allows(.tags) {
+                store.setTag(SlideTag.star, on: !on, slideID: slide.id, presentationID: presentationID)
+            } else {
+                paywallFeature = .tags
+            }
+        } label: {
+            if on {
+                Label("즐겨찾기 해제", systemImage: "star.slash")
+            } else {
+                Label("즐겨찾기", systemImage: ProFeature.tags.icon("star"))
+            }
+        }
+    }
+
+    /// 빈 자리까지 합쳐 이만큼은 칸이 보이게 한다.
+    private static let filledSlots = 6
 
     /// 이 발표에서 쓴 태그 한 줄. 누르면 그 태그를 단 장표만 모아 본다.
     private func tagBar(_ tags: [String], picked: String?, in presentation: Presentation) -> some View {

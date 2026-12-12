@@ -16,6 +16,12 @@ final class SlideTagTests: XCTestCase {
         XCTAssertEqual(SlideTag.clean(String(repeating: "가", count: 50))?.count, 30)
     }
 
+    func test_즐겨찾기는_태그로_달린다() {
+        XCTAssertEqual(SlideTag.clean(SlideTag.star), SlideTag.star)
+        XCTAssertTrue(slide(["시험문제", SlideTag.star]).hasTag(SlideTag.star))
+        XCTAssertFalse(slide(["시험문제"]).hasTag(SlideTag.star))
+    }
+
     func test_대소문자가_달라도_같은_태그다() {
         XCTAssertTrue(slide(["Exam"]).hasTag("exam"))
         XCTAssertFalse(slide(nil).hasTag("exam"))

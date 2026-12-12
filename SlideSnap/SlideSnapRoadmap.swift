@@ -19,6 +19,12 @@ extension SlideSnapSpec {
         // 새 디자인(밀착 인화지) 미리 써 보기 (기본 꺼짐). 모두에게 낼 때 status 를 .shipped 로 바꾸고 지금 화면 분기를 지운다.
         .newDesign(),
         // MARK: 다음에 만들어요
+        .init(id: "capture.stand", status: .building,
+              title: String(localized: "세워 두기", comment: "Roadmap item: stand mode"),
+              detail: String(localized: "폰을 세워 두면 장표가 바뀔 때마다 알아서 담아요", comment: "Roadmap item detail: stand mode")),
+        .init(id: "capture.stand.tidy", status: .planned,
+              title: String(localized: "세워 둔 뒤 알아서 정리", comment: "Roadmap item: tidy up after stand mode"),
+              detail: String(localized: "겹친 장표를 빼고 제목을 붙여 드려요", comment: "Roadmap item detail: tidy up after stand mode")),
         .init(id: "a11y.voiceover", status: .building,
               title: String(localized: "VoiceOver로 더 편하게", comment: "Roadmap item: VoiceOver"),
               detail: String(localized: "화면 읽기 기능이 단추와 내용을 빠짐없이, 알맞은 순서로 읽어 줘요.", comment: "Roadmap item detail: VoiceOver")),

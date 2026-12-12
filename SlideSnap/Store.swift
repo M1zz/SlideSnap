@@ -184,6 +184,15 @@ final class Store: ObservableObject {
         track(save: [.presentation(id)])
     }
 
+    /// 발표를 즐겨찾기에 넣거나 뺀다.
+    func setFavorite(_ on: Bool, presentationID id: UUID) {
+        guard let index = presentations.firstIndex(where: { $0.id == id }),
+              presentations[index].isFavorite != on else { return }
+        presentations[index].favorite = on
+        persist()
+        track(save: [.presentation(id)])
+    }
+
     func deletePresentation(_ id: UUID) {
         if drafts[id] != nil { discardDraft(id); return }
         guard let index = presentations.firstIndex(where: { $0.id == id }) else { return }
