@@ -145,10 +145,15 @@ struct Presentation: Identifiable, Codable, Equatable {
     var summary: PresentationSummary?
     /// AI가 장표마다 만든 복습 문제 (nil = 아직 만들지 않음)
     var quiz: [QuizCard]?
-    /// 즐겨찾기한 발표인가 (nil = 한 적 없음, 기존 데이터 호환)
-    var favorite: Bool?
+    /// 발표 자체에 단 태그(예: "기말고사"). 장표에 단 태그와는 따로다. nil = 단 적 없음.
+    var ownTags: [String]?
 
-    var isFavorite: Bool { favorite ?? false }
+    func hasOwnTag(_ tag: String) -> Bool {
+        ownTags?.contains { SlideTag.same($0, tag) } ?? false
+    }
+
+    /// 즐겨찾기한 발표인가 — 발표에 단 별표 태그다.
+    var isFavorite: Bool { hasOwnTag(SlideTag.star) }
 
     /// 이 장표의 복습 문제.
     func quizCard(for slideID: UUID) -> QuizCard? {
@@ -242,8 +247,13 @@ enum SlideTag {
 
     /// 장표들에 달린 태그를 많이 단 것부터, 같으면 이름순으로.
     static func ranked(_ slides: some Sequence<Slide>) -> [String] {
+        ranked(tags: slides.flatMap { $0.tags ?? [] })
+    }
+
+    /// 태그들을 많이 쓴 것부터, 같으면 이름순으로.
+    static func ranked(tags: some Sequence<String>) -> [String] {
         var counts: [(name: String, count: Int)] = []
-        for tag in slides.flatMap({ $0.tags ?? [] }) {
+        for tag in tags {
             if let index = counts.firstIndex(where: { same($0.name, tag) }) {
                 counts[index].count += 1
             } else {

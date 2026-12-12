@@ -27,6 +27,16 @@ final class SlideTagTests: XCTestCase {
         XCTAssertEqual(SlideTag.key("Éxam"), SlideTag.key("exam"))
     }
 
+    func test_발표에_단_태그는_장표_태그와_따로다() {
+        var presentation = Presentation(id: UUID(), title: "운영체제", createdAt: Date(), slides: [slide(["시험문제"])])
+        XCTAssertFalse(presentation.isFavorite)
+        presentation.ownTags = ["기말고사", SlideTag.star]
+        XCTAssertTrue(presentation.isFavorite)
+        XCTAssertTrue(presentation.hasOwnTag("기말고사"))
+        XCTAssertEqual(presentation.tags, ["시험문제"])
+        XCTAssertEqual(SlideTag.ranked(tags: ["b", "a", "B"]), ["b", "a"])
+    }
+
     func test_즐겨찾기는_태그로_달린다() {
         XCTAssertEqual(SlideTag.clean(SlideTag.star), SlideTag.star)
         XCTAssertTrue(slide(["시험문제", SlideTag.star]).hasTag(SlideTag.star))

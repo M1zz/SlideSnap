@@ -131,6 +131,8 @@ struct PresentationDetailView: View {
 
     /// 날짜를 걸려고 고른 태그
     @State private var datingTag: DatingTag?
+    /// 발표 자체에 태그 달기
+    @State private var showingOwnTags = false
 
     // 이름 변경
     @State private var showingRenameAlert = false
@@ -169,6 +171,9 @@ struct PresentationDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbarContent }
         .paywall(for: $paywallFeature)
+        .sheet(isPresented: $showingOwnTags) {
+            SlideTagsView(presentationID: presentationID)
+        }
         .sheet(item: $datingTag) { tag in
             TagDateSheet(tag: tag.name, date: store.date(forTag: tag.name) ?? .now) {
                 store.setDate($0, forTag: tag.name)
@@ -407,6 +412,11 @@ struct PresentationDetailView: View {
             startRename()
         } label: {
             Label("이름 변경", systemImage: "pencil")
+        }
+        Button {
+            showingOwnTags = true
+        } label: {
+            Label("태그", systemImage: (presentation?.ownTags ?? []).isEmpty ? "tag" : "tag.fill")
         }
         Button {
             showingPhotoImport = true
@@ -1126,43 +1136,5 @@ private struct SlideReorderDropDelegate: DropDelegate {
     func performDrop(info: DropInfo) -> Bool {
         dragging = nil
         return true
-    }
-}
-
-// MARK: - 태그 날짜
-
-private struct DatingTag: Identifiable {
-    let name: String
-    var id: String { name }
-}
-
-/// 태그에 날짜를 거는 달력. 제목이 태그 이름이다.
-private struct TagDateSheet: View {
-    let tag: String
-    @State var date: Date
-    let onSave: (Date) -> Void
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            DatePicker(selection: $date, displayedComponents: .date) { Text(verbatim: tag) }
-                .datePickerStyle(.graphical)
-                .labelsHidden()
-                .padding(.horizontal)
-                .navigationTitle(Text(verbatim: tag))
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button("취소") { dismiss() }
-                    }
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("저장") {
-                            onSave(date)
-                            dismiss()
-                        }
-                    }
-                }
-        }
-        .presentationDetents([.medium, .large])
     }
 }

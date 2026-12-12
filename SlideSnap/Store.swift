@@ -184,11 +184,18 @@ final class Store: ObservableObject {
         track(save: [.presentation(id)])
     }
 
-    /// 발표를 즐겨찾기에 넣거나 뺀다.
-    func setFavorite(_ on: Bool, presentationID id: UUID) {
-        guard let index = presentations.firstIndex(where: { $0.id == id }),
-              presentations[index].isFavorite != on else { return }
-        presentations[index].favorite = on
+    /// 발표 자체에 태그를 달거나 뗀다. 즐겨찾기는 별표 태그(`SlideTag.star`)다.
+    func setTag(_ tag: String, on: Bool, presentationID id: UUID) {
+        guard let name = SlideTag.clean(tag),
+              let index = presentations.firstIndex(where: { $0.id == id }) else { return }
+        var tags = presentations[index].ownTags ?? []
+        guard tags.contains(where: { SlideTag.same($0, name) }) != on else { return }
+        if on {
+            tags.append(allTags.first { SlideTag.same($0, name) } ?? name)
+        } else {
+            tags.removeAll { SlideTag.same($0, name) }
+        }
+        presentations[index].ownTags = tags
         persist()
         track(save: [.presentation(id)])
     }
@@ -526,13 +533,13 @@ final class Store: ObservableObject {
 
     /// 모든 발표에서 쓰고 있는 태그. 많이 단 것부터.
     var allTags: [String] {
-        SlideTag.ranked(presentations.lazy.flatMap(\.slides))
+        SlideTag.ranked(tags: presentations.flatMap { ($0.ownTags ?? []) + $0.slides.flatMap { $0.tags ?? [] } })
     }
 
     // MARK: - 태그 날짜
 
     /// 태그에 건 날짜(예: "기말고사" → 12월 20일). 그 날까지 볼 장표라는 뜻이다.
-    /// 이 기기에만 둔다 — 기기 사이로는 아직 넘어가지 않는다(로드맵 tags.due.sync).
+    /// 이 기기에 적어 두고, iCloud 동기화가 켜져 있으면 다른 기기와도 맞춘다(`SyncRecordID.tagDates`).
     @Published private(set) var tagDates: [String: Date] = {
         let stored = UserDefaults.standard.dictionary(forKey: Store.tagDatesKey) as? [String: Double] ?? [:]
         return stored.mapValues(Date.init(timeIntervalSince1970:))
@@ -544,6 +551,17 @@ final class Store: ObservableObject {
     /// 태그에 날짜를 걸거나(nil 이면) 지운다.
     func setDate(_ date: Date?, forTag tag: String) {
         tagDates[SlideTag.key(tag)] = date
+        saveTagDates()
+        track(save: [.tagDates])
+    }
+
+    /// iCloud에서 받은 태그 날짜로 바꾼다(나중에 보낸 쪽이 이긴다).
+    func applyTagDatesFromSync(_ dates: [String: Date]) {
+        tagDates = dates
+        saveTagDates()
+    }
+
+    private func saveTagDates() {
         UserDefaults.standard.set(tagDates.mapValues(\.timeIntervalSince1970), forKey: Self.tagDatesKey)
     }
 
@@ -666,7 +684,7 @@ final class Store: ObservableObject {
 
     /// 동기화를 처음 켰을 때 기존 데이터를 모두 올리기 위한 전체 레코드 id.
     var allRecordIDs: [SyncRecordID] {
-        presentations.flatMap { recordIDs(of: $0) }
+        presentations.flatMap { recordIDs(of: $0) } + (tagDates.isEmpty ? [] : [.tagDates])
     }
 
     // MARK: - 이미지 파일

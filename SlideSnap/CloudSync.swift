@@ -6,9 +6,14 @@ enum SyncRecordID: Hashable {
     case presentation(UUID)
     case slide(UUID)
     case recording(UUID)
+    /// 태그에 건 날짜 전부. 하나뿐인 레코드라 이름이 정해져 있다.
+    case tagDates
+
+    private static let tagDatesID = UUID(uuidString: "00000000-0000-0000-0000-0000000000D1")!
 
     var recordName: String {
         switch self {
+        case .tagDates: return "T_\(Self.tagDatesID.uuidString)"
         case .presentation(let id): return "P_\(id.uuidString)"
         case .slide(let id): return "S_\(id.uuidString)"
         case .recording(let id): return "R_\(id.uuidString)"
@@ -22,6 +27,7 @@ enum SyncRecordID: Hashable {
         case "P": self = .presentation(id)
         case "S": self = .slide(id)
         case "R": self = .recording(id)
+        case "T" where id == Self.tagDatesID: self = .tagDates
         default: return nil
         }
     }
@@ -72,7 +78,12 @@ final class CloudSync: ObservableObject {
         var slideOrder: [UUID]
         var summary: PresentationSummary?
         var quiz: [QuizCard]?
-        var favorite: Bool?
+        /// 발표 자체에 단 태그
+        var tags: [String]?
+    }
+
+    private struct TagDatesPayload: Codable {
+        var dates: [String: Date]
     }
 
     private struct SlidePayload: Codable {
@@ -267,6 +278,14 @@ final class CloudSync: ObservableObject {
         let encoder = JSONEncoder()
 
         switch id {
+        case .tagDates:
+            // 레코드 종류를 새로 만들지 않고 `Presentation` 의 `payload` 칸을 같이 쓴다 — iCloud 쪽 틀을 고치지 않아도 되고,
+            // 이 레코드를 모르는 예전 버전은 이름("T_")을 못 읽어 그냥 지나친다.
+            guard let data = try? encoder.encode(TagDatesPayload(dates: store.tagDates)) else { return nil }
+            let record = baseRecord(type: "Presentation", id: recordID)
+            record["payload"] = data as NSData
+            return record
+
         case .presentation(let pid):
             guard let presentation = store.presentations.first(where: { $0.id == pid }) else { return nil }
             let payload = PresentationPayload(
@@ -275,7 +294,7 @@ final class CloudSync: ObservableObject {
                 slideOrder: presentation.slides.map(\.id),
                 summary: presentation.summary,
                 quiz: presentation.quiz,
-                favorite: presentation.favorite
+                tags: presentation.ownTags
             )
             guard let data = try? encoder.encode(payload) else { return nil }
             let record = baseRecord(type: "Presentation", id: recordID)
@@ -349,6 +368,9 @@ final class CloudSync: ObservableObject {
         let decoder = JSONDecoder()
 
         switch id {
+        case .tagDates:
+            guard let payload = try? decoder.decode(TagDatesPayload.self, from: data) else { return }
+            store.applyTagDatesFromSync(payload.dates)
         case .presentation(let pid):
             guard let payload = try? decoder.decode(PresentationPayload.self, from: data) else { return }
             applyPresentation(pid, payload, store: store)
@@ -388,8 +410,8 @@ final class CloudSync: ObservableObject {
                 presentations[index].summary = payload.summary
                 // 복습 문제를 모르는 예전 버전이 발표를 다시 보내도 문제는 지우지 않는다.
                 presentations[index].quiz = payload.quiz ?? presentations[index].quiz
-                // 즐겨찾기도 같다 — 끌 때는 nil 이 아니라 false 를 보낸다.
-                presentations[index].favorite = payload.favorite ?? presentations[index].favorite
+                // 발표 태그도 같다 — 모두 떼면 nil 이 아니라 빈 목록을 보낸다.
+                presentations[index].ownTags = payload.tags ?? presentations[index].ownTags
                 presentations[index].slides = Self.ordered(presentations[index].slides + orphanSlides, by: payload.slideOrder)
                 if !orphanRecordings.isEmpty {
                     presentations[index].recordings = presentations[index].allRecordings + orphanRecordings
@@ -403,7 +425,7 @@ final class CloudSync: ObservableObject {
                     recordings: orphanRecordings.isEmpty ? nil : orphanRecordings,
                     summary: payload.summary,
                     quiz: payload.quiz,
-                    favorite: payload.favorite
+                    ownTags: payload.tags
                 )
                 // 목록은 최근 발표가 위 — 만든 시각 순서에 맞춰 끼운다.
                 let insertAt = presentations.firstIndex(where: { $0.createdAt < payload.createdAt }) ?? presentations.count
@@ -487,6 +509,8 @@ final class CloudSync: ObservableObject {
         metadata.systemFields[recordID.recordName] = nil
 
         switch id {
+        case .tagDates:
+            break   // 날짜를 모두 지워도 레코드는 빈 채로 남긴다
         case .presentation(let pid):
             metadata.slideOrder[pid] = nil
             metadata.orphanSlides[pid] = nil

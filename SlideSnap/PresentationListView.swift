@@ -17,6 +17,8 @@ struct PresentationListView: View {
 
     @State private var showingFeedback = false
     @State private var showingSettings = false
+    /// 태그를 달려고 고른 발표
+    @State private var taggingID: TaggingID?
     @State private var feedbackInitialType: FeedbackType = .improvement
 
     /// 목록/그리드 보기 선택(기억됨). 그리드는 썸네일 미리보기를 보여준다.
@@ -285,6 +287,7 @@ struct PresentationListView: View {
         .sheet(isPresented: $showingSettings) {
             SettingsView()
         }
+        .sheet(item: $taggingID) { SlideTagsView(presentationID: $0.id) }
         .paywall(for: $paywallFeature)
         .sheet(isPresented: $showingSavedToRecentPaywall) {
             PaywallView(highlight: .unlimitedPresentations, savedToRecent: true)
@@ -649,6 +652,7 @@ struct PresentationListView: View {
                 .contextMenu {
                     if !isSelecting {
                         favoriteButton(presentation)
+                        tagButton(presentation)
                         Button {
                             startRename(presentation)
                         } label: {
@@ -842,6 +846,7 @@ struct PresentationListView: View {
                         .accessibilityAddTraits(split && presentation.id == shownPresentationID ? .isSelected : [])
                         .contextMenu {
                             favoriteButton(presentation)
+                            tagButton(presentation)
                             Button {
                                 startRename(presentation)
                             } label: {
@@ -897,6 +902,7 @@ struct PresentationListView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                tagLineLabel(presentation)
             }
         }
         .accessibilityElement(children: .combine)
@@ -946,6 +952,7 @@ struct PresentationListView: View {
                     }
                     .contextMenu {
                         favoriteButton(presentation)
+                        tagButton(presentation)
                         Button {
                             startRename(presentation)
                         } label: {
@@ -1339,6 +1346,7 @@ struct PresentationListView: View {
                 Text("\(Self.dateString(presentation.createdAt)) · 장표 \(presentation.slides.count)장")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                tagLineLabel(presentation)
             }
         }
         .padding(.vertical, 2)
@@ -1349,7 +1357,7 @@ struct PresentationListView: View {
         let on = presentation.isFavorite
         return Button {
             if on || purchases.allows(.tags) {
-                store.setFavorite(!on, presentationID: presentation.id)
+                store.setTag(SlideTag.star, on: !on, presentationID: presentation.id)
             } else {
                 paywallFeature = .tags
             }
@@ -1359,6 +1367,38 @@ struct PresentationListView: View {
             } else {
                 Label("즐겨찾기", systemImage: ProFeature.tags.icon("star"))
             }
+        }
+    }
+
+    /// 길게 눌러 여는 메뉴의 태그 — 발표 자체에 단다.
+    private func tagButton(_ presentation: Presentation) -> some View {
+        Button {
+            taggingID = TaggingID(id: presentation.id)
+        } label: {
+            Label("태그", systemImage: tagLine(presentation) == nil ? "tag" : "tag.fill")
+        }
+    }
+
+    /// 발표에 단 태그 한 줄("기말고사 8일 후 · 중요"). 별표는 따로 보이므로 뺀다. 없으면 nil.
+    private func tagLine(_ presentation: Presentation) -> String? {
+        let tags = (presentation.ownTags ?? []).filter { !SlideTag.same($0, SlideTag.star) }
+        guard !tags.isEmpty else { return nil }
+        return tags.map { tag in
+            store.date(forTag: tag).flatMap { SlideTag.dueLabel($0) }.map { "\(tag) \($0)" } ?? tag
+        }.joined(separator: " · ")
+    }
+
+    @ViewBuilder
+    private func tagLineLabel(_ presentation: Presentation) -> some View {
+        if let line = tagLine(presentation) {
+            Label {
+                Text(verbatim: line)
+            } icon: {
+                Image(systemName: "tag.fill")
+            }
+            .font(.caption)
+            .foregroundStyle(Color.accentColor)
+            .lineLimit(1)
         }
     }
 
@@ -1405,4 +1445,9 @@ private struct FoldPresentationPane: View {
             }
         }
     }
+}
+
+/// 태그를 달 발표 하나(시트에 넘기려고 감싼다).
+private struct TaggingID: Identifiable {
+    let id: UUID
 }
