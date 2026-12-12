@@ -19,7 +19,7 @@ extension SlideSnapSpec {
         // 새 디자인(밀착 인화지) 미리 써 보기 (기본 꺼짐). 모두에게 낼 때 status 를 .shipped 로 바꾸고 지금 화면 분기를 지운다.
         .newDesign(),
         // MARK: 다음에 만들어요
-        .init(id: "capture.stand", status: .building,
+        .init(id: "capture.stand", status: .shipped("2026.50.4"),
               title: String(localized: "세워 두기", comment: "Roadmap item: stand mode"),
               detail: String(localized: "폰을 세워 두면 장표가 바뀔 때마다 알아서 담아요", comment: "Roadmap item detail: stand mode")),
         .init(id: "capture.stand.tidy", status: .planned,
