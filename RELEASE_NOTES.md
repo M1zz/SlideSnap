@@ -3,6 +3,152 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.50.5
+
+### 앱스토어 (한국어)
+
+장표와 강의에 즐겨찾기를 달 수 있어요
+태그에 날짜를 걸어 남은 날을 봐요
+화면 위 단추를 알아보기 쉽게 정리했어요
+
+### App Store (en, en)
+
+Favorite slides and whole lectures
+Add a date to a tag and see days left
+Clearer buttons at the top of screens
+
+### App Store (en-GB)
+
+Favourite slides and whole lectures
+Add a date to a tag and see days left
+Clearer buttons at the top of screens
+
+### App Store (zh-Hans, zh-Hans)
+
+可以收藏幻灯片和整场讲座
+给标签设定日期，查看剩余天数
+顶部按钮更简洁易懂
+
+### App Store (zh-Hant, zh-Hant)
+
+可以收藏投影片和整場講座
+為標籤設定日期，查看剩餘天數
+頂部按鈕更簡潔易懂
+
+### App Store (ja, ja)
+
+スライドと講義をお気に入りに追加
+タグに日付を付けて残り日数を確認
+画面上部のボタンを見やすく整理
+
+### App Store (Russian, ru)
+
+Избранное для слайдов и целых лекций
+Дата у тега покажет, сколько осталось
+Кнопки вверху экрана стали понятнее
+
+### App Store (Spanish, es)
+
+Favoritos para diapositivas y clases
+Etiquetas con fecha y días restantes
+Botones superiores más claros
+
+### App Store (German, de)
+
+Favoriten für Folien und ganze Vorträge
+Tags mit Datum zeigen die Resttage
+Klarere Tasten oben im Bildschirm
+
+### App Store (French, fr)
+
+Favoris pour les diapos et les cours
+Datez un tag et voyez les jours restants
+Boutons du haut plus clairs
+
+### App Store (Italian, it)
+
+Preferiti per slide e intere lezioni
+Tag con data e giorni rimanenti
+Pulsanti in alto più chiari
+
+### App Store (pt-BR, pt-BR)
+
+Favoritos para slides e aulas inteiras
+Tags com data e dias restantes
+Botões do topo mais claros
+
+### App Store (Thai, th)
+
+ติดดาวสไลด์และทั้งคาบเรียนได้
+ใส่วันที่ให้แท็กแล้วดูวันที่เหลือ
+ปุ่มด้านบนเข้าใจง่ายขึ้น
+
+### App Store (Vietnamese, vi)
+
+Đánh dấu yêu thích slide và cả buổi học
+Gắn ngày cho thẻ và xem số ngày còn lại
+Nút phía trên rõ ràng hơn
+
+### App Store (Czech, cs)
+
+Oblíbené pro snímky i celé přednášky
+Štítky s datem a počtem zbývajících dnů
+Přehlednější tlačítka nahoře
+
+### App Store (Danish, da)
+
+Favoritter til slides og forelæsninger
+Tags med dato og antal dage tilbage
+Tydeligere knapper øverst
+
+### App Store (Greek, el)
+
+Αγαπημένα για διαφάνειες και διαλέξεις
+Ημερομηνία σε ετικέτα, ημέρες που μένουν
+Πιο καθαρά κουμπιά στο πάνω μέρος
+
+### App Store (Finnish, fi)
+
+Suosikit dioille ja luennoille
+Tunnisteen päivä näyttää päivät jäljellä
+Selkeämmät painikkeet ylhäällä
+
+### App Store (Indonesian, id)
+
+Favoritkan slide dan seluruh kuliah
+Tag bertanggal dengan sisa hari
+Tombol atas lebih jelas
+
+### App Store (Norwegian, nb)
+
+Favoritter for lysbilder og hele timer
+Tagger med dato og dager igjen
+Tydeligere knapper øverst
+
+### App Store (Dutch, nl)
+
+Favorieten voor dia's en hele colleges
+Tags met datum en resterende dagen
+Duidelijkere knoppen bovenaan
+
+### App Store (Polish, pl)
+
+Ulubione dla slajdów i całych wykładów
+Tagi z datą i liczbą pozostałych dni
+Czytelniejsze przyciski u góry
+
+### App Store (Swedish, sv)
+
+Favoriter för bilder och föreläsningar
+Taggar med datum och dagar kvar
+Tydligare knappar högst upp
+
+### App Store (Turkish, tr)
+
+Slaytları ve dersleri favorilere ekleyin
+Etikete tarih verin, kalan günü görün
+Üstteki düğmeler artık daha anlaşılır
+
 ## 2026.50.4
 
 ### 앱스토어 (한국어)
