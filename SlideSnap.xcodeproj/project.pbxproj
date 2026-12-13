@@ -10,6 +10,7 @@
 		1EE0C0DE5A9E000000000003 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1EE0C0DE5A9E000000000002 /* LeeoKit */; };
 		2A00000000000000000000AF /* SlideSnapWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2A00000000000000000000A4 /* SlideSnapWidgetExtension.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3A00000000000000000000AF /* SlideSnapShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3A00000000000000000000A4 /* SlideSnapShare.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D50E7EE7D23929C6647F25AC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B0C1D38EDC65ED7C3D56968D /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -28,6 +29,13 @@
 			remoteInfo = SlideSnapShare;
 		};
 		4A00000000000000000000AD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A0000000000000000000006 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A0000000000000000000005;
+			remoteInfo = SlideSnap;
+		};
+		7AB3846E9846A2B035654E65 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 1A0000000000000000000006 /* Project object */;
 			proxyType = 1;
@@ -54,9 +62,11 @@
 /* Begin PBXFileReference section */
 		1A0000000000000000000004 /* SlideSnap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SlideSnap.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A00000000000000000000A4 /* SlideSnapWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SlideSnapWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		812A5EE69DF8F41C3A0F884A /* Version.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
 		3A00000000000000000000A4 /* SlideSnapShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SlideSnapShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4A00000000000000000000A4 /* SlideSnapTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SlideSnapTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		812A5EE69DF8F41C3A0F884A /* Version.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
+		B0C1D38EDC65ED7C3D56968D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		BA44D1851532D45EBEF6B39A /* SlideSnapUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SlideSnapUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -80,6 +90,13 @@
 			explicitFolders = (
 			);
 			path = SlideSnapWidget;
+			sourceTree = "<group>";
+		};
+		378E5307AABB8592B0F4719A /* SlideSnapUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = SlideSnapUITests;
 			sourceTree = "<group>";
 		};
 		3A00000000000000000000A5 /* SlideSnapShare */ = {
@@ -106,6 +123,8 @@
 		};
 		4A00000000000000000000A5 /* SlideSnapTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = SlideSnapTests;
 			sourceTree = "<group>";
 		};
@@ -141,6 +160,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5C9C644C3CA876B3B80DA58E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D50E7EE7D23929C6647F25AC /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -154,6 +181,8 @@
 				4A00000000000000000000A5 /* SlideSnapTests */,
 				1A0000000000000000000003 /* Products */,
 				812A5EE69DF8F41C3A0F884A /* Version.xcconfig */,
+				6D122A5E60EC683863DA0E30 /* Frameworks */,
+				378E5307AABB8592B0F4719A /* SlideSnapUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -164,8 +193,25 @@
 				2A00000000000000000000A4 /* SlideSnapWidgetExtension.appex */,
 				3A00000000000000000000A4 /* SlideSnapShare.appex */,
 				4A00000000000000000000A4 /* SlideSnapTests.xctest */,
+				BA44D1851532D45EBEF6B39A /* SlideSnapUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		6D122A5E60EC683863DA0E30 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E066CFECDA03A70A46A263C4 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E066CFECDA03A70A46A263C4 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				B0C1D38EDC65ED7C3D56968D /* Foundation.framework */,
+			);
+			name = iOS;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -260,6 +306,27 @@
 			productReference = 4A00000000000000000000A4 /* SlideSnapTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		69AB4A9BCAFE95AB424E7794 /* SlideSnapUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA0FFFBD85C08C4683080DE3 /* Build configuration list for PBXNativeTarget "SlideSnapUITests" */;
+			buildPhases = (
+				7BF114CDE4B4D91DA029089C /* Sources */,
+				5C9C644C3CA876B3B80DA58E /* Frameworks */,
+				1ABA6842020F7B3A1A016D8A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3302325BB6FA7F66331DB440 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				378E5307AABB8592B0F4719A /* SlideSnapUITests */,
+			);
+			name = SlideSnapUITests;
+			productName = SlideSnapUITests;
+			productReference = BA44D1851532D45EBEF6B39A /* SlideSnapUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -329,12 +396,20 @@
 				2A00000000000000000000A3 /* SlideSnapWidgetExtension */,
 				3A00000000000000000000A3 /* SlideSnapShare */,
 				4A00000000000000000000A3 /* SlideSnapTests */,
+				69AB4A9BCAFE95AB424E7794 /* SlideSnapUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		1A0000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1ABA6842020F7B3A1A016D8A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -393,6 +468,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7BF114CDE4B4D91DA029089C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -401,6 +483,12 @@
 			platformFilter = ios;
 			target = 2A00000000000000000000A3 /* SlideSnapWidgetExtension */;
 			targetProxy = 2A00000000000000000000AD /* PBXContainerItemProxy */;
+		};
+		3302325BB6FA7F66331DB440 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SlideSnap;
+			target = 1A0000000000000000000005 /* SlideSnap */;
+			targetProxy = 7AB3846E9846A2B035654E65 /* PBXContainerItemProxy */;
 		};
 		3A00000000000000000000AC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -416,6 +504,25 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		01E442B781500F3A29E66902 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.slidesnap.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_TARGET_NAME = SlideSnap;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		1A000000000000000000000A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 812A5EE69DF8F41C3A0F884A /* Version.xcconfig */;
@@ -472,11 +579,11 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -532,10 +639,10 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -549,6 +656,7 @@
 				CODE_SIGN_ENTITLEMENTS = SlideSnap/SlideSnap.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "SlideSnap/SlideSnap-macCatalyst.entitlements";
 				CODE_SIGN_STYLE = Automatic;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = QGAQ3AY3R3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -556,8 +664,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = CatchSlide;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "지금 진행 중인 일정 이름을 새 발표 이름으로 쓰려고 캘린더를 이 기기 안에서 읽어요.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "장표를 찍는 동안 발표 내용을 녹음해 장표별로 다시 들을 수 있게 합니다.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "발표 장표를 촬영하기 위해 카메라 접근이 필요합니다.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "장표를 찍는 동안 발표 내용을 녹음해 장표별로 다시 들을 수 있게 합니다.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "녹음한 발표를 기기 안에서 글로 받아써 장표별로 보여 주고 검색할 수 있게 합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -569,6 +677,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.slidesnap;
 				PRODUCT_MODULE_NAME = SlideSnap;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -577,13 +686,11 @@
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				XROS_DEPLOYMENT_TARGET = 2.0;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				"TARGETED_DEVICE_FAMILY[sdk=macosx*]" = "2,6";
+				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Debug;
 		};
@@ -595,6 +702,7 @@
 				CODE_SIGN_ENTITLEMENTS = SlideSnap/SlideSnap.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "SlideSnap/SlideSnap-macCatalyst.entitlements";
 				CODE_SIGN_STYLE = Automatic;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = QGAQ3AY3R3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -602,8 +710,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = CatchSlide;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "지금 진행 중인 일정 이름을 새 발표 이름으로 쓰려고 캘린더를 이 기기 안에서 읽어요.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "장표를 찍는 동안 발표 내용을 녹음해 장표별로 다시 들을 수 있게 합니다.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "발표 장표를 촬영하기 위해 카메라 접근이 필요합니다.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "장표를 찍는 동안 발표 내용을 녹음해 장표별로 다시 들을 수 있게 합니다.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "녹음한 발표를 기기 안에서 글로 받아써 장표별로 보여 주고 검색할 수 있게 합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -615,6 +723,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.slidesnap;
 				PRODUCT_MODULE_NAME = SlideSnap;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -623,13 +732,11 @@
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				XROS_DEPLOYMENT_TARGET = 2.0;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				"TARGETED_DEVICE_FAMILY[sdk=macosx*]" = "2,6";
+				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Release;
 		};
@@ -795,6 +902,24 @@
 			};
 			name = Release;
 		};
+		B137C3A87F7B7B1EF083A2C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.slidesnap.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_TARGET_NAME = SlideSnap;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -839,6 +964,15 @@
 			buildConfigurations = (
 				4A00000000000000000000AA /* Debug */,
 				4A00000000000000000000AB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DA0FFFBD85C08C4683080DE3 /* Build configuration list for PBXNativeTarget "SlideSnapUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01E442B781500F3A29E66902 /* Release */,
+				B137C3A87F7B7B1EF083A2C5 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
