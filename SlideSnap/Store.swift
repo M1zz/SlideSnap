@@ -268,22 +268,36 @@ final class Store: ObservableObject {
         createdAt: Date? = nil,
         enhance: Bool = false
     ) async -> UUID? {
+        await addMeasuredSlide(image: image, to: presentationID, detectedQuad: detectedQuad,
+                               createdAt: createdAt, enhance: enhance)?.id
+    }
+
+    /// `addSlide` 와 같고, 담은 장표가 읽기에 충분히 또렷한지도 돌려준다(촬영 화면이 '선명하게 다시 찍기' 를 권할 때 쓴다).
+    @discardableResult
+    func addMeasuredSlide(
+        image: UIImage,
+        to presentationID: UUID,
+        detectedQuad: Quad? = nil,
+        createdAt: Date? = nil,
+        enhance: Bool = false
+    ) async -> (id: UUID, legibility: CaptureLegibility)? {
         let directory = imagesDirectoryURL
-        let slide = await Task.detached(priority: .userInitiated) {
-            SlideFactory.makeSlide(
+        let made = await Task.detached(priority: .userInitiated) {
+            SlideFactory.makeMeasuredSlide(
                 from: image, in: directory, detectedQuad: detectedQuad,
                 createdAt: createdAt, enhance: enhance
             )
         }.value
 
-        guard let slide else { return nil }
+        guard let made else { return nil }
+        let (slide, legibility) = made
         // 첫 장표가 만들어졌으니 이제 목록에 보여 준다.
         promoteDraft(presentationID)
         guard let index = presentations.firstIndex(where: { $0.id == presentationID }) else { return nil }
         presentations[index].slides.append(slide)
         persist()
         track(save: [.presentation(presentationID), .slide(slide.id)])
-        return slide.id
+        return (slide.id, legibility)
     }
 
     /// 잘못 찍은 장표를 새로 찍은 사진으로 바꾼다. 자리 · id · 찍은 시각(녹음 속 위치) · 메모 · 공부 표시는 그대로 두고,

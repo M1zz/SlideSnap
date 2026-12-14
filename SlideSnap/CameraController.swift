@@ -19,15 +19,29 @@ final class LiveDetection: ObservableObject {
     @Published var aspect: CGFloat = 3.0 / 4.0
 }
 
+/// 찍힌 사진이 어디서 왔나.
+enum CaptureSource {
+    /// 라이브 동영상 화면 한 장 — 어느 나라에서나 소리가 안 나지만, 사진보다 거칠다.
+    case videoFrame
+    /// 카메라 사진(AVCapturePhotoOutput) — 여러 장을 합쳐 또렷하다. 셔터음을 끌 수 없는 나라(한국 · 일본 등)에서는 소리가 난다.
+    case photo
+}
+
 /// AVFoundation 캡처 세션 관리.
-/// 셔터를 누르면 라이브 비디오 프레임 한 장을 그대로 떠서 UIImage로 전달합니다(무음 촬영).
-/// AVCapturePhotoOutput을 쓰지 않으므로 지역과 상관없이 셔터음이 나지 않아 강의 중에도 조용히 찍을 수 있습니다.
+/// - 셔터음을 끌 수 있는 곳(iOS 18+, 지역이 허락할 때)에서는 늘 카메라 사진으로, 소리 없이 또렷하게 찍는다.
+/// - 끌 수 없는 곳에서는 라이브 동영상 화면 한 장을 떠서 소리 없이 찍는다. 사용자가 '소리가 나도 선명하게' 를
+///   고르면(allowSound) 그때만 카메라 사진으로 찍는다.
 /// 동시에 라이브 프레임을 분석해 장표 사각형을 실시간 감지합니다.
 final class CameraController: NSObject, ObservableObject {
 
     let session = AVCaptureSession()
 
     @Published var authorizationDenied = false
+
+    /// 카메라 사진(고화질)으로 찍을 수 있는가
+    @Published private(set) var photoAvailable = false
+    /// 카메라 사진을 소리 없이 찍을 수 있는가 — false 면 이 나라에서는 고화질 사진에 셔터음이 난다.
+    @Published private(set) var silentPhotoSupported = false
 
     /// 실시간 감지 결과(화면용). 이 객체의 변화로는 촬영 화면 전체가 다시 그려지지 않는다.
     let detection = LiveDetection()
@@ -59,6 +73,11 @@ final class CameraController: NSObject, ObservableObject {
     }
 
     private let videoDataOutput = AVCaptureVideoDataOutput()
+    private let photoOutput = AVCapturePhotoOutput()
+    /// 사진 출력이 세션에 붙었다 (sessionQueue 에서만 접근)
+    private var photoReady = false
+    /// 찍는 중인 사진들의 받을 곳 (sessionQueue 에서만 접근)
+    private var photoHandlers: [Int64: PendingCapture] = [:]
     private let sessionQueue = DispatchQueue(label: "com.leeo.slidesnap.camera")
     // 감지가 프리뷰/촬영을 굶기지 않도록 낮은 우선순위로 둡니다.
     private let videoQueue = DispatchQueue(label: "com.leeo.slidesnap.video", qos: .utility)
@@ -73,7 +92,7 @@ final class CameraController: NSObject, ObservableObject {
     private struct PendingCapture {
         /// 센서 방향 프레임을 사진으로 세울 회전(기기를 든 방향 반영)
         let orientation: CGImagePropertyOrientation
-        let handler: (UIImage) -> Void
+        let handler: (UIImage, CaptureSource) -> Void
     }
     /// 촬영 프레임을 이미지로 바꾸는 작업은 감지 큐를 막지 않도록 따로 돌립니다.
     private let stillQueue = DispatchQueue(label: "com.leeo.slidesnap.still", qos: .userInitiated)
@@ -123,17 +142,6 @@ final class CameraController: NSObject, ObservableObject {
     /// 지문이 이 값 이상 다르면 "다른 장표"로 본다 (0~255 휘도, 평균 절대차).
     /// 작을수록 예민(작은 변화도 새 장표로), 클수록 둔감. 필요시 조정.
     private let contentChangeThreshold: Float = 12
-
-    private let rectangleRequest: VNDetectRectanglesRequest = {
-        let request = VNDetectRectanglesRequest()
-        request.minimumAspectRatio = 0.3
-        request.maximumAspectRatio = 1.0
-        request.minimumSize = 0.2
-        request.minimumConfidence = 0.6
-        request.maximumObservations = 4
-        request.quadratureTolerance = 30
-        return request
-    }()
 
     /// 감지에 사용할 축소본의 긴 변 길이(px). 작을수록 빠르고, 정규화 좌표라 정확도 손실은 적습니다.
     private let detectionMaxEdge: CGFloat = 512
@@ -218,6 +226,7 @@ final class CameraController: NSObject, ObservableObject {
                         // 프리뷰가 버벅이고 기기가 뜨거워진다. 돌리기는 감지용 축소본과 찍은 사진에서만 한다.
                         self.videoDataOutput.connection(with: .video)?.videoRotationAngle = 0
                     }
+                    self.addPhotoOutput(for: device)
                     Self.configureFocus(for: device)
                     self.videoDevice = device
                     self.isConfigured = true
@@ -238,6 +247,31 @@ final class CameraController: NSObject, ObservableObject {
                 self.log.info("startRunning returned +\(CACurrentMediaTime() - self.startRequestedAt, format: .fixed(precision: 2))s")
             }
         }
+    }
+
+    /// 카메라 사진 출력을 붙인다. 사진 크기는 24MP 까지 — 48MP 는 한 장에 수십 MB 라 장표에는 지나치다.
+    private func addPhotoOutput(for device: AVCaptureDevice) {
+        guard session.canAddOutput(photoOutput) else { return }
+        session.addOutput(photoOutput)
+        photoOutput.maxPhotoQualityPrioritization = .quality
+        let sizes = device.activeFormat.supportedMaxPhotoDimensions
+        if let best = sizes.filter({ Int($0.width) * Int($0.height) <= 25_000_000 })
+            .max(by: { Int($0.width) * Int($0.height) < Int($1.width) * Int($1.height) }) {
+            photoOutput.maxPhotoDimensions = best
+        }
+        photoReady = true
+        let silent = canSuppressShutterSound
+        log.info("photo output \(self.photoOutput.maxPhotoDimensions.width)x\(self.photoOutput.maxPhotoDimensions.height) silent=\(silent)")
+        DispatchQueue.main.async {
+            self.photoAvailable = true
+            self.silentPhotoSupported = silent
+        }
+    }
+
+    /// 이 나라에서 셔터음을 끌 수 있는가(iOS 18+). 한국 · 일본 등에서는 false.
+    private var canSuppressShutterSound: Bool {
+        if #available(iOS 18.0, *) { return photoOutput.isShutterSoundSuppressionSupported }
+        return false
     }
 
     // MARK: - 세워 두기
@@ -274,16 +308,44 @@ final class CameraController: NSObject, ObservableObject {
 
     // MARK: - 촬영
 
-    /// 무음 촬영: 다음 라이브 프레임을 그대로 사진으로 씁니다.
-    func capturePhoto(_ handler: @escaping (UIImage) -> Void) {
-        videoQueue.async { [weak self] in
+    /// 한 장 찍는다.
+    /// - 셔터음을 끌 수 있으면 늘 카메라 사진으로(소리 없이, 또렷하게).
+    /// - 끌 수 없으면 allowSound 일 때만 카메라 사진(소리 남), 아니면 다음 라이브 화면 한 장(무음).
+    /// - Parameter handler: 메인 스레드에서 불린다. 두 번째 값은 어디서 찍혔는지.
+    func capturePhoto(allowSound: Bool = false, _ handler: @escaping (UIImage, CaptureSource) -> Void) {
+        // 프레임은 센서 방향으로 오므로, 기기를 든 방향만큼 돌려 세운다.
+        let angle = rotationCoordinator?.videoRotationAngleForHorizonLevelCapture ?? 90
+        let request = PendingCapture(orientation: Self.orientation(forClockwiseDegrees: angle), handler: handler)
+        sessionQueue.async { [weak self] in
             guard let self, self.isConfigured else { return }
-            // 프레임은 센서 방향으로 오므로, 기기를 든 방향만큼 돌려 세운다.
-            let angle = self.rotationCoordinator?.videoRotationAngleForHorizonLevelCapture ?? 90
-            let orientation = Self.orientation(forClockwiseDegrees: angle)
             self.shutterAt = CACurrentMediaTime()
-            self.pendingCaptures.append(PendingCapture(orientation: orientation, handler: handler))
+            let silent = self.canSuppressShutterSound
+            if self.photoReady, silent || allowSound {
+                self.capturePhotoOutput(request, angle: angle, silent: silent)
+            } else {
+                self.captureVideoFrame(request)
+            }
         }
+    }
+
+    /// 다음 라이브 화면 한 장을 그대로 사진으로 쓴다(무음).
+    private func captureVideoFrame(_ request: PendingCapture) {
+        videoQueue.async { [weak self] in self?.pendingCaptures.append(request) }
+    }
+
+    /// 카메라 사진으로 찍는다. sessionQueue 에서 부른다.
+    private func capturePhotoOutput(_ request: PendingCapture, angle: CGFloat, silent: Bool) {
+        let settings = AVCapturePhotoSettings()
+        settings.maxPhotoDimensions = photoOutput.maxPhotoDimensions
+        settings.photoQualityPrioritization = .quality
+        if #available(iOS 18.0, *), silent {
+            settings.isShutterSoundSuppressionEnabled = true
+        }
+        if let connection = photoOutput.connection(with: .video), connection.isVideoRotationAngleSupported(angle) {
+            connection.videoRotationAngle = angle
+        }
+        photoHandlers[settings.uniqueID] = request
+        photoOutput.capturePhoto(with: settings, delegate: self)
     }
 
     /// 시계 방향 회전 각도(도)를 이미지 방향으로 바꿉니다.
@@ -385,6 +447,28 @@ final class CameraController: NSObject, ObservableObject {
     }
 }
 
+// MARK: - 카메라 사진
+
+extension CameraController: AVCapturePhotoCaptureDelegate {
+
+    func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
+        let id = photo.resolvedSettings.uniqueID
+        let data = error == nil ? photo.fileDataRepresentation() : nil
+        sessionQueue.async { [weak self] in
+            guard let self, let request = self.photoHandlers.removeValue(forKey: id) else { return }
+            // 사진 데이터에 든 방향(EXIF)을 UIImage 가 읽어 세운다.
+            if let data, let image = UIImage(data: data) {
+                self.log.info("photo ready +\(CACurrentMediaTime() - self.shutterAt, format: .fixed(precision: 2))s (camera photo)")
+                DispatchQueue.main.async { request.handler(image, .photo) }
+            } else {
+                // 사진이 실패하면 라이브 화면 한 장으로라도 담는다(셔터를 눌렀는데 아무것도 안 남지 않게).
+                self.log.error("photo failed: \(String(describing: error))")
+                self.captureVideoFrame(request)
+            }
+        }
+    }
+}
+
 // MARK: - 라이브 프레임 감지
 
 extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
@@ -423,7 +507,7 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
                 let upright = CIImage(cvPixelBuffer: pixelBuffer).oriented(request.orientation)
                 guard let cgImage = self.stillContext.createCGImage(upright, from: upright.extent) else { continue }
                 let image = UIImage(cgImage: cgImage)
-                DispatchQueue.main.async { request.handler(image) }
+                DispatchQueue.main.async { request.handler(image, .videoFrame) }
             }
             self.log.info("photo ready +\(CACurrentMediaTime() - self.shutterAt, format: .fixed(precision: 2))s")
         }
@@ -477,27 +561,9 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
         // 자동 촬영 중복 방지를 위해 현재 화면의 내용 지문을 갱신한다.
         currentSignature = makeSignature(from: target)
 
-        let handler = VNImageRequestHandler(cvPixelBuffer: target, orientation: .up, options: [:])
-        try? handler.perform([rectangleRequest])
-
-        func score(_ o: VNRectangleObservation) -> CGFloat {
-            CGFloat(o.confidence) * o.boundingBox.width * o.boundingBox.height
-        }
-
-        guard let observations = rectangleRequest.results,
-              let best = observations.max(by: { score($0) < score($1) }) else {
-            publish(nil, aspect: aspect)
-            return
-        }
-
-        // Vision은 왼쪽 아래 원점 → 왼쪽 위 원점으로 변환
-        func flip(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x, y: 1 - p.y) }
-        let quad = Quad(
-            topLeft: flip(best.topLeft),
-            topRight: flip(best.topRight),
-            bottomRight: flip(best.bottomRight),
-            bottomLeft: flip(best.bottomLeft)
-        )
+        // 가장 큰 네모가 아니라 '장표 화면'을 고른다(수납장 · 벽 칸을 잡지 않게, → ScreenDetector).
+        // 직전에 잡은 네모를 넘겨 같은 화면을 이어 잡게 한다 — 테두리가 번갈아 뛰면 잠기지 않아 자동 촬영이 안 된다.
+        let quad = ScreenDetector.detect(in: CIImage(cvPixelBuffer: target), previous: smoothedQuad)
         publish(quad, aspect: aspect)
     }
 

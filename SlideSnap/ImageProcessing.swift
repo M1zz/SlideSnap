@@ -9,46 +9,15 @@ enum ImageProcessor {
 
     private static let ciContext = CIContext()
 
-    /// 사진에서 슬라이드(스크린) 영역으로 보이는 사각형을 자동 감지합니다.
+    /// 사진에서 장표 화면을 자동 감지합니다(→ ScreenDetector).
     /// 반환되는 Quad는 왼쪽 위 원점, 0...1 정규화 좌표입니다.
-    static func detectSlideQuad(in image: UIImage) -> Quad? {
+    /// - Parameter hint: 촬영 화면에서 잡아 두었던 모서리. 있으면 같은 화면을 고른다(사용자가 초록으로 본 그 네모).
+    static func detectSlideQuad(in image: UIImage, hint: Quad? = nil) -> Quad? {
         // 12MP 원본에 감지를 돌리면 매우 느리므로 긴 변 1024px로 줄여서 감지합니다.
         // 정규화 좌표(0...1)라 축소해도 결과 좌표는 그대로입니다.
         let working = image.downsampled(maxDimension: 1024)
         guard let cgImage = working.cgImage else { return nil }
-
-        let request = VNDetectRectanglesRequest()
-        request.minimumAspectRatio = 0.3
-        request.maximumAspectRatio = 1.0
-        request.minimumSize = 0.15
-        request.minimumConfidence = 0.6
-        request.maximumObservations = 5
-        request.quadratureTolerance = 30
-
-        let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
-        do {
-            try handler.perform([request])
-        } catch {
-            return nil
-        }
-
-        guard let observations = request.results, !observations.isEmpty else { return nil }
-
-        // 신뢰도 x 면적이 가장 큰 사각형 선택 (발표장에서 스크린이 보통 가장 큰 사각형)
-        func score(_ o: VNRectangleObservation) -> CGFloat {
-            CGFloat(o.confidence) * o.boundingBox.width * o.boundingBox.height
-        }
-        guard let best = observations.max(by: { score($0) < score($1) }) else { return nil }
-
-        // Vision은 왼쪽 아래 원점 → 왼쪽 위 원점으로 변환
-        func flip(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x, y: 1 - p.y) }
-
-        return Quad(
-            topLeft: flip(best.topLeft),
-            topRight: flip(best.topRight),
-            bottomRight: flip(best.bottomRight),
-            bottomLeft: flip(best.bottomLeft)
-        )
+        return ScreenDetector.detect(in: CIImage(cgImage: cgImage), previous: hint)
     }
 
     /// 글자 인식에 쓸 언어 — 기기에 설정한 언어(우선순위 순)를 먼저, 그다음 영어·한국어.
@@ -84,8 +53,13 @@ enum ImageProcessor {
     /// 장표 이미지에서 텍스트를 인식합니다(온디바이스 Vision, 기기 언어 + 영어·한국어).
     /// 인식된 줄들을 개행으로 이어 반환하며, 글자가 없으면 빈 문자열을 반환합니다.
     static func recognizeText(in image: UIImage) -> String {
+        recognizeTextMeasured(in: image).text
+    }
+
+    /// 글자 인식과 함께, 읽힌 글줄 높이의 중간값(원본 픽셀)을 돌려준다 — 글자가 너무 작게 찍혔는지 보는 데 쓴다.
+    static func recognizeTextMeasured(in image: UIImage) -> (text: String, lineHeight: CGFloat?) {
         // 정확도를 위해 너무 작지 않게, 대신 과도한 해상도는 줄여서 인식합니다.
-        guard let cgImage = image.downsampled(maxDimension: 2000).cgImage else { return "" }
+        guard let cgImage = image.downsampled(maxDimension: 2000).cgImage else { return ("", nil) }
 
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
@@ -96,11 +70,16 @@ enum ImageProcessor {
         do {
             try handler.perform([request])
         } catch {
-            return ""
+            return ("", nil)
         }
 
-        let lines = request.results?.compactMap { $0.topCandidates(1).first?.string } ?? []
-        return lines.joined(separator: "\n")
+        let results = request.results ?? []
+        let lines = results.compactMap { $0.topCandidates(1).first?.string }
+        // 상자 높이는 정규화 값이라, 줄이기 전 그림의 픽셀 높이를 곱하면 찍힌 그대로의 글줄 높이가 된다.
+        let pixelHeight = image.size.height * image.scale
+        let heights = results.map { $0.boundingBox.height * pixelHeight }.sorted()
+        let median = heights.isEmpty ? nil : heights[heights.count / 2]
+        return (lines.joined(separator: "\n"), median)
     }
 
     /// 강의 장표를 다시 보기 좋게 가독성을 보정합니다.
@@ -241,6 +220,25 @@ extension UIImage {
     }
 }
 
+/// 찍힌 장표를 사람이 읽기에 충분한지. 무음 촬영(동영상 화면 한 장)은 사진보다 거칠어서,
+/// 멀리 있는 화면을 찍으면 글자가 몇 픽셀 높이로 뭉개진다 — 그때 '소리가 나도 선명하게' 를 권한다.
+struct CaptureLegibility: Equatable {
+    /// 펴진 장표의 가로 픽셀
+    let slideWidth: CGFloat
+    /// 읽힌 글줄 높이의 중간값(픽셀). 글자를 못 읽었으면 nil.
+    let lineHeight: CGFloat?
+
+    /// 글줄이 이보다 낮으면 확대해 읽기 힘들다(본문 한 줄이 ~20px 아래로 내려가면 받침 · 획이 뭉개진다).
+    static let minLineHeight: CGFloat = 22
+    /// 글자를 하나도 못 읽었는데 장표 폭까지 이보다 좁으면 너무 작게 찍힌 것이다.
+    static let minWidthWithoutText: CGFloat = 1200
+
+    var isHardToRead: Bool {
+        if let lineHeight { return lineHeight < Self.minLineHeight }
+        return slideWidth < Self.minWidthWithoutText
+    }
+}
+
 /// 촬영된 사진을 감지·보정·저장까지 처리해 Slide로 만들어 주는 팩토리.
 /// 백그라운드 스레드에서 호출됩니다.
 enum SlideFactory {
@@ -260,10 +258,21 @@ enum SlideFactory {
         createdAt: Date? = nil,
         enhance: Bool = false
     ) -> Slide? {
+        makeMeasuredSlide(from: image, in: directory, detectedQuad: detectedQuad, createdAt: createdAt, enhance: enhance)?.slide
+    }
+
+    /// `makeSlide` 와 같고, 펴진 장표가 사람이 읽기에 충분히 또렷한지도 함께 돌려준다(→ CaptureLegibility).
+    static func makeMeasuredSlide(
+        from image: UIImage,
+        in directory: URL,
+        detectedQuad: Quad? = nil,
+        createdAt: Date? = nil,
+        enhance: Bool = false
+    ) -> (slide: Slide, legibility: CaptureLegibility)? {
         let t0 = CACurrentMediaTime()
         let normalized = image.orientationNormalized()
 
-        let stillQuad = ImageProcessor.detectSlideQuad(in: normalized)
+        let stillQuad = ImageProcessor.detectSlideQuad(in: normalized, hint: validQuad(detectedQuad))
         let quad = stillQuad ?? validQuad(detectedQuad)
         let usedLiveQuad = stillQuad == nil && quad != nil
         let tDetect = CACurrentMediaTime()
@@ -276,7 +285,11 @@ enum SlideFactory {
         }
         let tCorrect = CACurrentMediaTime()
 
-        let recognizedText = ImageProcessor.recognizeText(in: corrected)
+        let (recognizedText, lineHeight) = ImageProcessor.recognizeTextMeasured(in: corrected)
+        let legibility = CaptureLegibility(
+            slideWidth: corrected.size.width * corrected.scale,
+            lineHeight: lineHeight
+        )
 
         let id = UUID()
         var slide = Slide(
@@ -310,8 +323,8 @@ enum SlideFactory {
         }
 
         let tEnd = CACurrentMediaTime()
-        log.info("makeSlide total \(tEnd - t0, format: .fixed(precision: 2))s (detect \(tDetect - t0, format: .fixed(precision: 2))s live=\(usedLiveQuad), correct \(tCorrect - tDetect, format: .fixed(precision: 2))s, write \(tEnd - tCorrect, format: .fixed(precision: 2))s)")
-        return slide
+        log.info("makeSlide total \(tEnd - t0, format: .fixed(precision: 2))s (detect \(tDetect - t0, format: .fixed(precision: 2))s live=\(usedLiveQuad), correct \(tCorrect - tDetect, format: .fixed(precision: 2))s, write \(tEnd - tCorrect, format: .fixed(precision: 2))s) width \(Int(legibility.slideWidth)) line \(Int(legibility.lineHeight ?? 0))")
+        return (slide, legibility)
     }
 
     /// 모서리를 새로 지정해 보정본을 다시 만듭니다. quad가 nil이면 원본 그대로 사용합니다.
@@ -407,7 +420,8 @@ enum SlideFactory {
             area += a.x * b.y - b.x * a.y
         }
         area = abs(area) / 2
-        return area >= 0.05 ? quad : nil
+        // 멀리서 찍은 화면은 사진의 몇 %만 차지한다(뒷자리에서 TV 는 0.05 아래로도 내려간다).
+        return area >= 0.02 ? quad : nil
     }
 
     private static func write(_ image: UIImage, quality: CGFloat, to url: URL) -> Bool {

@@ -284,6 +284,14 @@ struct CameraCaptureView: View {
     /// 촬영하면서 녹음할지(기억됨)
     @AppStorage("camera.recordAudio") private var recordAudio = false
     @State private var showMicDenied = false
+    /// 셔터음을 끌 수 없는 나라에서, 소리가 나도 카메라 사진(고화질)으로 찍을지(기억됨).
+    @AppStorage("camera.soundHQ") private var soundHQ = false
+    /// 방금 무음으로 담은 장표의 글자가 작게 찍혔다 — '선명하게 다시 찍기' 를 권하는 중인 장표.
+    @State private var hqOfferSlideID: UUID?
+    /// 이번 촬영에서 '무음으로 계속' 을 골랐다(다시 묻지 않는다).
+    @State private var hqOfferDeclined = false
+    /// 이번 촬영에서 한 번 권했다(진동 · 기록은 처음 한 번만).
+    @State private var hqOfferShownOnce = false
     /// 세워 두기 중인가 — 화면을 끄지 않고 어둡게 둔 채, 장표가 바뀔 때마다 알아서 담는다.
     @State private var standMode = false
     /// 세워 두기에 들어가기 전의 화면 밝기(나올 때 되돌린다).
@@ -337,6 +345,7 @@ struct CameraCaptureView: View {
                     DetectionStatusLabel(detection: camera.detection, autoCapture: camera.autoCaptureEnabled)
                 }
                 Spacer()
+                hqOfferCard
                 zoomIndicator
                 standButton
                 if !Self.sideControls { bottomBar }
@@ -577,6 +586,7 @@ struct CameraCaptureView: View {
                     .padding(.trailing, 8)
             }
             if retake == nil { recordButton }
+            if camera.photoAvailable, !camera.silentPhotoSupported { soundHQButton }
             Button {
                 camera.autoCaptureEnabled.toggle()
             } label: {
@@ -596,6 +606,89 @@ struct CameraCaptureView: View {
         .padding()
         // 프리뷰를 가리지 않도록 촬영 단추 글씨는 너무 커지지 않게 둔다.
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+
+    /// 셔터음을 끌 수 없는 나라에서만 보인다 — 켜면 소리가 나는 대신 카메라 사진으로 또렷하게 찍는다.
+    private var soundHQButton: some View {
+        Button {
+            soundHQ.toggle()
+            if soundHQ { withAnimation(.snappy) { hqOfferSlideID = nil } }
+        } label: {
+            HStack(spacing: 5) {
+                Image(systemName: soundHQ ? "speaker.wave.2.fill" : "speaker.slash")
+                Text("고화질")
+                    .font(.body.weight(.semibold))
+            }
+            .foregroundStyle(soundHQ ? Color.yellow : .white)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(.black.opacity(0.4), in: Capsule())
+        }
+        .accessibilityLabel("고화질 촬영 (셔터 소리 남)")
+        .accessibilityValue(soundHQ ? Text("켬") : Text("끔"))
+    }
+
+    /// 무음으로 찍은 장표의 글자가 작게 찍혔을 때 — 소리가 나지만 선명하게 다시 찍을지 묻는다.
+    @ViewBuilder
+    private var hqOfferCard: some View {
+        if hqOfferSlideID != nil, !standMode {
+            VStack(alignment: .leading, spacing: 12) {
+                Label("글자가 작게 찍혔어요", systemImage: "textformat.size.smaller")
+                    .font(.headline)
+                Text("무음 촬영은 화질이 낮아요. 셔터 소리가 나지만 선명한 사진으로 다시 찍을 수 있어요.")
+                    .font(.body)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    UsageLog.event("hq_offer_retake")
+                    retakeInHighQuality()
+                } label: {
+                    Text("선명하게 다시 찍기")
+                        .font(.body.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.yellow)
+                .foregroundStyle(.black)
+                HStack {
+                    Button("앞으로도 선명하게") {
+                        UsageLog.event("hq_offer_always")
+                        soundHQ = true
+                        retakeInHighQuality()
+                    }
+                    Spacer()
+                    Button("무음으로 계속") {
+                        UsageLog.event("hq_offer_decline")
+                        hqOfferDeclined = true
+                        withAnimation(.snappy) { hqOfferSlideID = nil }
+                    }
+                }
+                .font(.body.weight(.semibold))
+                .tint(.white)
+            }
+            .foregroundStyle(.white)
+            .padding(16)
+            .background(.black.opacity(0.75), in: RoundedRectangle(cornerRadius: 18))
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
+            .frame(maxWidth: 520)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        }
+    }
+
+    /// 방금 권한 장표를 카메라 사진(소리 남)으로 다시 찍어 그 자리에 바꿔 넣는다.
+    private func retakeInHighQuality() {
+        guard let slideID = hqOfferSlideID,
+              let index = store.presentation(presentationID)?.slides.firstIndex(where: { $0.id == slideID })
+        else {
+            withAnimation(.snappy) { hqOfferSlideID = nil }
+            return
+        }
+        withAnimation(.snappy) {
+            hqOfferSlideID = nil
+            armedRetake = RetakeTarget(id: slideID, number: index + 1)
+        }
+        capture(forceSound: true)
     }
 
     /// 녹음을 켜 두었고, 지금 칸에서 쓸 수 있는가.
@@ -905,10 +998,14 @@ struct CameraCaptureView: View {
 
     /// - Parameter auto: 자동 촬영이면 흔들린(흐릿한) 컷을 걸러내고, 결과를 카메라에 알린다.
     ///   수동 촬영은 사용자의 의도이므로 걸러내지 않고 그대로 담는다.
-    private func capture(auto: Bool = false) {
+    /// - Parameter forceSound: 셔터음이 나도 카메라 사진으로 찍는다('선명하게 다시 찍기').
+    private func capture(auto: Bool = false, forceSound: Bool = false) {
         if activeRetake != nil {
             guard !retakeShot else { return }
             retakeShot = true
+        } else if hqOfferSlideID != nil {
+            // 다음 장표를 찍었다 — 권하던 장표는 이미 화면에서 지나갔으니, 다시 찍으면 다른 장표가 그 자리에 들어간다.
+            withAnimation(.snappy) { hqOfferSlideID = nil }
         }
         // 눈부시지 않게 살짝 밝아졌다가 천천히 돌아온다(동작 줄이기면 번쩍임 없이).
         if !reduceMotion {
@@ -926,7 +1023,9 @@ struct CameraCaptureView: View {
         processingCount += 1
         // 녹음 속 위치를 맞추려고 처리 시각이 아닌 셔터를 누른 순간을 장표 시각으로 쓴다.
         let shotAt = Date()
-        camera.capturePhoto { image in
+        // 세워 두기는 강의 내내 혼자 찍으므로 소리 나는 사진은 쓰지 않는다.
+        let allowSound = (soundHQ || forceSound) && !standMode
+        camera.capturePhoto(allowSound: allowSound) { image, source in
             Task { @MainActor in
                 // 자동 촬영이면 흐릿한 컷은 버린다(락인 상태라 대부분 선명하지만 전환 순간을 거른다).
                 if auto {
@@ -974,12 +1073,29 @@ struct CameraCaptureView: View {
                 }
 
                 // 무거운 감지·보정·저장은 뒤에서 진행.
-                if let slideID = await store.addSlide(image: image, to: presentationID, detectedQuad: quadAtCapture, createdAt: shotAt) {
-                    lastSlideID = slideID
+                if let added = await store.addMeasuredSlide(image: image, to: presentationID, detectedQuad: quadAtCapture, createdAt: shotAt) {
+                    lastSlideID = added.id
+                    offerHighQualityIfNeeded(slideID: added.id, legibility: added.legibility, source: source)
                 }
                 processingCount = max(0, processingCount - 1)
             }
         }
+    }
+
+    /// 무음(동영상 화면)으로 담은 장표의 글자가 사람이 읽기 힘들 만큼 작으면, 소리가 나도 선명하게 다시 찍을지 묻는다.
+    /// 셔터음을 끌 수 있는 나라에서는 처음부터 카메라 사진으로 찍으므로 묻지 않는다.
+    private func offerHighQualityIfNeeded(slideID: UUID, legibility: CaptureLegibility, source: CaptureSource) {
+        guard source == .videoFrame, legibility.isHardToRead,
+              camera.photoAvailable, !camera.silentPhotoSupported,
+              !soundHQ, !hqOfferDeclined, !standMode, hqOfferSlideID == nil, activeRetake == nil
+        else { return }
+        if !hqOfferShownOnce {
+            hqOfferShownOnce = true
+            UsageLog.event("hq_offer_shown")
+            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+        }
+        AccessibilityNotification.Announcement(String(localized: "글자가 작게 찍혔어요")).post()
+        withAnimation(.snappy) { hqOfferSlideID = slideID }
     }
 
     private func flashBlurHint() {

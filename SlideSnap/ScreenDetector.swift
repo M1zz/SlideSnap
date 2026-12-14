@@ -1,0 +1,199 @@
+import Foundation
+import Vision
+import CoreImage
+
+/// 사진 속에서 '장표 화면'을 고른다. 실시간 감지(CameraController)와 찍은 사진의 자르기(ImageProcessor)가 같은 규칙을 쓴다.
+///
+/// 네모 감지(VNDetectRectanglesRequest)만으로 '가장 큰 네모'를 고르면 강의실에서 자주 틀린다.
+/// TV 를 둘러싼 수납장 · 벽 칸이 화면보다 크고, 크기가 비슷한 테두리 두 개가 번갈아 1등이 되어
+/// 테두리가 잠기지 않으니(자동 촬영이 안 된다), 잠기더라도 가구를 찍는다. 그래서
+/// 1) 그림자를 밝힌 사본에서도 네모를 찾는다 — 어두운 장표를 띄운 검은 TV 는 원본에서 테두리가 안 잡힌다.
+/// 2) 장표처럼 가로로 긴 네모만 후보로 둔다(수납장은 거의 정사각형이다).
+/// 3) 문서 감지(VNDetectDocumentSegmentationRequest)가 가리키는 곳을 감싸는 가장 작은 후보를 고른다.
+/// 4) 직전에 고른 네모가 아직 후보에 있으면 그것을 이어 간다(테두리가 이리저리 뛰지 않게).
+enum ScreenDetector {
+
+    /// 이미지에서 장표 화면을 찾는다. 결과는 왼쪽 위 원점, 0...1 정규화 좌표.
+    /// - Parameters:
+    ///   - image: 바로 선(.up) 이미지. 긴 변 500~1000px 정도로 줄여서 넘긴다.
+    ///   - previous: 직전에 고른 모서리(같은 좌표계). 있으면 그 자리를 이어 간다.
+    static func detect(in image: CIImage, previous: Quad? = nil) -> Quad? {
+        let extent = image.extent
+        guard extent.width > 0, extent.height > 0 else { return nil }
+        let aspect = extent.width / extent.height
+
+        // 원점이 (0,0)이 아니면 Vision 이 엉뚱한 곳을 본다.
+        let source = image.transformed(by: CGAffineTransform(translationX: -extent.minX, y: -extent.minY))
+        // 그림자를 밝힌 사본: 어두운 화면과 검은 테두리 사이의 경계가 살아난다.
+        let brightened = source.applyingFilter("CIGammaAdjust", parameters: ["inputPower": 0.5])
+
+        var rects: [Quad] = []
+        rects += rectangles(in: source)
+        rects += rectangles(in: brightened)
+
+        let documentRequest = VNDetectDocumentSegmentationRequest()
+        try? VNImageRequestHandler(ciImage: source, options: [:]).perform([documentRequest])
+        let document = documentRequest.results?
+            .filter { $0.confidence >= 0.5 }
+            .max { $0.confidence < $1.confidence }
+            .map(quad(from:))
+
+        return pick(rects: rects, document: document, aspect: aspect, previous: previous)
+    }
+
+    private static func rectangles(in image: CIImage) -> [Quad] {
+        let request = VNDetectRectanglesRequest()
+        request.minimumAspectRatio = 0.3
+        request.maximumAspectRatio = 1.0
+        request.minimumSize = 0.1
+        request.minimumConfidence = 0.5
+        request.maximumObservations = 8
+        request.quadratureTolerance = 30
+        try? VNImageRequestHandler(ciImage: image, options: [:]).perform([request])
+        return request.results?.map(quad(from:)) ?? []
+    }
+
+    /// Vision 은 왼쪽 아래 원점 → 왼쪽 위 원점으로.
+    private static func quad(from o: VNRectangleObservation) -> Quad {
+        func flip(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x, y: 1 - p.y) }
+        return Quad(topLeft: flip(o.topLeft), topRight: flip(o.topRight),
+                    bottomRight: flip(o.bottomRight), bottomLeft: flip(o.bottomLeft))
+    }
+
+    // MARK: - 고르기 (이미지 없이 시험할 수 있게 떼어 둔다)
+
+    /// 장표 화면으로 볼 가로 : 세로 범위. 16:9 · 16:10 · 4:3 장표가 비스듬히 찍혀도 들어온다.
+    /// 화면을 둘러싼 수납장 · 벽 칸(거의 정사각형)은 빠진다.
+    static let screenRatio: ClosedRange<CGFloat> = 1.15...2.6
+    /// 문서 감지 영역을 이만큼 이상 감싸야 '그 화면을 담은 네모'로 본다.
+    static let containThreshold: CGFloat = 0.97
+    /// 직전 네모와 이만큼 가까우면 같은 네모로 본다(정규화 좌표, 모서리 하나의 최대 거리).
+    static let sameQuadTolerance: CGFloat = 0.06
+
+    /// - Parameters:
+    ///   - rects: 네모 감지 후보(정규화, 왼쪽 위 원점)
+    ///   - document: 문서 감지가 가리킨 영역(없으면 nil)
+    ///   - aspect: 이미지 가로/세로 — 정규화 좌표를 실제 비율로 되돌린다
+    ///   - previous: 직전에 고른 네모
+    static func pick(rects: [Quad], document: Quad?, aspect: CGFloat, previous: Quad? = nil) -> Quad? {
+        let candidates = rects.filter { area($0) >= 0.01 && isConvex($0) }
+        let screens = candidates.filter { screenRatio.contains(ratio(of: $0, aspect: aspect)) }
+
+        // 화면처럼 생긴 네모가 하나도 없으면 예전처럼 가장 큰 네모(종이 문서 · 세로 화면 등).
+        guard !screens.isEmpty else {
+            if let document { return document }
+            return candidates.max { area($0) < area($1) }
+        }
+
+        var accepted = screens
+        if let document {
+            let containing = screens.filter { coverage(of: document, by: $0) >= containThreshold }
+            if !containing.isEmpty {
+                accepted = containing
+            } else if let overlapping = screens.max(by: { iou($0, document) < iou($1, document) }),
+                      iou(overlapping, document) >= 0.6 {
+                accepted = [overlapping]
+            } else if screenRatio.contains(ratio(of: document, aspect: aspect)) {
+                // 네모 감지가 화면 테두리를 못 찾았다 — 문서 감지 영역을 그대로 쓴다.
+                return sticky(document, previous: previous)
+            }
+        }
+
+        if let previous, let same = accepted.min(by: { maxCornerDelta($0, previous) < maxCornerDelta($1, previous) }),
+           maxCornerDelta(same, previous) < sameQuadTolerance {
+            return same
+        }
+        // 문서 영역을 감싼 것 가운데서는 가장 작은 것(화면 바깥 테두리 · 가구가 아니라 화면 자체),
+        // 문서 감지가 없으면 가장 큰 것.
+        if document != nil {
+            return accepted.min { area($0) < area($1) }
+        }
+        return accepted.max { area($0) < area($1) }
+    }
+
+    private static func sticky(_ quad: Quad, previous: Quad?) -> Quad {
+        if let previous, maxCornerDelta(quad, previous) < sameQuadTolerance / 3 { return previous }
+        return quad
+    }
+
+    // MARK: - 기하
+
+    /// 비스듬히 찍힌 네모의 가로 : 세로(마주 보는 변 길이의 평균으로).
+    static func ratio(of q: Quad, aspect: CGFloat) -> CGFloat {
+        func d(_ a: CGPoint, _ b: CGPoint) -> CGFloat { hypot((a.x - b.x) * aspect, a.y - b.y) }
+        let width = (d(q.topLeft, q.topRight) + d(q.bottomLeft, q.bottomRight)) / 2
+        let height = (d(q.topLeft, q.bottomLeft) + d(q.topRight, q.bottomRight)) / 2
+        return height > 0 ? width / height : 0
+    }
+
+    static func area(_ q: Quad) -> CGFloat {
+        let p = points(q)
+        var s: CGFloat = 0
+        for i in 0..<4 {
+            let a = p[i], b = p[(i + 1) % 4]
+            s += a.x * b.y - b.x * a.y
+        }
+        return abs(s) / 2
+    }
+
+    /// `inner` 안쪽의 고르게 뿌린 점 가운데 `outer` 안에 드는 비율.
+    static func coverage(of inner: Quad, by outer: Quad) -> CGFloat {
+        let samples = 9
+        var hits = 0
+        for i in 0..<samples {
+            for j in 0..<samples {
+                let u = 0.05 + 0.9 * CGFloat(i) / CGFloat(samples - 1)
+                let v = 0.05 + 0.9 * CGFloat(j) / CGFloat(samples - 1)
+                if contains(outer, point(in: inner, u: u, v: v)) { hits += 1 }
+            }
+        }
+        return CGFloat(hits) / CGFloat(samples * samples)
+    }
+
+    /// 대강의 겹침 비율(교집합 / 합집합). 서로 감싸는 비율로 넓이를 어림한다.
+    static func iou(_ a: Quad, _ b: Quad) -> CGFloat {
+        let areaA = area(a), areaB = area(b)
+        let intersection = coverage(of: a, by: b) * areaA
+        let union = areaA + areaB - intersection
+        return union > 0 ? intersection / union : 0
+    }
+
+    static func maxCornerDelta(_ a: Quad, _ b: Quad) -> CGFloat {
+        zip(points(a), points(b)).map { hypot($0.x - $1.x, $0.y - $1.y) }.max() ?? .greatestFiniteMagnitude
+    }
+
+    private static func points(_ q: Quad) -> [CGPoint] { [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft] }
+
+    /// 네모 안의 한 점(u: 왼→오, v: 위→아래).
+    private static func point(in q: Quad, u: CGFloat, v: CGFloat) -> CGPoint {
+        let top = CGPoint(x: q.topLeft.x + (q.topRight.x - q.topLeft.x) * u, y: q.topLeft.y + (q.topRight.y - q.topLeft.y) * u)
+        let bottom = CGPoint(x: q.bottomLeft.x + (q.bottomRight.x - q.bottomLeft.x) * u, y: q.bottomLeft.y + (q.bottomRight.y - q.bottomLeft.y) * u)
+        return CGPoint(x: top.x + (bottom.x - top.x) * v, y: top.y + (bottom.y - top.y) * v)
+    }
+
+    private static func cross(_ o: CGPoint, _ a: CGPoint, _ b: CGPoint) -> CGFloat {
+        (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x)
+    }
+
+    private static func contains(_ q: Quad, _ p: CGPoint) -> Bool {
+        let pts = points(q)
+        var sign: CGFloat = 0
+        for i in 0..<4 {
+            let c = cross(pts[i], pts[(i + 1) % 4], p)
+            if c == 0 { continue }
+            if sign == 0 { sign = c } else if (c > 0) != (sign > 0) { return false }
+        }
+        return true
+    }
+
+    private static func isConvex(_ q: Quad) -> Bool {
+        let pts = points(q)
+        var sign: CGFloat = 0
+        for i in 0..<4 {
+            let c = cross(pts[i], pts[(i + 1) % 4], pts[(i + 2) % 4])
+            if c == 0 { return false }
+            if sign == 0 { sign = c } else if (c > 0) != (sign > 0) { return false }
+        }
+        return true
+    }
+}
