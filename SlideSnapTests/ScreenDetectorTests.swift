@@ -73,6 +73,34 @@ final class ScreenDetectorTests: XCTestCase {
         XCTAssertNil(ScreenDetector.pick(rects: [], document: nil, aspect: aspect))
     }
 
+    // MARK: - 장표를 눌러 고르기
+
+    private func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x / 1024, y: y / 768) }
+
+    /// 화면을 누르면 그 점을 담은 것 가운데서 고른다 — 문서 감지가 없어도 수납장 · TV 칸이 아니라 화면.
+    func testTapInsideScreenPicksScreen() {
+        let picked = ScreenDetector.pick(rects: [cabinet, niche, screen], document: nil, aspect: aspect, anchor: pt(450, 400))
+        XCTAssertEqual(picked, niche, "문서 감지가 없으면 누른 점을 담은 화면 모양 가운데 가장 큰 것")
+        let withDocument = ScreenDetector.pick(rects: [cabinet, niche, screen], document: brightDocument, aspect: aspect, anchor: pt(450, 400))
+        XCTAssertEqual(withDocument, screen)
+    }
+
+    /// 장표 제목(카드 묶음 바깥)을 누르면 카드 묶음은 후보에서 빠진다.
+    func testTapOnTitleExcludesCardGrid() {
+        let picked = ScreenDetector.pick(rects: [darkCabinet, darkNiche, cardGrid], document: nil, aspect: aspect, anchor: pt(250, 290))
+        XCTAssertEqual(picked, darkNiche)
+    }
+
+    /// 누른 곳을 담은 네모가 없으면 엉뚱한 곳을 잡지 않는다.
+    func testTapOutsideEverythingPicksNothing() {
+        XCTAssertNil(ScreenDetector.pick(rects: [screen, niche], document: brightDocument, aspect: aspect, anchor: pt(900, 100)))
+    }
+
+    /// 네모는 못 찾았지만 문서 감지가 누른 곳을 담으면 그것을 쓴다.
+    func testTapFallsBackToDocument() {
+        XCTAssertEqual(ScreenDetector.pick(rects: [], document: brightDocument, aspect: aspect, anchor: pt(450, 400)), brightDocument)
+    }
+
     // MARK: - 읽기 힘든지
 
     func testLegibility() {

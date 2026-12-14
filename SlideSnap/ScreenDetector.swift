@@ -17,7 +17,8 @@ enum ScreenDetector {
     /// - Parameters:
     ///   - image: 바로 선(.up) 이미지. 긴 변 500~1000px 정도로 줄여서 넘긴다.
     ///   - previous: 직전에 고른 모서리(같은 좌표계). 있으면 그 자리를 이어 간다.
-    static func detect(in image: CIImage, previous: Quad? = nil) -> Quad? {
+    ///   - anchor: 사용자가 '이 장표' 라고 누른 점(정규화). 있으면 그 점을 담은 화면만 고른다.
+    static func detect(in image: CIImage, previous: Quad? = nil, anchor: CGPoint? = nil) -> Quad? {
         let extent = image.extent
         guard extent.width > 0, extent.height > 0 else { return nil }
         let aspect = extent.width / extent.height
@@ -38,7 +39,7 @@ enum ScreenDetector {
             .max { $0.confidence < $1.confidence }
             .map(quad(from:))
 
-        return pick(rects: rects, document: document, aspect: aspect, previous: previous)
+        return pick(rects: rects, document: document, aspect: aspect, previous: previous, anchor: anchor)
     }
 
     private static func rectangles(in image: CIImage) -> [Quad] {
@@ -75,7 +76,15 @@ enum ScreenDetector {
     ///   - document: 문서 감지가 가리킨 영역(없으면 nil)
     ///   - aspect: 이미지 가로/세로 — 정규화 좌표를 실제 비율로 되돌린다
     ///   - previous: 직전에 고른 네모
-    static func pick(rects: [Quad], document: Quad?, aspect: CGFloat, previous: Quad? = nil) -> Quad? {
+    ///   - anchor: 사용자가 누른 점. 그 점을 담은 후보만 놓고 고른다 — 담은 것이 없으면 nil
+    ///     (누른 곳과 다른 데에 테두리가 잡히면 더 헷갈린다. 노출이 화면에 맞춰지면 곧 잡힌다).
+    static func pick(rects: [Quad], document: Quad?, aspect: CGFloat, previous: Quad? = nil, anchor: CGPoint? = nil) -> Quad? {
+        if let anchor {
+            let hit = rects.filter { contains($0, anchor) }
+            let documentHit = document.flatMap { contains($0, anchor) ? $0 : nil }
+            guard !hit.isEmpty || documentHit != nil else { return nil }
+            return pick(rects: hit, document: documentHit, aspect: aspect, previous: previous)
+        }
         let candidates = rects.filter { area($0) >= 0.01 && isConvex($0) }
         let screens = candidates.filter { screenRatio.contains(ratio(of: $0, aspect: aspect)) }
 
@@ -175,7 +184,7 @@ enum ScreenDetector {
         (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x)
     }
 
-    private static func contains(_ q: Quad, _ p: CGPoint) -> Bool {
+    static func contains(_ q: Quad, _ p: CGPoint) -> Bool {
         let pts = points(q)
         var sign: CGFloat = 0
         for i in 0..<4 {

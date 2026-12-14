@@ -131,13 +131,38 @@ private struct StandOverlay: View {
 private struct DetectionStatusLabel: View {
     @ObservedObject var detection: LiveDetection
     let autoCapture: Bool
+    /// 자동으로 담는 중인가(자동 촬영이 켜져 있고 세워 두기가 아님). 이때만 도와 달라고 한다.
+    let nudgeEnabled: Bool
+    /// 사용자가 장표를 누른 횟수 — 누르면 기다리기를 처음부터 다시 센다.
+    let tapCount: Int
+    /// 잘 안 잡혀서 '장표를 눌러 주세요' 를 보이는 중
+    @State private var needsHelp = false
+    @State private var loggedNudge = false
+
+    /// 이만큼 잠기지 않으면 도와 달라고 한다(누른 뒤에는 노출이 맞춰질 시간을 조금 더 준다).
+    private static let nudgeDelay: Duration = .seconds(3)
+    private static let nudgeDelayAfterTap: Duration = .seconds(5)
 
     /// 흰 글씨를 얹어도 읽히는 진한 초록(기본 초록은 흰 글씨와 대비가 모자라다).
     private static let lockedGreen = Color(red: 0.11, green: 0.52, blue: 0.24)
 
     var body: some View {
         Group {
-            if detection.quad != nil {
+            if needsHelp, !detection.isLocked {
+                HStack(spacing: 8) {
+                    Image(systemName: "hand.tap.fill")
+                    Text("잘 안 잡혀요 · 장표를 한 번 눌러 주세요")
+                        .font(.body.weight(.semibold))
+                }
+                .foregroundStyle(.black)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(Color.yellow, in: Capsule())
+                .padding(.top, 4)
+                .padding(.horizontal, 16)
+                .transition(.opacity.combined(with: .scale(scale: 0.95)))
+                .accessibilityElement(children: .combine)
+            } else if detection.quad != nil {
                 let locked = detection.isLocked
                 let lockedText = autoCapture
                     ? String(localized: "장표를 잘 잡았어요 · 자동으로 담는 중")
@@ -158,6 +183,37 @@ private struct DetectionStatusLabel: View {
             }
         }
         .animation(.easeInOut(duration: 0.25), value: detection.quad == nil)
+        .animation(.snappy, value: needsHelp)
+        // 잠기거나, 눌렀거나, 자동 촬영을 끄면 처음부터 다시 센다.
+        .task(id: "\(detection.isLocked)-\(tapCount)-\(nudgeEnabled)") {
+            needsHelp = false
+            guard nudgeEnabled, !detection.isLocked else { return }
+            try? await Task.sleep(for: tapCount == 0 ? Self.nudgeDelay : Self.nudgeDelayAfterTap)
+            guard !Task.isCancelled, !detection.isLocked else { return }
+            needsHelp = true
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            AccessibilityNotification.Announcement(String(localized: "잘 안 잡혀요 · 장표를 한 번 눌러 주세요")).post()
+            if !loggedNudge {
+                loggedNudge = true
+                UsageLog.event("detect_nudge_shown")
+            }
+        }
+    }
+}
+
+/// 누른 자리에 잠깐 보이는 표시(기본 카메라의 초점 네모처럼).
+private struct TapMark: View {
+    let point: CGPoint
+    @State private var shrink = false
+
+    var body: some View {
+        Circle()
+            .stroke(Color.yellow, lineWidth: 2)
+            .frame(width: shrink ? 56 : 84, height: shrink ? 56 : 84)
+            .position(point)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .onAppear { withAnimation(.spring(duration: 0.3)) { shrink = true } }
     }
 }
 
@@ -314,6 +370,11 @@ struct CameraCaptureView: View {
     @State private var memoTargetID: UUID?
     @State private var memoDraft = ""
 
+    /// 장표를 눌러 고른 횟수(안내 글이 기다리기를 다시 세게)와 누른 자리 표시
+    @State private var screenTapCount = 0
+    @State private var tapMark: CGPoint?
+    @State private var previewSize: CGSize = .zero
+
     // 줌 제스처가 시작될 때의 기준 배율
     @State private var zoomBaseline: CGFloat = 1.0
 
@@ -331,6 +392,13 @@ struct CameraCaptureView: View {
 
                 // 줌 제스처를 받는 투명 레이어 (버튼들보다 아래에 두어 조작을 방해하지 않음)
                 zoomGestureLayer
+
+                if let tapMark {
+                    TapMark(point: tapMark)
+                        .id(screenTapCount)
+                        .ignoresSafeArea()
+                        .transition(.opacity)
+                }
             }
 
             Color.white
@@ -342,7 +410,9 @@ struct CameraCaptureView: View {
                 topBar
                 continueBanner
                 if !camera.authorizationDenied {
-                    DetectionStatusLabel(detection: camera.detection, autoCapture: camera.autoCaptureEnabled)
+                    DetectionStatusLabel(detection: camera.detection, autoCapture: camera.autoCaptureEnabled,
+                                         nudgeEnabled: camera.autoCaptureEnabled && !standMode && activeRetake == nil,
+                                         tapCount: screenTapCount)
                 }
                 Spacer()
                 hqOfferCard
@@ -508,8 +578,10 @@ struct CameraCaptureView: View {
         Color.clear
             .contentShape(Rectangle())
             .ignoresSafeArea()
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { previewSize = $0 }
             .gesture(pinchGesture)
             .simultaneousGesture(swipeZoomGesture)
+            .simultaneousGesture(SpatialTapGesture().onEnded { selectScreen(at: $0.location) })
             .accessibilityElement()
             .accessibilityLabel("줌")
             .accessibilityValue(String(format: "%.1f×", camera.zoomFactor))
@@ -522,6 +594,39 @@ struct CameraCaptureView: View {
                 }
                 zoomBaseline = camera.zoomFactor
             }
+    }
+
+    /// 장표를 눌렀다 — 그 화면에 노출 · 초점을 맞추고 그 화면만 잡게 한다(→ CameraController.selectScreen).
+    private func selectScreen(at location: CGPoint) {
+        guard let point = detectionPoint(for: location) else { return }
+        camera.selectScreen(at: point)
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        if screenTapCount == 0 { UsageLog.event("detect_tap") }
+        screenTapCount += 1
+        withAnimation(.easeOut(duration: 0.15)) { tapMark = location }
+        let count = screenTapCount
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            guard screenTapCount == count else { return }
+            withAnimation(.easeOut(duration: 0.3)) { tapMark = nil }
+        }
+    }
+
+    /// 화면 좌표 → 감지 프레임의 정규화 좌표. 프리뷰는 aspectFill 이라 잘린 만큼 되돌린다(DetectionQuadShape.map 의 반대).
+    private func detectionPoint(for location: CGPoint) -> CGPoint? {
+        let size = previewSize
+        let aspect = camera.detection.aspect
+        guard size.width > 0, size.height > 0, aspect > 0 else { return nil }
+        var drawW = size.width, drawH = size.height, offX: CGFloat = 0, offY: CGFloat = 0
+        if aspect > size.width / size.height {
+            drawW = size.height * aspect
+            offX = (size.width - drawW) / 2
+        } else {
+            drawH = size.width / aspect
+            offY = (size.height - drawH) / 2
+        }
+        let point = CGPoint(x: (location.x - offX) / drawW, y: (location.y - offY) / drawH)
+        guard (0...1).contains(point.x), (0...1).contains(point.y) else { return nil }
+        return point
     }
 
     /// 두 손가락으로 벌리면 확대, 오므리면 축소

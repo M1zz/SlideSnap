@@ -119,6 +119,10 @@ final class CameraController: NSObject, ObservableObject {
     private let lockFrames = 5
     /// 이만큼 연달아 놓쳐야 테두리를 지운다(약 0.3초)
     private let missTolerance = 3
+    /// 사용자가 눌러 정한 장표 자리(감지 프레임 정규화 좌표). 잡힌 화면의 가운데를 따라 움직인다.
+    private var anchor: CGPoint?
+    /// 이만큼 연달아 못 잡으면(약 3초) 누른 자리를 잊는다 — 다른 곳을 비추면 다시 알아서 찾게.
+    private let anchorLossLimit = 30
     /// 시작 직후 이 프레임 수만큼은 감지를 건너뛴다(프리뷰가 먼저 뜨도록 워밍업).
     private let warmupFrames = 20
 
@@ -563,7 +567,7 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
 
         // 가장 큰 네모가 아니라 '장표 화면'을 고른다(수납장 · 벽 칸을 잡지 않게, → ScreenDetector).
         // 직전에 잡은 네모를 넘겨 같은 화면을 이어 잡게 한다 — 테두리가 번갈아 뛰면 잠기지 않아 자동 촬영이 안 된다.
-        let quad = ScreenDetector.detect(in: CIImage(cvPixelBuffer: target), previous: smoothedQuad)
+        let quad = ScreenDetector.detect(in: CIImage(cvPixelBuffer: target), previous: smoothedQuad, anchor: anchor)
         publish(quad, aspect: aspect)
     }
 
@@ -575,6 +579,7 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
     private func publish(_ quad: Quad?, aspect: CGFloat) {
         guard let quad else {
             missedDetections += 1
+            if missedDetections >= anchorLossLimit { anchor = nil }
             guard missedDetections >= missTolerance, smoothedQuad != nil else { return }
             smoothedQuad = nil
             stableFrames = 0
@@ -586,6 +591,8 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
             return
         }
         missedDetections = 0
+        // 누른 자리는 잡힌 화면을 따라간다(폰을 조금 움직여도 같은 화면).
+        if anchor != nil { anchor = Self.center(of: quad) }
 
         let wasLocked = stableFrames >= lockFrames
         let smoothed: Quad
@@ -637,6 +644,28 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
         autoCapturePending = true
         lastAutoCaptureAt = now
         DispatchQueue.main.async { self.autoCaptureTick &+= 1 }
+    }
+
+    /// 사용자가 프리뷰에서 장표를 눌렀다 — 그 화면에 노출 · 초점을 맞추고, 그 점을 담은 화면만 잡는다.
+    /// 노출이 밝은 화면에 맞으면 주변이 어두워져 화면 테두리가 또렷해지므로 감지도 쉬워진다.
+    /// - Parameter point: 감지 프레임 기준 정규화 좌표(왼쪽 위 원점) — 테두리 오버레이와 같은 좌표계
+    func selectScreen(at point: CGPoint) {
+        videoQueue.async { [weak self] in
+            guard let self else { return }
+            self.anchor = point
+            self.missedDetections = 0
+            // 다른 네모에 잠겨 있었으면 풀고 새로 고른다.
+            if let current = self.smoothedQuad, !ScreenDetector.contains(current, point) {
+                self.smoothedQuad = nil
+                self.stableFrames = 0
+                DispatchQueue.main.async {
+                    self.latestQuad = nil
+                    self.detection.quad = nil
+                    if self.detection.isLocked { self.detection.isLocked = false }
+                }
+            }
+            self.focus(at: point)
+        }
     }
 
     /// 자동 촬영 결과를 반영한다.
