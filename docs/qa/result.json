@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-14",
+  "commit": "a262306",
+  "verdict": "needs-human",
+  "passed": 16,
+  "failed": 3,
+  "bugs": [
+    {"id": "QA-1", "title": "장표 메모를 쓰고 그 화면에 머문 채 앱이 꺼지면 메모가 사라진다", "severity": "medium", "locale": "all", "test": "SlideSnapUITests/QASlideTests/testMemo_survivesKillWhileStillOnSlide"},
+    {"id": "QA-2", "title": "한국어 'Siri와 단축어' 화면에 단축어 이름 둘(Capture Slides, Find Slides)이 영어로 나온다", "severity": "medium", "locale": "ko", "test": "SlideSnapUITests/QALocaleTests/testLocale_ko"},
+    {"id": "QA-3", "title": "Siri에게 할 말 예시의 조사가 틀렸다: \"장표스냅로 슬라이드 찍어줘\"", "severity": "low", "locale": "ko", "test": "SlideSnapUITests/QALocaleTests/testLocale_ko"},
+    {"id": "QA-4", "title": "장표가 없는 빈 발표는 제목으로 검색해도 '결과 없음' 이다", "severity": "low", "locale": "all", "test": "SlideSnapUITests/QADeckTests/testSearchFindsEmptyDeckByTitle"}
+  ],
+  "suspects": [
+    {"id": "QA-S1", "title": "무료 한도가 10개가 아니라 예시 발표까지 11개에서 막힌다(예시를 세지 않는 설계인지 확인 필요)", "severity": "medium", "locale": "all", "test": "SlideSnapUITests/QADeckTests/testFreeLimit_tenDecks"},
+    {"id": "QA-S2", "title": "릴리즈 노트는 즐겨찾기를 달 수 있다고만 하는데 무료에서는 즐겨찾기가 잠겨 요금제 화면이 뜬다", "severity": "low", "locale": "all", "test": "SlideSnapUITests/QASlideTests/testLockedFeatures_showPaywall_andReturn"},
+    {"id": "QA-S3", "title": "한국어 화면에서 값이 달러로 나온다(시험 빌드 · 이 폰의 스토어 계정 탓일 수 있음)", "severity": "low", "locale": "ko", "test": "SlideSnapUITests/QALocaleTests/testLocale_ko"}
+  ],
+  "notChecked": [
+    "실제 장표를 비스듬히 찍었을 때 반듯하게 펴기 · 초록 표시 · 자동 촬영 · 흔들린 컷 건너뛰기",
+    "무음 촬영(소리)",
+    "직접 찍은 장표의 글자 인식과 그 글자로 검색",
+    "유료 기능: 녹음 · 받아쓰기, AI 요약 · 복습 문제, 또렷하게 보정, PDF 두 장 · 네 장씩, Markdown · PowerPoint · Keynote 내보내기, 태그, 즐겨찾기, 세워 두기",
+    "결제 · 구매 복원 · 선물 · 코드 사용 · 응원",
+    "사진에서 가져오기 · 사진 앱 공유로 가져오기",
+    "위젯 · 잠금 화면 · 제어 센터 단추 · Siri 단축어 실행",
+    "iCloud 동기화 · iCloud 백업 · Mac/iPad/Vision Pro 이어 보기",
+    "캘린더 일정으로 이름 짓기",
+    "피드백 실제 전송 · 리뷰 남기기 · 친구에게 소개하기 · 약관 링크",
+    "영어 온보딩",
+    "장표 순서 바꾸기 · 여러 장 선택 · 다시 찍기 · 발표 노트 · 파일/클라우드에 저장 · 백업 파일 내보내기/가져오기",
+    "예시 발표 없는 상태에서 무료 한도 다시 세기",
+    "다크 모드 · 큰 글씨 · 가로 화면 · iPad",
+    "나머지 22개 언어: en-GB, zh-Hans, zh-Hant, ja, ru, es, de, fr, it, pt-BR, th, vi, cs, da, el, fi, id, nb, nl, pl, sv, tr",
+    "19개 시험을 한 번에 통째로 돌린 마지막 실행(각 결과는 그 시험의 마지막 개별 실행)"
+  ],
+  "device": "iPhone 16 Plus (POS-KJ29XWKT6H, 실기기)",
+  "locales": ["ko", "en-US"],
+  "failures": [
+    {"feature": "장표 메모", "what": "장표에 메모를 쓰고 그 화면에 머문 채 앱을 강제로 껐다 켜니 메모가 비어 있다(두 번 다).", "test": "SlideSnapUITests/QASlideTests/testMemo_survivesKillWhileStillOnSlide", "locale": "ko"},
+    {"feature": "제목으로 발표 찾기", "what": "방금 만든 빈 발표의 제목을 그대로 검색했는데 '결과 없음' 이 나온다.", "test": "SlideSnapUITests/QADeckTests/testSearchFindsEmptyDeckByTitle", "locale": "ko"},
+    {"feature": "무료 발표 10개 한도", "what": "발표 3개가 있는 상태에서 8개를 더 만들 수 있었고 12번째에서야 요금제 화면이 떴다(10개가 아니라 11개).", "test": "SlideSnapUITests/QADeckTests/testFreeLimit_tenDecks", "locale": "ko"}
+  ]
+}
