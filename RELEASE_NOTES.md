@@ -7,144 +7,192 @@ App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입�
 
 ### 앱스토어 (한국어)
 
+장표 화면을 더 정확히 잡아 자동으로 찍어요
+잘 안 잡히면 장표를 한 번 눌러 맞춰요
 장표와 강의에 즐겨찾기를 달 수 있어요
 태그에 날짜를 걸어 남은 날을 봐요
 화면 위 단추를 알아보기 쉽게 정리했어요
 
 ### App Store (en, en)
 
+Auto capture finds the slide more reliably
+Tap the slide if it isn't picked up
 Favorite slides and whole lectures
 Add a date to a tag and see days left
 Clearer buttons at the top of screens
 
 ### App Store (en-GB)
 
+Auto capture finds the slide more reliably
+Tap the slide if it isn't picked up
 Favourite slides and whole lectures
 Add a date to a tag and see days left
 Clearer buttons at the top of screens
 
 ### App Store (zh-Hans, zh-Hans)
 
+自动拍摄能更准确地找到幻灯片
+找不到时，点一下幻灯片即可
 可以收藏幻灯片和整场讲座
 给标签设定日期，查看剩余天数
 顶部按钮更简洁易懂
 
 ### App Store (zh-Hant, zh-Hant)
 
+自動拍攝能更準確地找到投影片
+找不到時，點一下投影片即可
 可以收藏投影片和整場講座
 為標籤設定日期，查看剩餘天數
 頂部按鈕更簡潔易懂
 
 ### App Store (ja, ja)
 
+スライドをより正確に見つけて自動撮影
+うまく捉えないときはスライドをタップ
 スライドと講義をお気に入りに追加
 タグに日付を付けて残り日数を確認
 画面上部のボタンを見やすく整理
 
 ### App Store (Russian, ru)
 
+Автосъёмка точнее находит слайд
+Если слайд не найден, коснитесь его
 Избранное для слайдов и целых лекций
 Дата у тега покажет, сколько осталось
 Кнопки вверху экрана стали понятнее
 
 ### App Store (Spanish, es)
 
+La captura automática detecta mejor la diapositiva
+Si no la detecta, toca la diapositiva
 Favoritos para diapositivas y clases
 Etiquetas con fecha y días restantes
 Botones superiores más claros
 
 ### App Store (German, de)
 
+Die Automatik erkennt die Folie zuverlässiger
+Tippe die Folie an, wenn sie nicht erkannt wird
 Favoriten für Folien und ganze Vorträge
 Tags mit Datum zeigen die Resttage
 Klarere Tasten oben im Bildschirm
 
 ### App Store (French, fr)
 
+La capture auto repère mieux la diapositive
+Touchez la diapositive si elle n'est pas repérée
 Favoris pour les diapos et les cours
 Datez un tag et voyez les jours restants
 Boutons du haut plus clairs
 
 ### App Store (Italian, it)
 
+Lo scatto automatico trova meglio la slide
+Tocca la slide se non viene riconosciuta
 Preferiti per slide e intere lezioni
 Tag con data e giorni rimanenti
 Pulsanti in alto più chiari
 
 ### App Store (pt-BR, pt-BR)
 
+A captura automática encontra melhor o slide
+Toque no slide se ele não for detectado
 Favoritos para slides e aulas inteiras
 Tags com data e dias restantes
 Botões do topo mais claros
 
 ### App Store (Thai, th)
 
+ถ่ายอัตโนมัติจับสไลด์ได้แม่นขึ้น
+ถ้าจับไม่ได้ ให้แตะที่สไลด์
 ติดดาวสไลด์และทั้งคาบเรียนได้
 ใส่วันที่ให้แท็กแล้วดูวันที่เหลือ
 ปุ่มด้านบนเข้าใจง่ายขึ้น
 
 ### App Store (Vietnamese, vi)
 
+Chụp tự động nhận slide chính xác hơn
+Chạm vào slide nếu chưa nhận được
 Đánh dấu yêu thích slide và cả buổi học
 Gắn ngày cho thẻ và xem số ngày còn lại
 Nút phía trên rõ ràng hơn
 
 ### App Store (Czech, cs)
 
+Automatické focení najde snímek spolehlivěji
+Když ho nenajde, klepněte na snímek
 Oblíbené pro snímky i celé přednášky
 Štítky s datem a počtem zbývajících dnů
 Přehlednější tlačítka nahoře
 
 ### App Store (Danish, da)
 
+Automatisk optagelse finder sliden bedre
+Tryk på sliden, hvis den ikke findes
 Favoritter til slides og forelæsninger
 Tags med dato og antal dage tilbage
 Tydeligere knapper øverst
 
 ### App Store (Greek, el)
 
+Η αυτόματη λήψη βρίσκει καλύτερα τη διαφάνεια
+Αν δεν τη βρει, πατήστε τη διαφάνεια
 Αγαπημένα για διαφάνειες και διαλέξεις
 Ημερομηνία σε ετικέτα, ημέρες που μένουν
 Πιο καθαρά κουμπιά στο πάνω μέρος
 
 ### App Store (Finnish, fi)
 
+Automaattikuvaus löytää dian varmemmin
+Napauta diaa, jos sitä ei löydy
 Suosikit dioille ja luennoille
 Tunnisteen päivä näyttää päivät jäljellä
 Selkeämmät painikkeet ylhäällä
 
 ### App Store (Indonesian, id)
 
+Jepret otomatis lebih tepat menemukan slide
+Ketuk slide jika belum terdeteksi
 Favoritkan slide dan seluruh kuliah
 Tag bertanggal dengan sisa hari
 Tombol atas lebih jelas
 
 ### App Store (Norwegian, nb)
 
+Automatisk opptak finner lysbildet bedre
+Trykk på lysbildet hvis det ikke blir funnet
 Favoritter for lysbilder og hele timer
 Tagger med dato og dager igjen
 Tydeligere knapper øverst
 
 ### App Store (Dutch, nl)
 
+Automatisch vastleggen vindt de dia beter
+Tik op de dia als die niet wordt gevonden
 Favorieten voor dia's en hele colleges
 Tags met datum en resterende dagen
 Duidelijkere knoppen bovenaan
 
 ### App Store (Polish, pl)
 
+Automat lepiej znajduje slajd
+Stuknij slajd, jeśli nie został wykryty
 Ulubione dla slajdów i całych wykładów
 Tagi z datą i liczbą pozostałych dni
 Czytelniejsze przyciski u góry
 
 ### App Store (Swedish, sv)
 
+Automatisk tagning hittar bilden säkrare
+Tryck på bilden om den inte hittas
 Favoriter för bilder och föreläsningar
 Taggar med datum och dagar kvar
 Tydligare knappar högst upp
 
 ### App Store (Turkish, tr)
 
+Otomatik çekim slaytı daha doğru buluyor
+Bulamazsa slayta bir kez dokunun
 Slaytları ve dersleri favorilere ekleyin
 Etikete tarih verin, kalan günü görün
 Üstteki düğmeler artık daha anlaşılır
