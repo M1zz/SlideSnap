@@ -72,7 +72,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName}로 슬라이드 찍어줘"
+            "value" : "${applicationName}으로 슬라이드 찍어줘"
           }
         },
         "nb" : {
@@ -214,7 +214,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName}로 장표 스캔"
+            "value" : "${applicationName}으로 장표 스캔"
           }
         },
         "nb" : {

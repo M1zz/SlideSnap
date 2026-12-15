@@ -37710,6 +37710,12 @@
             "value" : "スライドを撮る"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "장표 찍기"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37850,6 +37856,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "スライドを探す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "장표 찾기"
           }
         },
         "nb" : {

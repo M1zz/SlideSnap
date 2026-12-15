@@ -133,6 +133,12 @@ struct SlideDetailView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { saveMemo(for: currentSlideID) }
         }
+        // 쓰는 도중 앱이 죽거나 폰이 꺼져도 남도록, 손을 멈추면 1초 뒤 저장한다.
+        .task(id: memoDraft) {
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled else { return }
+            saveMemo(for: currentSlideID)
+        }
         .onAppear { loadMemo() }
         .onDisappear {
             saveMemo(for: currentSlideID)
