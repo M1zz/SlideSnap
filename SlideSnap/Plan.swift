@@ -102,7 +102,7 @@ enum ProProduct {
     /// Plus 선물의 오퍼 코드 묶음 열쇠. 허브(FeedbackHub)가 같은 열쇠로 묶음을 채운다. Pro 묶음은 번들 ID 그대로다.
     static let giftPlusPoolKey = prefix + "#" + plusLifetime
     /// 구독 선물(소모성). 사면 받는 사람에게 그 구독의 무료 기간(1개월 · 1년)이 오퍼 코드로 간다.
-    /// 값은 같은 구독과 같다. 묶음 열쇠는 LeeoKit 이 저절로 "<번들>#<구독 상품 ID>" 로 둔다.
+    /// 값은 같은 구독보다 20% 싸다(2026-12-15 결정). 묶음 열쇠는 LeeoKit 이 저절로 "<번들>#<구독 상품 ID>" 로 둔다.
     /// ⚠️ 이것도 `all` · `tierByProduct` 에 넣지 않는다.
     static let giftPlusMonthly = prefix + ".gift.plus.monthly"
     static let giftPlusYearly  = prefix + ".gift.plus.yearly"
