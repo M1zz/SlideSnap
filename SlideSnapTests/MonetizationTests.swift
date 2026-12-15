@@ -184,16 +184,21 @@ final class GiftAndTipProductTests: XCTestCase {
     }
 
     /// 선물은 App Store 오퍼 코드로만 간다. 앱이 만든 코드로 칸을 여는 길은 지침 3.1.1 에 걸린다.
-    /// 그래서 선물이 가리키는 것은 받는 사람이 App Store 에서 받는 **평생 상품** 하나뿐이다.
-    func test_선물은_오퍼_코드로_받는_평생_상품만_가리킨다() {
+    /// 그래서 선물이 가리키는 것은 받는 사람이 App Store 에서 받는 상품(평생 · 구독의 무료 기간)이다.
+    func test_선물은_오퍼_코드로_받는_상품만_가리킨다() {
         let gifts = config.gifts
-        XCTAssertEqual(gifts.map(\.grantsProductID), [ProProduct.proLifetime, ProProduct.plusLifetime])
+        XCTAssertEqual(gifts.map(\.grantsProductID), [ProProduct.proLifetime, ProProduct.plusLifetime,
+                                                      ProProduct.plusMonthly, ProProduct.plusYearly,
+                                                      ProProduct.proMonthly, ProProduct.proYearly])
+        XCTAssertEqual(gifts.map(\.term), [.lifetime, .lifetime, .month, .year, .month, .year])
         XCTAssertTrue(gifts.allSatisfy(\.sellsGifts))
         XCTAssertTrue(gifts.allSatisfy { $0.containerIdentifier == "iCloud.com.Ysoup.FeedbackHub" })
         // Pro 는 번들 ID 묶음, Plus 는 허브와 약속한 따로 된 묶음.
         XCTAssertNil(gifts[0].poolKey)
         XCTAssertEqual(gifts[1].poolKey, "com.leeo.slidesnap#com.leeo.slidesnap.plus")
-        XCTAssertEqual(gifts.map(\.tierName), ["Pro", "Plus"])
+        XCTAssertEqual(gifts.map(\.tierName), ["Pro", "Plus", "Plus", "Plus", "Pro", "Pro"])
+        // 구독 선물은 묶음 열쇠를 LeeoKit 에 맡긴다("<번들>#<구독 상품 ID>").
+        XCTAssertEqual(gifts[2].resolvedPoolKey(bundleID: "com.leeo.slidesnap"), "com.leeo.slidesnap#" + ProProduct.plusMonthly)
     }
 
     func test_계약과_페이월_구성이_같은_선물_팁을_싣는다() {

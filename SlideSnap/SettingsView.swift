@@ -326,9 +326,16 @@ struct SettingsGiftView: View {
     /// 선물이 안 될 때의 문의 창(결제 번호 · 코드가 붙는다).
     @State private var showSupport = false
 
-    /// 보낼 수 있는 선물, 싼 것(Plus)부터. 상품이 App Store 에서 왔거나 이미 보낸 · 준비 중인 결제가 있으면 선다.
+    /// 보낼 수 있는 선물, 싼 것부터: Plus 1개월 · 1년 · 평생, 그다음 Pro 1개월 · 1년 · 평생.
+    /// 상품이 App Store 에서 왔거나 이미 보낸 · 준비 중인 결제가 있으면 선다. 처음 고른 줄은 맨 끝(Pro 평생)이다.
     private static func senders(_ purchases: PurchaseManager) -> [LeeoGiftStore] {
-        purchases.gifts.filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }.reversed()
+        let termOrder: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        func rank(_ gift: LeeoGiftStore) -> Int {
+            (gift.config.tierName == "Plus" ? 0 : 10) + (termOrder.firstIndex(of: gift.config.term) ?? 0)
+        }
+        return purchases.gifts
+            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
+            .sorted { rank($0) < rank($1) }
     }
 
     /// 설정에 선물 줄을 세울지. 상품이 App Store 에 서기 전에 이 빌드가 나가도 빈 줄은 보이지 않는다.

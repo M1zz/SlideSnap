@@ -74,7 +74,19 @@ enum SlideSnapSpec: LeeoAppSpec {
         sellsGifts: true,
         tierName: "Plus",
         poolKey: ProProduct.giftPlusPoolKey
-    )]
+    )] + subscriptionGifts
+
+    /// 구독 선물 — 칸(Plus · Pro) × 기간(1개월 · 1년). 받는 사람에게 그 구독의 무료 기간이 오퍼 코드로 열린다.
+    static let subscriptionGifts = [
+        (ProProduct.giftPlusMonthly, ProProduct.plusMonthly, "Plus", LeeoGiftTerm.month),
+        (ProProduct.giftPlusYearly, ProProduct.plusYearly, "Plus", .year),
+        (ProProduct.giftProMonthly, ProProduct.proMonthly, "Pro", .month),
+        (ProProduct.giftProYearly, ProProduct.proYearly, "Pro", .year),
+    ].map { gift, grants, tier, term in
+        LeeoGiftConfig(productID: gift, grantsProductID: grants,
+                       containerIdentifier: feedback.containerIdentifier,
+                       sellsGifts: true, tierName: tier, term: term)
+    }
 
     /// 게이트 열쇠말 (무료 한도).
     enum Gate {
