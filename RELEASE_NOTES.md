@@ -3,6 +3,176 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.51.1
+
+### 앱스토어 (한국어)
+
+장표 메모가 앱이 갑자기 꺼져도 남아요
+단축어와 Siri에서 이름이 한국어로 나와요
+Plus와 Pro를 1개월이나 1년으로 선물할 수 있어요
+더 안정적이고 매끄럽게 다듬었어요
+
+### App Store (en, en)
+
+Slide notes are kept even if the app closes
+Clearer Shortcuts and Siri names and phrases
+Gift Plus or Pro for a month or a year
+Smoother and more reliable overall
+
+### App Store (en-GB)
+
+Slide notes are kept even if the app closes
+Clearer Shortcuts and Siri names and phrases
+Gift Plus or Pro for a month or a year
+Smoother and more reliable overall
+
+### App Store (zh-Hans, zh-Hans)
+
+即使应用意外关闭，幻灯片备注也会保留
+快捷指令和 Siri 的名称与说法更清楚
+现在可以赠送 1 个月或 1 年的 Plus 或 Pro
+整体更稳定、更流畅
+
+### App Store (zh-Hant, zh-Hant)
+
+即使 App 意外關閉，投影片備註也會保留
+捷徑和 Siri 的名稱與說法更清楚
+現在可以送出 1 個月或 1 年的 Plus 或 Pro
+整體更穩定、更流暢
+
+### App Store (ja, ja)
+
+アプリが急に終了してもスライドのメモが残ります
+ショートカットとSiriの名前や言い回しを改善
+PlusやProを1か月または1年分プレゼントできます
+全体的により安定し、なめらかになりました
+
+### App Store (Russian, ru)
+
+Заметки к слайдам сохраняются, даже если приложение закрылось
+Понятнее названия и фразы в Командах и Siri
+Дарите Plus или Pro на месяц или на год
+Работа стала стабильнее и плавнее
+
+### App Store (Spanish, es)
+
+Las notas de las diapositivas se guardan aunque la app se cierre
+Nombres y frases más claros en Atajos y Siri
+Regala Plus o Pro por un mes o un año
+Todo funciona de forma más fluida y estable
+
+### App Store (German, de)
+
+Folien-Notizen bleiben erhalten, auch wenn die App schließt
+Klarere Namen und Sätze in Kurzbefehlen und Siri
+Plus oder Pro für einen Monat oder ein Jahr verschenken
+Insgesamt stabiler und flüssiger
+
+### App Store (French, fr)
+
+Les notes des diapos sont gardées même si l’app se ferme
+Noms et phrases plus clairs dans Raccourcis et Siri
+Offrez Plus ou Pro pour un mois ou un an
+Plus fluide et plus fiable
+
+### App Store (Italian, it)
+
+Le note delle slide restano anche se l’app si chiude
+Nomi e frasi più chiari in Comandi e Siri
+Regala Plus o Pro per un mese o un anno
+Più fluida e affidabile
+
+### App Store (pt-BR, pt-BR)
+
+As notas dos slides ficam salvas mesmo se o app fechar
+Nomes e frases mais claros em Atalhos e Siri
+Presenteie Plus ou Pro por um mês ou um ano
+Mais estável e fluido
+
+### App Store (Thai, th)
+
+โน้ตของสไลด์ยังอยู่แม้แอปจะปิดกะทันหัน
+ชื่อและวลีในคำสั่งลัดและ Siri ชัดเจนขึ้น
+ให้ Plus หรือ Pro เป็นของขวัญได้ 1 เดือนหรือ 1 ปี
+ทำงานเสถียรและลื่นไหลขึ้น
+
+### App Store (Vietnamese, vi)
+
+Ghi chú trang chiếu vẫn còn dù ứng dụng tắt đột ngột
+Tên và câu lệnh rõ hơn trong Phím tắt và Siri
+Tặng Plus hoặc Pro trong 1 tháng hoặc 1 năm
+Ổn định và mượt mà hơn
+
+### App Store (Czech, cs)
+
+Poznámky ke snímkům zůstanou, i když se aplikace zavře
+Srozumitelnější názvy a fráze ve Zkratkách a Siri
+Darujte Plus nebo Pro na měsíc či na rok
+Celkově stabilnější a plynulejší
+
+### App Store (Danish, da)
+
+Noter til dias gemmes, selv hvis appen lukker
+Tydeligere navne og sætninger i Genveje og Siri
+Giv Plus eller Pro i gave for en måned eller et år
+Mere stabil og glidende
+
+### App Store (Greek, el)
+
+Οι σημειώσεις διαφανειών μένουν ακόμη κι αν κλείσει η εφαρμογή
+Πιο σαφή ονόματα και φράσεις σε Συντομεύσεις και Siri
+Χαρίστε Plus ή Pro για έναν μήνα ή έναν χρόνο
+Πιο σταθερή και ομαλή λειτουργία
+
+### App Store (Finnish, fi)
+
+Diojen muistiinpanot säilyvät, vaikka appi sulkeutuisi
+Selkeämmät nimet ja fraasit Pikakomennoissa ja Sirissä
+Anna Plus tai Pro lahjaksi kuukaudeksi tai vuodeksi
+Vakaampi ja sujuvampi
+
+### App Store (Indonesian, id)
+
+Catatan slide tetap tersimpan meski app tertutup
+Nama dan frasa lebih jelas di Pintasan dan Siri
+Hadiahkan Plus atau Pro untuk sebulan atau setahun
+Lebih stabil dan mulus
+
+### App Store (Norwegian, nb)
+
+Lysbildenotater beholdes selv om appen lukkes
+Tydeligere navn og fraser i Snarveier og Siri
+Gi Plus eller Pro i gave for en måned eller et år
+Mer stabil og jevnere
+
+### App Store (Dutch, nl)
+
+Dianotities blijven bewaard, ook als de app sluit
+Duidelijkere namen en zinnen in Opdrachten en Siri
+Geef Plus of Pro cadeau voor een maand of een jaar
+Stabieler en soepeler
+
+### App Store (Polish, pl)
+
+Notatki do slajdów zostają, nawet gdy aplikacja się zamknie
+Czytelniejsze nazwy i frazy w Skrótach i Siri
+Podaruj Plus lub Pro na miesiąc albo na rok
+Stabilniej i płynniej
+
+### App Store (Swedish, sv)
+
+Anteckningar till bilder sparas även om appen stängs
+Tydligare namn och fraser i Genvägar och Siri
+Ge bort Plus eller Pro i en månad eller ett år
+Stabilare och smidigare
+
+### App Store (Turkish, tr)
+
+Uygulama kapansa bile slayt notları korunur
+Kestirmeler ve Siri’de daha net adlar ve ifadeler
+Plus veya Pro’yu bir aylığına ya da bir yıllığına hediye edin
+Daha kararlı ve akıcı
+
 ## 2026.50.5
 
 ### 앱스토어 (한국어)
