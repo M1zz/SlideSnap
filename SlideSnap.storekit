@@ -183,7 +183,7 @@
       "type": "Consumable"
     },
     {
-      "displayPrice": "2.49",
+      "displayPrice": "1.99",
       "familyShareable": false,
       "internalID": "gift_plus_month",
       "localizations": [
@@ -203,7 +203,7 @@
       "type": "Consumable"
     },
     {
-      "displayPrice": "7.99",
+      "displayPrice": "6.49",
       "familyShareable": false,
       "internalID": "gift_plus_year",
       "localizations": [
@@ -223,7 +223,7 @@
       "type": "Consumable"
     },
     {
-      "displayPrice": "3.99",
+      "displayPrice": "2.99",
       "familyShareable": false,
       "internalID": "gift_pro_month",
       "localizations": [
@@ -243,7 +243,7 @@
       "type": "Consumable"
     },
     {
-      "displayPrice": "11.99",
+      "displayPrice": "9.49",
       "familyShareable": false,
       "internalID": "gift_pro_year",
       "localizations": [
