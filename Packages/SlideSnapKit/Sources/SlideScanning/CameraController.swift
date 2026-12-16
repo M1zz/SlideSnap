@@ -337,9 +337,14 @@ public final class CameraController: NSObject, ObservableObject {
     /// - 셔터음을 끌 수 있으면 늘 카메라 사진으로(소리 없이, 또렷하게).
     /// - 끌 수 없으면 allowSound 일 때만 카메라 사진(소리 남), 아니면 다음 라이브 화면 한 장(무음).
     /// - Parameter handler: 메인 스레드에서 불린다. 두 번째 값은 어디서 찍혔는지.
-    public func capturePhoto(allowSound: Bool = false, _ handler: @escaping (UIImage, CaptureSource) -> Void) {
+    /// - Returns: 찍힌 사진이 감지 화면(프리뷰 방향)보다 시계 방향으로 몇 도 돌아 있는지(0 · 90 · 180 · 270).
+    ///   화면이 세로로 잠긴 채 폰을 옆으로 들면 사진은 가로로 선다 — 화면의 모서리를 사진에 쓰려면 이만큼 돌린다.
+    @discardableResult
+    public func capturePhoto(allowSound: Bool = false, _ handler: @escaping (UIImage, CaptureSource) -> Void) -> Int {
         // 프레임은 센서 방향으로 오므로, 기기를 든 방향만큼 돌려 세운다.
         let angle = rotationCoordinator?.videoRotationAngleForHorizonLevelCapture ?? 90
+        let previewAngle = rotationCoordinator?.videoRotationAngleForHorizonLevelPreview ?? 90
+        let turn = ((Int((angle - previewAngle).rounded()) % 360) + 360) % 360
         let request = PendingCapture(orientation: Self.orientation(forClockwiseDegrees: angle), handler: handler)
         sessionQueue.async { [weak self] in
             guard let self, self.isConfigured else { return }
@@ -351,6 +356,7 @@ public final class CameraController: NSObject, ObservableObject {
                 self.captureVideoFrame(request)
             }
         }
+        return turn
     }
 
     /// 다음 라이브 화면 한 장을 그대로 사진으로 쓴다(무음).

@@ -378,6 +378,8 @@ struct CameraCaptureView: View {
     @State private var lastThumbnail: UIImage?
     /// 방금 담은 영역 — 초록 선이 한 바퀴 그리고(`cutProgress` 0→1), 펴진 장표가 그 자리에서 떠오른다.
     @State private var cut: CutMark?
+    /// 셔터를 눌렀고 자를 자리를 정하는 중 — 그동안 실시간 테두리를 숨긴다(두 테두리가 겹쳐 헷갈리지 않게).
+    @State private var shutterPending = false
     @State private var cutProgress: CGFloat = 0
     @State private var showBlurHint = false
     /// 촬영이 어디서 막히는지 알려고 카메라를 열 때마다 이유별로 한 번만 남긴다.
@@ -415,6 +417,7 @@ struct CameraCaptureView: View {
                     .ignoresSafeArea()
 
                 DetectionLayer(detection: camera.detection, autoCapture: camera.autoCaptureEnabled)
+                    .opacity(shutterPending ? 0 : 1)
 
                 // 줌 제스처를 받는 투명 레이어 (버튼들보다 아래에 두어 조작을 방해하지 않음)
                 zoomGestureLayer
@@ -1076,11 +1079,15 @@ struct CameraCaptureView: View {
         }
     }
 
-    /// 날려 보낼 미리보기: 셔터 순간의 모서리로 편 장표(못 잡았으면 사진 그대로). 뒤에서 부른다.
-    nonisolated private static func flattened(_ image: UIImage, quad: Quad?) -> UIImage {
-        let quick = image.downsampled(maxDimension: 600)
-        guard let quad else { return quick }
-        return ImageProcessor.perspectiveCorrected(quick, quad: quad) ?? quick
+    /// 찍힌 사진에서 자를 자리(사진 좌표)와 그 자리로 편 작은 미리보기. 저장도 이 자리로 한다(다시 찾지 않는다).
+    /// 정해 둔 자리면 그대로, 아니면 사진에서 다시 찾고(실시간 테두리를 힌트로) 못 찾으면 실시간 테두리.
+    nonisolated private static func cutout(_ image: UIImage, liveQuad: Quad?, pinned: Bool) async -> (Quad?, UIImage) {
+        await Task.detached(priority: .userInitiated) {
+            let quad = pinned ? liveQuad : ImageProcessor.detectSlideQuad(in: image, hint: liveQuad) ?? liveQuad
+            let quick = image.downsampled(maxDimension: 600)
+            guard let quad else { return (nil, quick) }
+            return (quad, ImageProcessor.perspectiveCorrected(quick, quad: quad) ?? quick)
+        }.value
     }
 
     /// 펴진 장표가 오려 낸 자리(초록 테두리를 감싼 네모)에서 떠올라 썸네일 자리로 줄어들며 들어간다.
@@ -1137,6 +1144,7 @@ struct CameraCaptureView: View {
                 withAnimation(.smooth(duration: 0.5)) {
                     flyLanded = true
                     cut = nil
+                    shutterPending = false
                 } completion: {
                     lastThumbnail = shot
                     if flyingShot === shot { flyingShot = nil }
@@ -1208,7 +1216,8 @@ struct CameraCaptureView: View {
         // 셔터를 누른 순간 잡혀 있던 모서리로 폅니다(화면 테두리는 늦게 따라오므로 감지값 그대로).
         let quadAtCapture = camera.latestQuad
         let pinnedAtCapture = camera.detection.isPinned
-        startCut(quadAtCapture ?? camera.detection.quad)
+        // 실시간 테두리는 대충 잡은 것이라, 셔터 순간 걷어 내고 실제로 자를 자리가 정해지면 그것을 그린다.
+        withAnimation(.easeOut(duration: 0.12)) { shutterPending = true }
         // 수동 촬영은 방금 담은 화면을 자동 촬영의 기준으로 삼아 같은 장표 중복을 막는다.
         if !auto { camera.markCaptured() }
 
@@ -1217,8 +1226,10 @@ struct CameraCaptureView: View {
         let shotAt = Date()
         // 세워 두기는 강의 내내 혼자 찍으므로 소리 나는 사진은 쓰지 않는다.
         let allowSound = (soundHQ || forceSound) && !standMode
-        camera.capturePhoto(allowSound: allowSound) { image, source in
+        var turn = 0
+        turn = camera.capturePhoto(allowSound: allowSound) { image, source in
             Task { @MainActor in
+                defer { if cut == nil { withAnimation(.easeOut(duration: 0.2)) { shutterPending = false } } }
                 // 자동 촬영이면 흐릿한 컷은 버린다(락인 상태라 대부분 선명하지만 전환 순간을 거른다).
                 if auto {
                     let blurry = await Task.detached(priority: .userInitiated) { image.isBlurry() }.value
@@ -1233,9 +1244,16 @@ struct CameraCaptureView: View {
                     camera.finishAutoCapture(saved: true)
                 }
 
+                // 자를 자리를 먼저 정한다 — 화면에 그리는 테두리 · 날아가는 장표 · 저장하는 장표가 모두 같은 자리다.
+                // 화면의 모서리는 프리뷰 방향이라 사진 방향으로 돌려서 쓴다.
+                let (quad, quick) = await Self.cutout(image, liveQuad: quadAtCapture?.turned(clockwise: turn), pinned: pinnedAtCapture)
+                startCut(quad?.turned(clockwise: 360 - turn))
+                fly(quick)
+                if reduceMotion { shutterPending = false }
+
                 // 다시 찍기: 그 자리에 바꿔 넣는다. 장표 화면에서 열었으면 닫고, 촬영 중이면 이어 찍는다.
                 if let target = activeRetake {
-                    let replaced = await store.replaceSlide(target.id, in: presentationID, with: image, detectedQuad: quadAtCapture, pinned: pinnedAtCapture)
+                    let replaced = await store.replaceSlide(target.id, in: presentationID, with: image, detectedQuad: quad, pinned: true)
                     processingCount = max(0, processingCount - 1)
                     retakeShot = false
                     guard replaced else { return }
@@ -1245,10 +1263,6 @@ struct CameraCaptureView: View {
                         dismiss()
                     } else {
                         withAnimation(.snappy) { armedRetake = nil }
-                        Task.detached(priority: .userInitiated) {
-                            let quick = Self.flattened(image, quad: quadAtCapture)
-                            await MainActor.run { fly(quick) }
-                        }
                     }
                     return
                 }
@@ -1260,13 +1274,9 @@ struct CameraCaptureView: View {
                 AccessibilityNotification.Announcement(String(localized: "지금까지 장표 \(captureCount)장을 담았어요")).post()
                 // 촬영은 핵심 행동 — 로컬 카운트만 올린다(사용 통계 스냅샷의 eventCount에 반영).
                 LeeoEngagement.shared.registerSignificantEvent()
-                Task.detached(priority: .userInitiated) {
-                    let quick = Self.flattened(image, quad: quadAtCapture)
-                    await MainActor.run { fly(quick) }
-                }
 
                 // 무거운 감지·보정·저장은 뒤에서 진행.
-                if let added = await store.addMeasuredSlide(image: image, to: presentationID, detectedQuad: quadAtCapture, createdAt: shotAt, pinned: pinnedAtCapture) {
+                if let added = await store.addMeasuredSlide(image: image, to: presentationID, detectedQuad: quad, createdAt: shotAt, pinned: true) {
                     lastSlideID = added.id
                     offerHighQualityIfNeeded(slideID: added.id, legibility: added.legibility, source: source)
                     // 모서리를 못 찾아 펴지 못하고 통째로 담은 장표
