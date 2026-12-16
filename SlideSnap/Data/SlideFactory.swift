@@ -16,6 +16,7 @@ enum SlideFactory {
     ///   정지 사진에 그대로 적용하면 비율이 찌그러질 수 있어(예: 1:1), 감지 실패 시에만 씁니다.
     /// - Parameter createdAt: 장표 시각. 사진 앱에서 가져온 사진은 촬영 시각을 넘긴다(nil이면 지금).
     /// - Parameter enhance: 가독성 보정본까지 만들어 켜 둘지.
+    /// - Parameter pinned: 사용자가 정해 둔 장표 자리다 — 다시 찾지 않고 `detectedQuad` 그대로 자른다.
     static func makeSlide(
         from image: UIImage,
         in directory: URL,
@@ -32,12 +33,13 @@ enum SlideFactory {
         in directory: URL,
         detectedQuad: Quad? = nil,
         createdAt: Date? = nil,
-        enhance: Bool = false
+        enhance: Bool = false,
+        pinned: Bool = false
     ) -> (slide: Slide, legibility: CaptureLegibility)? {
         let t0 = CACurrentMediaTime()
         let normalized = image.orientationNormalized()
 
-        let stillQuad = ImageProcessor.detectSlideQuad(in: normalized, hint: validQuad(detectedQuad))
+        let stillQuad = pinned ? nil : ImageProcessor.detectSlideQuad(in: normalized, hint: validQuad(detectedQuad))
         let quad = stillQuad ?? validQuad(detectedQuad)
         let usedLiveQuad = stillQuad == nil && quad != nil
         let tDetect = CACurrentMediaTime()

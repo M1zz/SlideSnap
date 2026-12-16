@@ -280,13 +280,14 @@ final class Store: ObservableObject {
         to presentationID: UUID,
         detectedQuad: Quad? = nil,
         createdAt: Date? = nil,
-        enhance: Bool = false
+        enhance: Bool = false,
+        pinned: Bool = false
     ) async -> (id: UUID, legibility: CaptureLegibility)? {
         let directory = imagesDirectoryURL
         let made = await Task.detached(priority: .userInitiated) {
             SlideFactory.makeMeasuredSlide(
                 from: image, in: directory, detectedQuad: detectedQuad,
-                createdAt: createdAt, enhance: enhance
+                createdAt: createdAt, enhance: enhance, pinned: pinned
             )
         }.value
 
@@ -305,14 +306,14 @@ final class Store: ObservableObject {
     /// 그림 · 모서리 · 인식한 글자만 새것으로 바꾼다. 또렷하게 보정을 켜 둔 장표면 새 사진도 보정한다.
     /// - Returns: 바꿨으면 true.
     @discardableResult
-    func replaceSlide(_ slideID: UUID, in presentationID: UUID, with image: UIImage, detectedQuad: Quad? = nil) async -> Bool {
+    func replaceSlide(_ slideID: UUID, in presentationID: UUID, with image: UIImage, detectedQuad: Quad? = nil, pinned: Bool = false) async -> Bool {
         guard let old = presentation(presentationID)?.slides.first(where: { $0.id == slideID }) else { return false }
         let directory = imagesDirectoryURL
         let made = await Task.detached(priority: .userInitiated) {
-            SlideFactory.makeSlide(
+            SlideFactory.makeMeasuredSlide(
                 from: image, in: directory, detectedQuad: detectedQuad,
-                createdAt: old.createdAt, enhance: old.isEnhanced
-            )
+                createdAt: old.createdAt, enhance: old.isEnhanced, pinned: pinned
+            )?.slide
         }.value
         guard let made else { return false }
 

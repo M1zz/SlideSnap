@@ -17,6 +17,10 @@ public final class LiveDetection: ObservableObject {
     @Published public var isLocked = false
     /// 감지에 사용된 프레임의 가로/세로 비율 (프리뷰 오버레이 좌표 변환용)
     @Published public var aspect: CGFloat = 3.0 / 4.0
+    /// 사용자가 장표 자리를 정해 두었다 — 네모를 찾지 않고 그 자리를 따라간다(→ CameraController.pin).
+    @Published public var isPinned = false
+    /// 자리 정하기 화면에서 고를 수 있는 네모들(`CameraController.showCandidates` 가 켜져 있을 때만 채운다).
+    @Published public var candidates: [Quad] = []
 }
 
 /// 찍힌 사진이 어디서 왔나.
@@ -159,6 +163,13 @@ public final class CameraController: NSObject, ObservableObject {
 
     /// 감지에 사용할 축소본의 긴 변 길이(px). 작을수록 빠르고, 정규화 좌표라 정확도 손실은 적습니다.
     private let detectionMaxEdge: CGFloat = 512
+
+    /// 사용자가 정해 준 장표 자리를 따라가는 중이면 있다.
+    private var tracker: ScreenTracker?
+    /// 다음 프레임에서 따라가기를 시작할 자리(pin 은 메인에서, 프레임은 videoQueue 에서 온다).
+    private var pendingPin: Quad?
+    /// 자리 정하기 화면이 열려 있다 — 프레임마다 고를 수 있는 네모를 내보낸다.
+    private var candidatesFlag = false
 
     // MARK: - 프리뷰 연결
 
@@ -582,9 +593,29 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
         }
         previousSignature = currentSignature
 
+        let frame = CIImage(cvPixelBuffer: target)
+        if candidatesFlag { publishCandidates(in: frame) }
+
+        // 사용자가 정해 준 자리가 있으면 찾지 않고 따라간다. 움직임을 못 잰 프레임은 자리를 그대로 둔다.
+        if let pin = pendingPin {
+            pendingPin = nil
+            tracker = ScreenTracker(frame: frame, quad: pin)
+            smoothedQuad = pin
+            stableFrames = lockFrames    // 사람이 정한 자리는 곧바로 잡힌 것으로 본다
+        }
+        if let tracker, !tracker.fits(frame) {
+            // 폰을 돌렸다 — 정한 자리가 더는 맞지 않으니 풀고 다시 찾는다.
+            self.tracker = nil
+            DispatchQueue.main.async { self.detection.isPinned = false }
+        }
+        if let tracker {
+            tracker.track(frame)
+            publish(tracker.quad, aspect: aspect)
+            return
+        }
+
         // 가장 큰 네모가 아니라 '장표 화면'을 고른다(수납장 · 벽 칸을 잡지 않게, → ScreenDetector).
         // 직전에 잡은 네모를 넘겨 같은 화면을 이어 잡게 한다 — 테두리가 번갈아 뛰면 잠기지 않아 자동 촬영이 안 된다.
-        let frame = CIImage(cvPixelBuffer: target)
         let quad = ScreenDetector.detect(in: frame, previous: smoothedQuad, anchor: anchor)
         publish(quad, aspect: aspect)
         if quad == nil { considerTextCapture(in: frame) }
@@ -694,6 +725,52 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
             }
             self.focus(at: point)
         }
+    }
+
+    // MARK: - 장표 자리 정해 두기
+
+    /// 자리 정하기 화면을 열고 닫는다. 열려 있는 동안 고를 수 있는 네모들을 `detection.candidates` 로 내보낸다.
+    public func showCandidates(_ on: Bool) {
+        videoQueue.async { [weak self] in
+            guard let self else { return }
+            self.candidatesFlag = on
+            if !on { DispatchQueue.main.async { self.detection.candidates = [] } }
+        }
+    }
+
+    /// 사용자가 고르거나 그린 장표 자리를 정해 둔다. 그 뒤로는 네모를 찾지 않고 이 자리를 화면 움직임만큼 옮겨 간다.
+    /// - Parameter quad: 감지 프레임 기준 정규화 좌표(왼쪽 위 원점) — 테두리 오버레이와 같은 좌표계
+    public func pin(_ quad: Quad) {
+        videoQueue.async { [weak self] in
+            guard let self else { return }
+            self.pendingPin = quad
+            self.anchor = nil
+            self.missedDetections = 0
+            DispatchQueue.main.async { self.detection.isPinned = true }
+            self.focus(at: Self.center(of: quad))
+        }
+    }
+
+    /// 정해 둔 자리를 풀고 다시 스스로 찾는다.
+    public func unpin() {
+        videoQueue.async { [weak self] in
+            guard let self else { return }
+            self.tracker = nil
+            self.pendingPin = nil
+            self.stableFrames = 0
+            DispatchQueue.main.async { self.detection.isPinned = false }
+        }
+    }
+
+    /// 고를 수 있는 네모: Vision 이 본 네모들과 지금 잡힌 테두리. 거의 같은 것은 하나만, 너무 작은 것은 뺀다.
+    private func publishCandidates(in frame: CIImage) {
+        var found: [Quad] = []
+        for q in [smoothedQuad].compactMap({ $0 }) + ScreenDetector.rectangles(in: frame)
+        where ScreenDetector.area(q) > 0.02 && ScreenDetector.isConvex(q)
+            && !found.contains(where: { ScreenDetector.maxCornerDelta($0, q) < 0.03 }) {
+            found.append(q)
+        }
+        DispatchQueue.main.async { self.detection.candidates = found }
     }
 
     /// 자동 촬영 결과를 반영한다.

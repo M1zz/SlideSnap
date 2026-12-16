@@ -136,7 +136,9 @@ private struct DetectionStatusLabel: View {
     let nudgeEnabled: Bool
     /// 사용자가 장표를 누른 횟수 — 누르면 기다리기를 처음부터 다시 센다.
     let tapCount: Int
-    /// 잘 안 잡혀서 '장표를 눌러 주세요' 를 보이는 중
+    /// 잘 안 잡힐 때 알약을 누르면 — 장표 자리를 직접 정한다(→ ScreenPinView).
+    let onPin: () -> Void
+    /// 잘 안 잡혀서 '장표 자리를 정해 주세요' 를 보이는 중
     @State private var needsHelp = false
     @State private var loggedNudge = false
 
@@ -150,15 +152,17 @@ private struct DetectionStatusLabel: View {
     var body: some View {
         Group {
             if needsHelp, !detection.isLocked {
-                HStack(spacing: 8) {
-                    Image(systemName: "hand.tap.fill")
-                    Text("잘 안 잡혀요 · 장표를 한 번 눌러 주세요")
-                        .font(.body.weight(.semibold))
+                Button(action: onPin) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "hand.tap.fill")
+                        Text("잘 안 잡혀요 · 눌러서 장표 자리를 정해 주세요")
+                            .font(.body.weight(.semibold))
+                    }
+                    .foregroundStyle(.black)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(Color.yellow, in: Capsule())
                 }
-                .foregroundStyle(.black)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .background(Color.yellow, in: Capsule())
                 .padding(.top, 4)
                 .padding(.horizontal, 16)
                 .transition(.opacity.combined(with: .scale(scale: 0.95)))
@@ -193,7 +197,7 @@ private struct DetectionStatusLabel: View {
             guard !Task.isCancelled, !detection.isLocked else { return }
             needsHelp = true
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
-            AccessibilityNotification.Announcement(String(localized: "잘 안 잡혀요 · 장표를 한 번 눌러 주세요")).post()
+            AccessibilityNotification.Announcement(String(localized: "잘 안 잡혀요 · 눌러서 장표 자리를 정해 주세요")).post()
             if !loggedNudge {
                 loggedNudge = true
                 UsageLog.event("detect_nudge_shown")
@@ -215,6 +219,27 @@ private struct TapMark: View {
             .allowsHitTesting(false)
             .accessibilityHidden(true)
             .onAppear { withAnimation(.spring(duration: 0.3)) { shrink = true } }
+    }
+}
+
+/// 장표 자리를 정하는 단추. 정해 둔 동안은 핀이 초록이다.
+private struct PinButton: View {
+    @ObservedObject var detection: LiveDetection
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Image(systemName: detection.isPinned ? "pin.fill" : "viewfinder")
+                Text("장표 자리")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .foregroundStyle(detection.isPinned ? Color.green : .white)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(.black.opacity(0.4), in: Capsule())
+        }
+        .accessibilityValue(detection.isPinned ? Text("정해 둠") : Text(""))
     }
 }
 
@@ -288,25 +313,7 @@ private struct DetectionQuadShape: Shape {
         return CGPoint(x: from.x + dx / m * length, y: from.y + dy / m * length)
     }
 
-    private func map(_ p: CGPoint, in size: CGSize) -> CGPoint { Self.viewPoint(p, aspect: aspect, in: size) }
-
-    /// 정규화 좌표를 aspectFill 기준의 뷰 좌표로 변환
-    static func viewPoint(_ p: CGPoint, aspect: CGFloat, in size: CGSize) -> CGPoint {
-        guard size.width > 0, size.height > 0 else { return .zero }
-        let viewAspect = size.width / size.height
-        var drawW = size.width, drawH = size.height, offX: CGFloat = 0, offY: CGFloat = 0
-        if aspect > viewAspect {
-            // 이미지가 더 넓다 → 높이를 맞추고 좌우를 자름
-            drawH = size.height
-            drawW = size.height * aspect
-            offX = (size.width - drawW) / 2
-        } else {
-            drawW = size.width
-            drawH = size.width / aspect
-            offY = (size.height - drawH) / 2
-        }
-        return CGPoint(x: offX + p.x * drawW, y: offY + p.y * drawH)
-    }
+    private func map(_ p: CGPoint, in size: CGSize) -> CGPoint { PreviewMapping.toView(p, aspect: aspect, in: size) }
 }
 
 /// 전체 화면 촬영 화면.
@@ -382,6 +389,8 @@ struct CameraCaptureView: View {
     @State private var screenTapCount = 0
     @State private var tapMark: CGPoint?
     @State private var previewSize: CGSize = .zero
+    /// "어느 게 장표인가요?" 화면이 열려 있다.
+    @State private var pinning = false
 
     // 줌 제스처가 시작될 때의 기준 배율
     @State private var zoomBaseline: CGFloat = 1.0
@@ -415,7 +424,7 @@ struct CameraCaptureView: View {
                 if !camera.authorizationDenied {
                     DetectionStatusLabel(detection: camera.detection, autoCapture: camera.autoCaptureEnabled,
                                          nudgeEnabled: camera.autoCaptureEnabled && !standMode && activeRetake == nil,
-                                         tapCount: screenTapCount)
+                                         tapCount: screenTapCount, onPin: openPin)
                 }
                 Spacer()
                 hqOfferCard
@@ -441,6 +450,20 @@ struct CameraCaptureView: View {
         .overlay {
             if standMode {
                 StandOverlay(detection: camera.detection, count: captureCount) { setStandMode(false) }
+            }
+        }
+        .overlay {
+            if pinning {
+                ScreenPinView(detection: camera.detection,
+                              onPin: { quad in
+                                  camera.pin(quad)
+                                  closePin()
+                                  UINotificationFeedbackGenerator().notificationOccurred(.success)
+                                  UsageLog.event("screen_pin")
+                              },
+                              onUnpin: { camera.unpin(); closePin() },
+                              onCancel: closePin)
+                    .transition(.opacity)
             }
         }
         .coordinateSpace(.named(Self.space))
@@ -620,22 +643,24 @@ struct CameraCaptureView: View {
         }
     }
 
-    /// 화면 좌표 → 감지 프레임의 정규화 좌표. 프리뷰는 aspectFill 이라 잘린 만큼 되돌린다(DetectionQuadShape.map 의 반대).
+    /// 화면 좌표 → 감지 프레임의 정규화 좌표(프리뷰 밖이면 nil).
     private func detectionPoint(for location: CGPoint) -> CGPoint? {
-        let size = previewSize
-        let aspect = camera.detection.aspect
-        guard size.width > 0, size.height > 0, aspect > 0 else { return nil }
-        var drawW = size.width, drawH = size.height, offX: CGFloat = 0, offY: CGFloat = 0
-        if aspect > size.width / size.height {
-            drawW = size.height * aspect
-            offX = (size.width - drawW) / 2
-        } else {
-            drawH = size.width / aspect
-            offY = (size.height - drawH) / 2
-        }
-        let point = CGPoint(x: (location.x - offX) / drawW, y: (location.y - offY) / drawH)
-        guard (0...1).contains(point.x), (0...1).contains(point.y) else { return nil }
+        guard let point = PreviewMapping.toNormalized(location, aspect: camera.detection.aspect, in: previewSize),
+              (0...1).contains(point.x), (0...1).contains(point.y) else { return nil }
         return point
+    }
+
+    // MARK: - 장표 자리 정하기
+
+    private func openPin() {
+        camera.showCandidates(true)
+        withAnimation(.easeOut(duration: 0.2)) { pinning = true }
+        UsageLog.event("screen_pin_open")
+    }
+
+    private func closePin() {
+        camera.showCandidates(false)
+        withAnimation(.easeOut(duration: 0.2)) { pinning = false }
     }
 
     /// 두 손가락으로 벌리면 확대, 오므리면 축소
@@ -701,6 +726,7 @@ struct CameraCaptureView: View {
             }
             if retake == nil { recordButton }
             if camera.photoAvailable, !camera.silentPhotoSupported { soundHQButton }
+            PinButton(detection: camera.detection, action: openPin)
             Button {
                 camera.autoCaptureEnabled.toggle()
             } label: {
@@ -1084,7 +1110,7 @@ struct CameraCaptureView: View {
     private func cutBounds(in size: CGSize) -> CGRect? {
         guard let cut else { return nil }
         let points = [cut.quad.topLeft, cut.quad.topRight, cut.quad.bottomRight, cut.quad.bottomLeft]
-            .map { DetectionQuadShape.viewPoint($0, aspect: cut.aspect, in: size) }
+            .map { PreviewMapping.toView($0, aspect: cut.aspect, in: size) }
         let xs = points.map(\.x), ys = points.map(\.y)
         return CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
             .intersection(CGRect(origin: .zero, size: size))
@@ -1184,6 +1210,7 @@ struct CameraCaptureView: View {
         }
         // 셔터를 누른 순간 잡혀 있던 모서리로 폅니다(화면 테두리는 늦게 따라오므로 감지값 그대로).
         let quadAtCapture = camera.latestQuad
+        let pinnedAtCapture = camera.detection.isPinned
         startCut(quadAtCapture ?? camera.detection.quad)
         // 수동 촬영은 방금 담은 화면을 자동 촬영의 기준으로 삼아 같은 장표 중복을 막는다.
         if !auto { camera.markCaptured() }
@@ -1211,7 +1238,7 @@ struct CameraCaptureView: View {
 
                 // 다시 찍기: 그 자리에 바꿔 넣는다. 장표 화면에서 열었으면 닫고, 촬영 중이면 이어 찍는다.
                 if let target = activeRetake {
-                    let replaced = await store.replaceSlide(target.id, in: presentationID, with: image, detectedQuad: quadAtCapture)
+                    let replaced = await store.replaceSlide(target.id, in: presentationID, with: image, detectedQuad: quadAtCapture, pinned: pinnedAtCapture)
                     processingCount = max(0, processingCount - 1)
                     retakeShot = false
                     guard replaced else { return }
@@ -1242,7 +1269,7 @@ struct CameraCaptureView: View {
                 }
 
                 // 무거운 감지·보정·저장은 뒤에서 진행.
-                if let added = await store.addMeasuredSlide(image: image, to: presentationID, detectedQuad: quadAtCapture, createdAt: shotAt) {
+                if let added = await store.addMeasuredSlide(image: image, to: presentationID, detectedQuad: quadAtCapture, createdAt: shotAt, pinned: pinnedAtCapture) {
                     lastSlideID = added.id
                     offerHighQualityIfNeeded(slideID: added.id, legibility: added.legibility, source: source)
                     // 모서리를 못 찾아 펴지 못하고 통째로 담은 장표
