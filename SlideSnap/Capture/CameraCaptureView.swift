@@ -261,7 +261,7 @@ private struct PinButton: View {
 
     var body: some View {
         Button(action: action) {
-            TopBarIcon(systemName: detection.isPinned ? "pin.fill" : "viewfinder", tint: detection.isPinned ? .green : .white)
+            TopBarIcon(systemName: detection.isPinned ? "pin.fill" : ProFeature.pinScreen.icon("viewfinder"), tint: detection.isPinned ? .green : .white)
         }
         .accessibilityLabel("장표 자리")
         .accessibilityValue(detection.isPinned ? Text("정해 둠") : Text(""))
@@ -681,6 +681,11 @@ struct CameraCaptureView: View {
     // MARK: - 장표 자리 정하기
 
     private func openPin() {
+        guard purchases.allows(.pinScreen) else {
+            paywallFeature = .pinScreen
+            UsageLog.event("screen_pin_locked")
+            return
+        }
         camera.showCandidates(true)
         withAnimation(.easeOut(duration: 0.2)) { pinning = true }
         UsageLog.event("screen_pin_open")

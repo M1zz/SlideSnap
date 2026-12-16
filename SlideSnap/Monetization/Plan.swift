@@ -9,7 +9,8 @@
 //   · 무료: 원근 보정 · 무음 · 자동 촬영, 발표별 묶기 · 합치기, 사진 앱 가져오기 · 공유 확장, 글자 인식 · 검색,
 //           이미지 공유 · PDF 한 장씩, 위젯, 발표 10개
 //   · Plus: 발표 무제한, 또렷하게 보정, PDF 두 장 · 네 장씩
-//   · Pro:  Plus 전부 + 녹음 · 받아쓰기, 기기 안 요약, PowerPoint · Markdown 내보내기, 태그로 모아 보기
+//   · Pro:  Plus 전부 + 녹음 · 받아쓰기, 기기 안 요약, PowerPoint · Markdown 내보내기, 태그로 모아 보기,
+//           세워 두기, 장표 자리 정하기
 //
 //  ⚠️ 이미 만든 발표 · 장표 · 녹음 · 받아쓴 글 · 요약은 칸과 관계없이 보고 듣고 내보내고 지울 수 있다.
 //     잠그는 것은 **새로 만드는 것**과 **잠긴 것을 새로 켜는 것**뿐이다.
@@ -53,6 +54,8 @@ enum ProFeature: String, CaseIterable, Identifiable {
     case tags
     /// 세워 두기 — 폰을 세워 두면 장표가 바뀔 때마다 알아서 담고 녹음한다 (→ CameraCaptureView.standMode)
     case standMode
+    /// 장표 자리 정하기 — 어느 네모가 장표인지 골라 두면 그 자리를 따라가며 찍는다 (→ ScreenPinView)
+    case pinScreen
     // iCloud 동기화는 모두에게 무료다 — iPhone 으로 찍고 iPad · Mac · Vision Pro 에서 공부하는 길이라 막지 않는다.
 
     var id: String { rawValue }
@@ -61,7 +64,7 @@ enum ProFeature: String, CaseIterable, Identifiable {
     var tier: ProTier {
         switch self {
         case .unlimitedPresentations, .enhance, .pdfLayouts: .plus
-        case .recording, .summary, .notesExport, .tags, .standMode: .pro
+        case .recording, .summary, .notesExport, .tags, .standMode, .pinScreen: .pro
         }
     }
 }

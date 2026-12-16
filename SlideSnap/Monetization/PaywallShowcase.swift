@@ -40,6 +40,8 @@ extension ProTier {
                 detail: String(localized: "시험에 나올 장표에 태그를 달고 그 장표만 모아 봐요")) { TagsArt() }),
             (.standMode, LeeoShowcase(id: "stand", title: String(localized: "세워 두기"),
                 detail: String(localized: "폰을 세워 두면 장표가 바뀔 때마다 알아서 담아요")) { StandArt() }),
+            (.pinScreen, LeeoShowcase(id: "pin", title: String(localized: "장표 자리 정하기"),
+                detail: String(localized: "어느 네모가 장표인지 한 번 골라 두면 그 자리를 따라가며 담아요")) { PinArt() }),
             (nil, LeeoShowcase(id: "plus", title: String(localized: "Plus의 모든 것"),
                 detail: String(localized: "Plus에서 열리는 것을 모두 그대로 써요")) { EverythingInPlusArt() }),
         ]
@@ -213,6 +215,27 @@ private struct StandArt: View {
                 .font(.system(size: 64, weight: .light))
                 .foregroundStyle(theme.accent)
                 .rotationEffect(.degrees(-8))
+        }
+        .padding(16)
+    }
+}
+
+/// 화면 속 네모 여럿 가운데 하나(장표)만 초록 모서리로 골라 둔 그림.
+private struct PinArt: View {
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 10)
+                .strokeBorder(Color.secondary.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                .frame(width: 210, height: 140)
+            ArtSlide(width: 150)
+            RoundedRectangle(cornerRadius: 9)
+                .stroke(Color.green, lineWidth: 3)
+                .frame(width: 158, height: 158 * 9 / 16)
+            Image(systemName: "pin.fill")
+                .foregroundStyle(.white)
+                .frame(width: 30, height: 30)
+                .background(Color.green, in: Circle())
+                .offset(x: 79, y: -44)
         }
         .padding(16)
     }
