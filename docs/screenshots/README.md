@@ -5,7 +5,7 @@
 ## 앱 미리보기 영상
 
 손으로 조작하지 않는다. 앱이 `-SSDemoScreen demo` 로 켜지면 정해진 시각에 스스로 한 바퀴 돈다
-(`SlideSnap/DemoMode.swift` 의 `DemoMode.timeline`, DEBUG 전용). 그래서 언어마다 같은 동작이 찍힌다.
+(`SlideSnap/Debug/DemoMode.swift` 의 `DemoMode.timeline`, DEBUG 전용). 그래서 언어마다 같은 동작이 찍힌다.
 
 | 앱 시각 | 장면 | 자막(en) |
 | --- | --- | --- |

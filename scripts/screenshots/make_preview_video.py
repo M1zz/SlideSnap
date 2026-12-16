@@ -7,7 +7,7 @@
   결과  docs/screenshots/preview/<스토어 로케일>/app-preview.mp4   (DeployBar 가 여기서 읽어 올린다)
         en 은 폴더 없이 docs/screenshots/preview/app-preview.mp4 — 제 영상이 없는 모든 언어가 이것을 쓴다
 
-앱은 `-SSDemoScreen demo` 로 켜지면 정해 둔 시각에 스스로 움직인다(SlideSnap/DemoMode.swift 의 DemoMode.timeline).
+앱은 `-SSDemoScreen demo` 로 켜지면 정해 둔 시각에 스스로 움직인다(SlideSnap/Debug/DemoMode.swift 의 DemoMode.timeline).
 첫 화면이 뜬 순간을 앱이 적어 두고(<언어>.t0), 자막은 그 순간부터 **장면이 바뀌는 시각**에 놓는다.
 시연 시각을 바꾸면 아래 SCENES 도 같이 바꾼다.
 
