@@ -1,4 +1,6 @@
 import Foundation
+import SlideSnapModels
+import DeckExport
 
 /// 발표를 다른 앱에서 이어 쓸 수 있는 파일로 내보낸다.
 /// - Markdown(.zip): 노트 한 장 + images 폴더. Notion·Obsidian·Bear 등에서 가져오기로 연다.

@@ -8,6 +8,7 @@
 
 import XCTest
 @testable import SlideSnap
+import SlideSnapModels
 
 final class LaunchCameraTests: XCTestCase {
 

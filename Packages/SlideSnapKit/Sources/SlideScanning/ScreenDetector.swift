@@ -11,14 +11,14 @@ import CoreImage
 /// 2) 장표처럼 가로로 긴 네모만 후보로 둔다(수납장은 거의 정사각형이다).
 /// 3) 문서 감지(VNDetectDocumentSegmentationRequest)가 가리키는 곳을 감싸는 가장 작은 후보를 고른다.
 /// 4) 직전에 고른 네모가 아직 후보에 있으면 그것을 이어 간다(테두리가 이리저리 뛰지 않게).
-enum ScreenDetector {
+public enum ScreenDetector {
 
     /// 이미지에서 장표 화면을 찾는다. 결과는 왼쪽 위 원점, 0...1 정규화 좌표.
     /// - Parameters:
     ///   - image: 바로 선(.up) 이미지. 긴 변 500~1000px 정도로 줄여서 넘긴다.
     ///   - previous: 직전에 고른 모서리(같은 좌표계). 있으면 그 자리를 이어 간다.
     ///   - anchor: 사용자가 '이 장표' 라고 누른 점(정규화). 있으면 그 점을 담은 화면만 고른다.
-    static func detect(in image: CIImage, previous: Quad? = nil, anchor: CGPoint? = nil) -> Quad? {
+    public static func detect(in image: CIImage, previous: Quad? = nil, anchor: CGPoint? = nil) -> Quad? {
         let extent = image.extent
         guard extent.width > 0, extent.height > 0 else { return nil }
         let aspect = extent.width / extent.height
@@ -65,11 +65,11 @@ enum ScreenDetector {
 
     /// 장표 화면으로 볼 가로 : 세로 범위. 16:9 · 16:10 · 4:3 장표가 비스듬히 찍혀도 들어온다.
     /// 화면을 둘러싼 수납장 · 벽 칸(거의 정사각형)은 빠진다.
-    static let screenRatio: ClosedRange<CGFloat> = 1.15...2.6
+    public static let screenRatio: ClosedRange<CGFloat> = 1.15...2.6
     /// 문서 감지 영역을 이만큼 이상 감싸야 '그 화면을 담은 네모'로 본다.
-    static let containThreshold: CGFloat = 0.97
+    public static let containThreshold: CGFloat = 0.97
     /// 직전 네모와 이만큼 가까우면 같은 네모로 본다(정규화 좌표, 모서리 하나의 최대 거리).
-    static let sameQuadTolerance: CGFloat = 0.06
+    public static let sameQuadTolerance: CGFloat = 0.06
 
     /// - Parameters:
     ///   - rects: 네모 감지 후보(정규화, 왼쪽 위 원점)
@@ -78,7 +78,7 @@ enum ScreenDetector {
     ///   - previous: 직전에 고른 네모
     ///   - anchor: 사용자가 누른 점. 그 점을 담은 후보만 놓고 고른다 — 담은 것이 없으면 nil
     ///     (누른 곳과 다른 데에 테두리가 잡히면 더 헷갈린다. 노출이 화면에 맞춰지면 곧 잡힌다).
-    static func pick(rects: [Quad], document: Quad?, aspect: CGFloat, previous: Quad? = nil, anchor: CGPoint? = nil) -> Quad? {
+    public static func pick(rects: [Quad], document: Quad?, aspect: CGFloat, previous: Quad? = nil, anchor: CGPoint? = nil) -> Quad? {
         if let anchor {
             let hit = rects.filter { contains($0, anchor) }
             let documentHit = document.flatMap { contains($0, anchor) ? $0 : nil }
@@ -128,14 +128,14 @@ enum ScreenDetector {
     // MARK: - 기하
 
     /// 비스듬히 찍힌 네모의 가로 : 세로(마주 보는 변 길이의 평균으로).
-    static func ratio(of q: Quad, aspect: CGFloat) -> CGFloat {
+    public static func ratio(of q: Quad, aspect: CGFloat) -> CGFloat {
         func d(_ a: CGPoint, _ b: CGPoint) -> CGFloat { hypot((a.x - b.x) * aspect, a.y - b.y) }
         let width = (d(q.topLeft, q.topRight) + d(q.bottomLeft, q.bottomRight)) / 2
         let height = (d(q.topLeft, q.bottomLeft) + d(q.topRight, q.bottomRight)) / 2
         return height > 0 ? width / height : 0
     }
 
-    static func area(_ q: Quad) -> CGFloat {
+    public static func area(_ q: Quad) -> CGFloat {
         let p = points(q)
         var s: CGFloat = 0
         for i in 0..<4 {
@@ -146,7 +146,7 @@ enum ScreenDetector {
     }
 
     /// `inner` 안쪽의 고르게 뿌린 점 가운데 `outer` 안에 드는 비율.
-    static func coverage(of inner: Quad, by outer: Quad) -> CGFloat {
+    public static func coverage(of inner: Quad, by outer: Quad) -> CGFloat {
         let samples = 9
         var hits = 0
         for i in 0..<samples {
@@ -160,14 +160,14 @@ enum ScreenDetector {
     }
 
     /// 대강의 겹침 비율(교집합 / 합집합). 서로 감싸는 비율로 넓이를 어림한다.
-    static func iou(_ a: Quad, _ b: Quad) -> CGFloat {
+    public static func iou(_ a: Quad, _ b: Quad) -> CGFloat {
         let areaA = area(a), areaB = area(b)
         let intersection = coverage(of: a, by: b) * areaA
         let union = areaA + areaB - intersection
         return union > 0 ? intersection / union : 0
     }
 
-    static func maxCornerDelta(_ a: Quad, _ b: Quad) -> CGFloat {
+    public static func maxCornerDelta(_ a: Quad, _ b: Quad) -> CGFloat {
         zip(points(a), points(b)).map { hypot($0.x - $1.x, $0.y - $1.y) }.max() ?? .greatestFiniteMagnitude
     }
 
@@ -184,7 +184,7 @@ enum ScreenDetector {
         (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x)
     }
 
-    static func contains(_ q: Quad, _ p: CGPoint) -> Bool {
+    public static func contains(_ q: Quad, _ p: CGPoint) -> Bool {
         let pts = points(q)
         var sign: CGFloat = 0
         for i in 0..<4 {

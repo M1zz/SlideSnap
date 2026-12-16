@@ -1,13 +1,15 @@
+#if canImport(UIKit)
 import UIKit
+import ImageIO
 
 /// PDF 페이지당 장표 배치 방식.
-enum PDFLayout: Identifiable {
+public enum PDFLayout: Identifiable {
     case one    // 한 장씩 (원본 비율 유지, 크게 보기)
     case two    // 두 장씩 (복습용)
     case four   // 네 장씩 (요약/손필기용)
 
-    var id: Int { perPage }
-    var perPage: Int {
+    public var id: Int { perPage }
+    public var perPage: Int {
         switch self {
         case .one: return 1
         case .two: return 2
@@ -15,7 +17,7 @@ enum PDFLayout: Identifiable {
         }
     }
 
-    var label: String {
+    public var label: String {
         switch self {
         case .one: return String(localized: "한 장씩 (크게 보기)")
         case .two: return String(localized: "두 장씩 (복습용)")
@@ -27,11 +29,16 @@ enum PDFLayout: Identifiable {
 /// 발표의 보정된 장표들을 순서대로 묶어 복습용 PDF로 만듭니다.
 /// 각 장표에는 번호가 붙고, 여러 장 레이아웃은 A4 세로 페이지에 격자로 배치됩니다.
 /// 메모가 있는 장표는 그 아래에 메모를 함께 적습니다.
-enum PDFExporter {
+public enum PDFExporter {
 
-    struct Page: Sendable {
-        let imageURL: URL
-        let memo: String?
+    public struct Page: Sendable {
+        public init(imageURL: URL, memo: String? = nil) {
+            self.imageURL = imageURL
+            self.memo = memo
+        }
+
+        public let imageURL: URL
+        public let memo: String?
     }
 
     /// 페이지 폭 기준 (A4 가로 폭 포인트) — 한 장씩 레이아웃에서 사용
@@ -41,7 +48,7 @@ enum PDFExporter {
     /// PDF에 넣기 전 이미지 축소 상한 (픽셀)
     private static let maxImageDimension: CGFloat = 2200
 
-    static func makePDF(title: String, pages: [Page], layout: PDFLayout = .one) -> URL? {
+    public static func makePDF(title: String, pages: [Page], layout: PDFLayout = .one) -> URL? {
         guard !pages.isEmpty else { return nil }
 
         let fileName = sanitizeFileName(title) + ".pdf"
@@ -68,14 +75,27 @@ enum PDFExporter {
         }
     }
 
+    /// 장표 그림을 긴 변 `maxImageDimension` 이하로 읽는다. 원본(12MP)을 다 펼친 뒤 줄이지 않고
+    /// 처음부터 작게 풀어서, 장표가 많아도 메모리 · 시간이 덜 든다.
+    private static func loadImage(_ url: URL) -> UIImage? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxImageDimension,
+            kCGImageSourceShouldCacheImmediately: true,
+        ]
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+        return UIImage(cgImage: image)
+    }
+
     // MARK: - 한 장씩 (원본 비율, 크게)
 
     private static func drawOnePerPage(context: UIGraphicsPDFRendererContext, title: String, pages: [Page]) {
         var wroteAnyPage = false
         for (index, page) in pages.enumerated() {
             autoreleasepool {
-                guard let loaded = UIImage(contentsOfFile: page.imageURL.path) else { return }
-                let image = loaded.downsampled(maxDimension: maxImageDimension)
+                guard let image = loadImage(page.imageURL) else { return }
                 let imageSize = onePageSize(for: image)
                 let imageRect = CGRect(origin: .zero, size: imageSize)
                 // 메모가 있으면 장표 아래로 페이지를 늘려 적는다.
@@ -141,8 +161,7 @@ enum PDFExporter {
                 let imageArea = CGRect(x: cellX, y: cellY, width: cellWidth, height: cellHeight - numberHeight - memoHeight)
 
                 autoreleasepool {
-                    guard let loaded = UIImage(contentsOfFile: pages[slideIndex].imageURL.path) else { return }
-                    let image = loaded.downsampled(maxDimension: maxImageDimension)
+                    guard let image = loadImage(pages[slideIndex].imageURL) else { return }
                     let rect = aspectFitRect(imageSize: image.size, in: imageArea)
                     image.draw(in: rect)
                     // 이미지 아래 가운데에 장표 번호
@@ -259,12 +278,12 @@ enum PDFExporter {
 }
 
 /// 내보낼 파일 이름(확장자 앞부분)을 발표 제목에서 만든다.
-enum ExportFileName {
+public enum ExportFileName {
     /// 파일 이름은 255바이트까지다. 번호 · 확장자(" 0001.jpeg" 등)를 붙일 자리를 남겨 두고,
     /// 한글이 풀어 쓰여(NFD) 길어지는 파일 시스템도 있어서 풀어 쓴 길이로 잰다.
-    static let maxBytes = 200
+    public static let maxBytes = 200
 
-    static func base(_ title: String) -> String {
+    public static func base(_ title: String) -> String {
         let invalid = CharacterSet(charactersIn: "/\\:?%*|\"<>\n\r\t")
         let cleaned = title
             .components(separatedBy: invalid)
@@ -284,3 +303,4 @@ enum ExportFileName {
         return result.isEmpty ? "slides" : result
     }
 }
+#endif

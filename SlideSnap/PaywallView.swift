@@ -15,6 +15,7 @@
 import SwiftUI
 import StoreKit
 import LeeoKit
+import SlideSnapModels
 
 struct PaywallView: View {
     /// 어디서 들어왔는가. 그 기능의 줄과 그 기능이 든 칸을 짚는다.

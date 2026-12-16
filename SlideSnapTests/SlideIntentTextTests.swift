@@ -1,5 +1,6 @@
 import XCTest
 @testable import SlideSnap
+import SlideSnapModels
 
 /// Siri · 단축어 '발표 글자 가져오기' 가 돌려주는 글.
 final class SlideIntentTextTests: XCTestCase {

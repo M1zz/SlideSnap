@@ -1,6 +1,7 @@
 import XCTest
 import UIKit
 @testable import SlideSnap
+import SlideSnapModels
 
 /// 장표 돌리기 — 원본 파일은 그대로 두고 돌린 횟수만 적는다.
 final class RotationTests: XCTestCase {

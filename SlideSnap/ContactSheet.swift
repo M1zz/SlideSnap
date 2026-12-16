@@ -16,6 +16,7 @@
 
 import SwiftUI
 import LeeoKit
+import SlideSnapModels
 
 enum Contact {
     /// `@AppStorage` 열쇠. 로드맵 항목 `LeeoRoadmapItem.newDesign()` 의 스위치와 같은 값이다.

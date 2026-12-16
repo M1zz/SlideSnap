@@ -20,6 +20,8 @@ import CoreSpotlight
 import Foundation
 import UniformTypeIdentifiers
 import CoreTransferable
+import SlideSnapModels
+import DeckExport
 
 // MARK: - 장표
 

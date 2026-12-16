@@ -1,5 +1,6 @@
 import CloudKit
 import os
+import SlideSnapModels
 
 /// iCloud 동기화 레코드 하나를 가리킨다. CloudKit 레코드 이름은 "종류_UUID".
 enum SyncRecordID: Hashable {

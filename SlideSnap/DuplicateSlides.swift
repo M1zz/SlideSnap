@@ -13,6 +13,7 @@
 //
 
 import SwiftUI
+import SlideSnapModels
 
 // MARK: - 판정
 

@@ -8,16 +8,16 @@
 
 import Foundation
 
-struct ZipWriter {
+public struct ZipWriter {
     // MARK: - 오류
 
-    enum ZipError: LocalizedError {
+    public enum ZipError: LocalizedError {
         /// 전체 크기·항목 수가 ZIP64 없이 담을 수 있는 한도를 넘었다.
         case tooLarge
         /// 파일 경로가 비어 있거나 너무 길다.
         case invalidPath(String)
 
-        var errorDescription: String? {
+        public var errorDescription: String? {
             switch self {
             case .tooLarge: return String(localized: "ZIP 파일이 4GB 한도를 넘었습니다.")
             case .invalidPath(let path): return String(localized: "잘못된 ZIP 항목 경로: \(path)")
@@ -37,7 +37,7 @@ struct ZipWriter {
     private let dosTime: UInt16
     private let dosDate: UInt16
 
-    init() {
+    public init() {
         // DOS 날짜/시간은 현재 시각(현지 시간) 기준. 1980년 이전은 표현할 수 없으므로 1980-01-01 로 고정.
         let comps = Calendar(identifier: .gregorian).dateComponents(
             [.year, .month, .day, .hour, .minute, .second], from: Date())
@@ -47,14 +47,14 @@ struct ZipWriter {
     }
 
     /// 파일 하나를 추가한다. path 는 "ppt/slides/slide1.xml" 같은 상대경로(구분자 `/`).
-    mutating func addFile(path: String, data: Data) {
+    public mutating func addFile(path: String, data: Data) {
         entries.append(Entry(name: Data(path.utf8), data: data, crc: Self.crc32(data)))
     }
 
     // MARK: - 쓰기
 
     /// 로컬 파일 헤더 + 데이터 → 중앙 디렉터리 → EOCD 순으로 기록한다.
-    func write(to url: URL) throws {
+    public func write(to url: URL) throws {
         guard entries.count <= Int(UInt16.max) else { throw ZipError.tooLarge }
 
         var out = Data()
@@ -134,7 +134,7 @@ struct ZipWriter {
         return c
     }
 
-    static func crc32(_ data: Data) -> UInt32 {
+    public static func crc32(_ data: Data) -> UInt32 {
         var crc: UInt32 = 0xFFFF_FFFF
         data.withUnsafeBytes { (buf: UnsafeRawBufferPointer) in
             for byte in buf {

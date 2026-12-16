@@ -8,6 +8,7 @@
 
 import Foundation
 import EventKit
+import SlideSnapModels
 
 /// 앱을 열었을 때 무엇부터 보일지.
 enum LaunchCamera: String, CaseIterable, Identifiable {

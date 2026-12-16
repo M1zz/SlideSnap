@@ -15,6 +15,7 @@
 #if os(iOS) && !targetEnvironment(macCatalyst)
 import SwiftUI
 import Vision
+import SlideSnapModels
 
 struct OnboardingView: View {
     /// 안내를 어떻게 끝냈는가 — 닫힌 뒤 무엇을 열지.

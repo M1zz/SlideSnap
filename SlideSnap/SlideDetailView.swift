@@ -1,4 +1,5 @@
 import SwiftUI
+import SlideSnapModels
 
 /// 한 발표의 장표들을 좌우로 넘겨 가며 보는 페이지 뷰어.
 /// 탭한 장표에서 시작해 스와이프로 앞뒤 장표를 넘겨볼 수 있습니다.

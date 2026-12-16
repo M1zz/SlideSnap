@@ -8,6 +8,7 @@
 //
 
 import SwiftUI
+import SlideSnapModels
 
 struct StudyView: View {
     let presentationID: UUID

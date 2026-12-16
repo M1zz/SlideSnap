@@ -5,14 +5,14 @@ import Speech
 ///
 /// iOS 26 이상은 긴 녹음에 맞춘 `SpeechAnalyzer`를 쓰고, 그 아래 버전은 `SFSpeechRecognizer`의
 /// 기기 내 인식으로 받아쓴다. 어느 쪽이든 음성은 기기 밖으로 나가지 않는다.
-enum Transcriber {
+public enum Transcriber {
 
-    enum Failure: LocalizedError {
+    public enum Failure: LocalizedError {
         case notAuthorized
         case unsupportedLanguage
         case unavailable
 
-        var errorDescription: String? {
+        public var errorDescription: String? {
             switch self {
             case .notAuthorized:
                 return String(localized: "설정에서 음성 인식 접근을 허용해 주세요.")
@@ -25,9 +25,9 @@ enum Transcriber {
     }
 
     /// 이 기기가 기기 안에서 받아쓸 수 있는 언어(BCP 47), 이름순.
-    static func languages() async -> [String] {
+    public static func languages() async -> [String] {
         var locales: [Locale]
-        if #available(iOS 26.0, visionOS 26.0, *), SpeechTranscriber.isAvailable {
+        if #available(iOS 26.0, visionOS 26.0, macOS 26.0, *), SpeechTranscriber.isAvailable {
             locales = await SpeechTranscriber.supportedLocales + DictationTranscriber.supportedLocales
         } else {
             locales = SFSpeechRecognizer.supportedLocales().filter {
@@ -39,14 +39,14 @@ enum Transcriber {
     }
 
     /// 언어 이름을 앱 언어로. 예: "pl-PL" → "폴란드어(폴란드)"
-    static func label(_ id: String) -> String {
+    public static func label(_ id: String) -> String {
         Locale.current.localizedString(forIdentifier: id) ?? id
     }
 
     /// 고른 언어가 목록에 없으면(예전 값 · 처음 실행) 같은 언어 중 가장 알맞은 것으로 바꾼다.
-    static func resolve(_ id: String, in list: [String]) async -> String {
+    public static func resolve(_ id: String, in list: [String]) async -> String {
         if list.contains(id) { return id }
-        if #available(iOS 26.0, visionOS 26.0, *), SpeechTranscriber.isAvailable {
+        if #available(iOS 26.0, visionOS 26.0, macOS 26.0, *), SpeechTranscriber.isAvailable {
             let locale = Locale(identifier: id)
             let speech = await SpeechTranscriber.supportedLocale(equivalentTo: locale)
             let dictation = await DictationTranscriber.supportedLocale(equivalentTo: locale)
@@ -60,20 +60,20 @@ enum Transcriber {
     }
 
     /// 앱 언어와 이 기기의 지역으로 정한 기본 받아쓰기 언어. 예: 폴란드어 앱 → "pl-PL"
-    static var defaultLanguage: String {
+    public static var defaultLanguage: String {
         let app = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
         let region = Locale.current.region ?? app.region
         return Locale(languageCode: app.language.languageCode, languageRegion: region).identifier(.bcp47)
     }
 
     /// - Parameter onProgress: 0...1 진행률 (알 수 있을 때만)
-    static func transcribe(
+    public static func transcribe(
         url: URL,
         localeID: String,
         onProgress: @escaping @Sendable (Double) -> Void
     ) async throws -> [TranscriptSegment] {
         let locale = Locale(identifier: localeID)
-        if #available(iOS 26.0, visionOS 26.0, *), SpeechTranscriber.isAvailable {
+        if #available(iOS 26.0, visionOS 26.0, macOS 26.0, *), SpeechTranscriber.isAvailable {
             return try await transcribeWithAnalyzer(url: url, locale: locale, onProgress: onProgress)
         }
         return try await transcribeWithRecognizer(url: url, locale: locale)
@@ -83,7 +83,7 @@ enum Transcriber {
 
     /// 긴 녹음에 맞춘 `SpeechTranscriber`를 먼저 쓰고, 그 모델에 없는 언어(폴란드어 등)는
     /// 더 많은 언어를 아는 `DictationTranscriber`로 받아쓴다. 둘 다 기기 안에서 돈다.
-    @available(iOS 26.0, visionOS 26.0, *)
+    @available(iOS 26.0, visionOS 26.0, macOS 26.0, *)
     private static func transcribeWithAnalyzer(
         url: URL,
         locale: Locale,
@@ -116,7 +116,7 @@ enum Transcriber {
     }
 
     /// 모듈 하나로 파일을 끝까지 들으며, 그동안 `collect`가 결과를 단어로 모은다.
-    @available(iOS 26.0, visionOS 26.0, *)
+    @available(iOS 26.0, visionOS 26.0, macOS 26.0, *)
     private static func analyze(
         url: URL,
         module: any SpeechModule,
@@ -146,7 +146,7 @@ enum Transcriber {
     }
 
     /// 받아쓰기 결과(글 · 시간)를 단어 단위로 편다.
-    @available(iOS 26.0, visionOS 26.0, *)
+    @available(iOS 26.0, visionOS 26.0, macOS 26.0, *)
     private static func words<Results: AsyncSequence>(
         from results: Results,
         total: TimeInterval,

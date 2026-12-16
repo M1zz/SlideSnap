@@ -1,5 +1,6 @@
 import SwiftUI
 import LeeoKit
+import SlideSnapModels
 
 /// 첫 화면 — 발표 목록
 struct PresentationListView: View {

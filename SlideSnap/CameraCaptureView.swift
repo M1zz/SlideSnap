@@ -4,6 +4,7 @@
 import SwiftUI
 import AVFoundation
 import LeeoKit
+import SlideSnapModels
 
 /// 카메라 프리뷰 레이어를 SwiftUI에서 사용하기 위한 래퍼
 struct CameraPreview: UIViewRepresentable {

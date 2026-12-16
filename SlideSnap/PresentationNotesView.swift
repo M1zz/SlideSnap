@@ -1,5 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
+import SlideSnapModels
+import DeckExport
 
 /// 발표 노트 — AI 요약, 녹음 목록, 받아쓰기를 한곳에서 다룬다.
 struct PresentationNotesView: View {

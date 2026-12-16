@@ -8,6 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		1EE0C0DE5A9E000000000003 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1EE0C0DE5A9E000000000002 /* LeeoKit */; };
+		1EE0C0DE5A9E0000000000C0 /* SlideSnapModels in Frameworks */ = {isa = PBXBuildFile; productRef = 1EE0C0DE5A9E0000000000B0 /* SlideSnapModels */; };
+		1EE0C0DE5A9E0000000000C1 /* SlideScanning in Frameworks */ = {isa = PBXBuildFile; productRef = 1EE0C0DE5A9E0000000000B1 /* SlideScanning */; };
+		1EE0C0DE5A9E0000000000C2 /* Transcription in Frameworks */ = {isa = PBXBuildFile; productRef = 1EE0C0DE5A9E0000000000B2 /* Transcription */; };
+		1EE0C0DE5A9E0000000000C3 /* DeckExport in Frameworks */ = {isa = PBXBuildFile; productRef = 1EE0C0DE5A9E0000000000B3 /* DeckExport */; };
 		2A00000000000000000000AF /* SlideSnapWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2A00000000000000000000A4 /* SlideSnapWidgetExtension.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3A00000000000000000000AF /* SlideSnapShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3A00000000000000000000A4 /* SlideSnapShare.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D50E7EE7D23929C6647F25AC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B0C1D38EDC65ED7C3D56968D /* Foundation.framework */; };
@@ -70,64 +74,12 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		1A0000000000000000000002 /* SlideSnap */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			path = SlideSnap;
-			sourceTree = "<group>";
-		};
-		2A00000000000000000000A5 /* SlideSnapWidget */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			path = SlideSnapWidget;
-			sourceTree = "<group>";
-		};
-		378E5307AABB8592B0F4719A /* SlideSnapUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			path = SlideSnapUITests;
-			sourceTree = "<group>";
-		};
-		3A00000000000000000000A5 /* SlideSnapShare */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			path = SlideSnapShare;
-			sourceTree = "<group>";
-		};
-		3A00000000000000000000B0 /* Shared */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			path = Shared;
-			sourceTree = "<group>";
-		};
-		4A00000000000000000000A5 /* SlideSnapTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			path = SlideSnapTests;
-			sourceTree = "<group>";
-		};
+		1A0000000000000000000002 /* SlideSnap */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = SlideSnap; sourceTree = "<group>"; };
+		2A00000000000000000000A5 /* SlideSnapWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = SlideSnapWidget; sourceTree = "<group>"; };
+		378E5307AABB8592B0F4719A /* SlideSnapUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = SlideSnapUITests; sourceTree = "<group>"; };
+		3A00000000000000000000A5 /* SlideSnapShare */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = SlideSnapShare; sourceTree = "<group>"; };
+		3A00000000000000000000B0 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
+		4A00000000000000000000A5 /* SlideSnapTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = SlideSnapTests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -136,6 +88,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				1EE0C0DE5A9E000000000003 /* LeeoKit in Frameworks */,
+				1EE0C0DE5A9E0000000000C0 /* SlideSnapModels in Frameworks */,
+				1EE0C0DE5A9E0000000000C1 /* SlideScanning in Frameworks */,
+				1EE0C0DE5A9E0000000000C2 /* Transcription in Frameworks */,
+				1EE0C0DE5A9E0000000000C3 /* DeckExport in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -239,6 +195,10 @@
 			name = SlideSnap;
 			packageProductDependencies = (
 				1EE0C0DE5A9E000000000002 /* LeeoKit */,
+				1EE0C0DE5A9E0000000000B0 /* SlideSnapModels */,
+				1EE0C0DE5A9E0000000000B1 /* SlideScanning */,
+				1EE0C0DE5A9E0000000000B2 /* Transcription */,
+				1EE0C0DE5A9E0000000000B3 /* DeckExport */,
 			);
 			productName = SlideSnap;
 			productReference = 1A0000000000000000000004 /* SlideSnap.app */;
@@ -387,6 +347,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				1EE0C0DE5A9E000000000001 /* XCRemoteSwiftPackageReference "LeeoKit" */,
+				1EE0C0DE5A9E0000000000A0 /* XCLocalSwiftPackageReference "Packages/SlideSnapKit" */,
 			);
 			productRefGroup = 1A0000000000000000000003 /* Products */;
 			projectDirPath = "";
@@ -979,6 +940,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		1EE0C0DE5A9E0000000000A0 /* XCLocalSwiftPackageReference "Packages/SlideSnapKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SlideSnapKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		1EE0C0DE5A9E000000000001 /* XCRemoteSwiftPackageReference "LeeoKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -995,6 +963,26 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 1EE0C0DE5A9E000000000001 /* XCRemoteSwiftPackageReference "LeeoKit" */;
 			productName = LeeoKit;
+		};
+		1EE0C0DE5A9E0000000000B0 /* SlideSnapModels */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1EE0C0DE5A9E0000000000A0 /* XCLocalSwiftPackageReference "Packages/SlideSnapKit" */;
+			productName = SlideSnapModels;
+		};
+		1EE0C0DE5A9E0000000000B1 /* SlideScanning */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1EE0C0DE5A9E0000000000A0 /* XCLocalSwiftPackageReference "Packages/SlideSnapKit" */;
+			productName = SlideScanning;
+		};
+		1EE0C0DE5A9E0000000000B2 /* Transcription */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1EE0C0DE5A9E0000000000A0 /* XCLocalSwiftPackageReference "Packages/SlideSnapKit" */;
+			productName = Transcription;
+		};
+		1EE0C0DE5A9E0000000000B3 /* DeckExport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1EE0C0DE5A9E0000000000A0 /* XCLocalSwiftPackageReference "Packages/SlideSnapKit" */;
+			productName = DeckExport;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

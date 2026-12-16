@@ -13,6 +13,7 @@
 import AVFoundation
 import Combine
 import UIKit
+import SlideSnapModels
 
 /// 촬영하는 동안 발표 음성을 녹음한다.
 ///

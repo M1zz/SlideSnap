@@ -24,20 +24,25 @@ import CryptoKit
 import Foundation
 import ImageIO
 
-enum KeynoteExporter {
+public enum KeynoteExporter {
     /// 슬라이드 한 장의 입력. 이미지는 JPEG 또는 PNG 파일.
-    struct SlideInput {
-        let imageURL: URL
-        let notes: String?
+    public struct SlideInput {
+        public init(imageURL: URL, notes: String? = nil) {
+            self.imageURL = imageURL
+            self.notes = notes
+        }
+
+        public let imageURL: URL
+        public let notes: String?
     }
 
-    enum ExportError: LocalizedError {
+    public enum ExportError: LocalizedError {
         /// JPEG·PNG 가 아니거나 크기를 읽을 수 없는 이미지.
         case unsupportedImage(URL)
         /// 앱에 든 틀을 읽지 못했다(앱이 깨졌을 때만).
         case templateUnreadable
 
-        var errorDescription: String? {
+        public var errorDescription: String? {
             switch self {
             case .unsupportedImage(let url): return String(localized: "지원하지 않는 이미지입니다: \(url.lastPathComponent)")
             case .templateUnreadable: return String(localized: "Keynote 파일을 만들지 못했어요.")
@@ -53,7 +58,7 @@ enum KeynoteExporter {
 
     /// slides 를 슬라이드로 담은 .key 를 outputURL 에 쓴다.
     /// - Parameter templateURL: 틀 파일. nil 이면 앱 번들의 KeynoteTemplate.plist.
-    static func makeKeynote(slides: [SlideInput], outputURL: URL, templateURL: URL? = nil) throws {
+    public static func makeKeynote(slides: [SlideInput], outputURL: URL, templateURL: URL? = nil) throws {
         let template = try Template(url: templateURL)
         var zip = ZipWriter()
 
@@ -425,7 +430,7 @@ private struct Template {
     let thumbDataID: UInt64
 
     init(url: URL?) throws {
-        guard let url = url ?? Bundle.main.url(forResource: "KeynoteTemplate", withExtension: "plist"),
+        guard let url = url ?? Bundle.module.url(forResource: "KeynoteTemplate", withExtension: "plist"),
               let data = try? Data(contentsOf: url),
               let root = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
               let files = root["files"] as? [String: Data],

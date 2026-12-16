@@ -1,5 +1,6 @@
 import SwiftUI
 import AVFoundation
+import SlideSnapModels
 
 /// 앱 데이터 저장소.
 /// 메타데이터는 Documents/store.json, 이미지는 Documents/Images/ 아래에 보관합니다.

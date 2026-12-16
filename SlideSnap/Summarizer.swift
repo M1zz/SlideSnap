@@ -2,6 +2,7 @@ import Foundation
 import NaturalLanguage
 #if canImport(FoundationModels)
 import FoundationModels
+import SlideSnapModels
 #endif
 
 /// 발표 내용(장표 글자 + 받아쓴 말)을 기기 안의 Apple 언어 모델로 요약한다.

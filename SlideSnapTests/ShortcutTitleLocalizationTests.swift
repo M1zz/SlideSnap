@@ -1,5 +1,6 @@
 import XCTest
 @testable import SlideSnap
+import SlideSnapModels
 
 /// 'Siri와 단축어' 화면의 단축어 이름이 한국어 화면에서 영어로 새지 않는가.
 /// 이름의 번역은 앱 타겟의 Localizable.xcstrings 에 있다 — 한국어 줄이 빠지면 영어 키가 그대로 보인다.

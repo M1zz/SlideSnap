@@ -2,9 +2,9 @@ import Foundation
 
 /// 받아쓴 글을 자막 파일(.srt)로 쓰고, 자막 파일을 받아쓴 글로 읽는다.
 /// 읽을 때는 WebVTT(.vtt)도 받는다 — 시각 쓰는 법만 조금 다르다.
-enum Subtitles {
+public enum Subtitles {
 
-    static func srt(from segments: [TranscriptSegment]) -> String {
+    public static func srt(from segments: [TranscriptSegment]) -> String {
         segments.enumerated().map { index, segment in
             "\(index + 1)\n\(stamp(segment.start)) --> \(stamp(segment.end))\n\(segment.text)\n"
         }
@@ -12,7 +12,7 @@ enum Subtitles {
     }
 
     /// 자막 파일의 토막들. 읽을 토막이 하나도 없으면 빈 배열.
-    static func segments(from text: String) -> [TranscriptSegment] {
+    public static func segments(from text: String) -> [TranscriptSegment] {
         let lines = text
             .replacingOccurrences(of: "\u{FEFF}", with: "")
             .replacingOccurrences(of: "\r\n", with: "\n")

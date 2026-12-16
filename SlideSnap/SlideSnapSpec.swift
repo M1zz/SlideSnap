@@ -11,6 +11,7 @@
 
 import Foundation
 import LeeoKit
+import SlideSnapModels
 
 enum SlideSnapSpec: LeeoAppSpec {
     static let appName = "장표스냅"

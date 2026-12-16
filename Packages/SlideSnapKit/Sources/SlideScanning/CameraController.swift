@@ -10,17 +10,17 @@ import QuartzCore
 
 /// 실시간 감지 결과. 초당 여러 번 바뀌므로 촬영 화면 전체가 아니라
 /// 테두리 · 안내 글 · 셔터 테두리처럼 이것을 그리는 작은 뷰만 다시 그려지도록 따로 둔다.
-final class LiveDetection: ObservableObject {
+public final class LiveDetection: ObservableObject {
     /// 감지된 장표 모서리 (0...1 정규화, 왼쪽 위 원점, 프리뷰와 같은 방향)
-    @Published var quad: Quad?
+    @Published public var quad: Quad?
     /// 감지가 여러 프레임 동안 안정적으로 유지되어 "잘 잡힌" 상태인지
-    @Published var isLocked = false
+    @Published public var isLocked = false
     /// 감지에 사용된 프레임의 가로/세로 비율 (프리뷰 오버레이 좌표 변환용)
-    @Published var aspect: CGFloat = 3.0 / 4.0
+    @Published public var aspect: CGFloat = 3.0 / 4.0
 }
 
 /// 찍힌 사진이 어디서 왔나.
-enum CaptureSource {
+public enum CaptureSource {
     /// 라이브 동영상 화면 한 장 — 어느 나라에서나 소리가 안 나지만, 사진보다 거칠다.
     case videoFrame
     /// 카메라 사진(AVCapturePhotoOutput) — 여러 장을 합쳐 또렷하다. 셔터음을 끌 수 없는 나라(한국 · 일본 등)에서는 소리가 난다.
@@ -32,29 +32,29 @@ enum CaptureSource {
 /// - 끌 수 없는 곳에서는 라이브 동영상 화면 한 장을 떠서 소리 없이 찍는다. 사용자가 '소리가 나도 선명하게' 를
 ///   고르면(allowSound) 그때만 카메라 사진으로 찍는다.
 /// 동시에 라이브 프레임을 분석해 장표 사각형을 실시간 감지합니다.
-final class CameraController: NSObject, ObservableObject {
+public final class CameraController: NSObject, ObservableObject {
 
-    let session = AVCaptureSession()
+    public let session = AVCaptureSession()
 
-    @Published var authorizationDenied = false
+    @Published public var authorizationDenied = false
 
     /// 카메라 사진(고화질)으로 찍을 수 있는가
-    @Published private(set) var photoAvailable = false
+    @Published private(set) public var photoAvailable = false
     /// 카메라 사진을 소리 없이 찍을 수 있는가 — false 면 이 나라에서는 고화질 사진에 셔터음이 난다.
-    @Published private(set) var silentPhotoSupported = false
+    @Published private(set) public var silentPhotoSupported = false
 
     /// 실시간 감지 결과(화면용). 이 객체의 변화로는 촬영 화면 전체가 다시 그려지지 않는다.
-    let detection = LiveDetection()
+    public let detection = LiveDetection()
     /// 마지막으로 감지된 모서리 그대로(화면용 보간 없이). 화면 테두리는 일부러 늦게 따라오므로 자르기엔 이 값을 쓴다.
-    private(set) var latestQuad: Quad?
+    public private(set) var latestQuad: Quad?
 
     /// 현재 줌 배율 (1.0 = 확대 없음)
-    @Published var zoomFactor: CGFloat = 1.0
+    @Published public var zoomFactor: CGFloat = 1.0
     /// 허용되는 최대 줌 배율
-    @Published var maxZoomFactor: CGFloat = 1.0
+    @Published public var maxZoomFactor: CGFloat = 1.0
 
     /// 장표가 바뀌면 자동으로 촬영할지 여부. 사용자의 선택을 앱 전역에 기억한다.
-    @Published var autoCaptureEnabled = true {
+    @Published public var autoCaptureEnabled = true {
         didSet {
             autoCaptureFlag = autoCaptureEnabled
             UserDefaults.standard.set(autoCaptureEnabled, forKey: Self.autoCaptureDefaultsKey)
@@ -63,9 +63,9 @@ final class CameraController: NSObject, ObservableObject {
     private static let autoCaptureDefaultsKey = "camera.autoCaptureEnabled"
 
     /// 자동 촬영 신호. 값이 바뀌면 뷰가 촬영을 실행한다.
-    @Published var autoCaptureTick = 0
+    @Published public var autoCaptureTick = 0
 
-    override init() {
+    public override init() {
         super.init()
         // 저장된 사용자 선택을 복원한다(기본값: 켜짐).
         let stored = (UserDefaults.standard.object(forKey: Self.autoCaptureDefaultsKey) as? Bool) ?? true
@@ -153,7 +153,7 @@ final class CameraController: NSObject, ObservableObject {
     // MARK: - 프리뷰 연결
 
     /// 프리뷰 레이어를 등록한다. 화면 회전은 RotationCoordinator 의 각도를 프리뷰 연결에 넣어 맞춘다.
-    func attachPreview(_ layer: AVCaptureVideoPreviewLayer) {
+    public func attachPreview(_ layer: AVCaptureVideoPreviewLayer) {
         previewLayerRef = layer
         rebuildRotationCoordinator()
     }
@@ -181,7 +181,7 @@ final class CameraController: NSObject, ObservableObject {
 
     // MARK: - 시작/종료
 
-    func start() {
+    public func start() {
         startRequestedAt = CACurrentMediaTime()
         didLogFirstFrame = false
         switch AVCaptureDevice.authorizationStatus(for: .video) {
@@ -201,7 +201,7 @@ final class CameraController: NSObject, ObservableObject {
         }
     }
 
-    func stop() {
+    public func stop() {
         sessionQueue.async { [weak self] in
             guard let self else { return }
             if self.session.isRunning {
@@ -286,7 +286,7 @@ final class CameraController: NSObject, ObservableObject {
     /// 세워 두기 — 폰을 세워 놓고 강의 내내 켜 두는 방식.
     /// 손에 들고 찍을 때처럼 초당 30장을 받으면 한 시간 넘게 버티지 못하므로, 센서가 내보내는 화면 수부터 줄인다.
     /// 사진 크기는 그대로라 담기는 장표의 화질은 같다. 켜져 있는 동안은 자동 촬영 설정과 상관없이 알아서 담는다.
-    func setStandMode(_ on: Bool) {
+    public func setStandMode(_ on: Bool) {
         videoQueue.async { [weak self] in self?.standFlag = on }
         sessionQueue.async { [weak self] in
             guard let device = self?.videoDevice else { return }
@@ -316,7 +316,7 @@ final class CameraController: NSObject, ObservableObject {
     /// - 셔터음을 끌 수 있으면 늘 카메라 사진으로(소리 없이, 또렷하게).
     /// - 끌 수 없으면 allowSound 일 때만 카메라 사진(소리 남), 아니면 다음 라이브 화면 한 장(무음).
     /// - Parameter handler: 메인 스레드에서 불린다. 두 번째 값은 어디서 찍혔는지.
-    func capturePhoto(allowSound: Bool = false, _ handler: @escaping (UIImage, CaptureSource) -> Void) {
+    public func capturePhoto(allowSound: Bool = false, _ handler: @escaping (UIImage, CaptureSource) -> Void) {
         // 프레임은 센서 방향으로 오므로, 기기를 든 방향만큼 돌려 세운다.
         let angle = rotationCoordinator?.videoRotationAngleForHorizonLevelCapture ?? 90
         let request = PendingCapture(orientation: Self.orientation(forClockwiseDegrees: angle), handler: handler)
@@ -434,7 +434,7 @@ final class CameraController: NSObject, ObservableObject {
 
     /// 줌 배율을 설정합니다. 기기가 허용하는 범위(및 8배 상한)로 자동 보정됩니다.
     /// 제스처 이벤트 사이를 메우도록 목표 배율까지 빠르게 미끄러지듯 따라간다.
-    func setZoom(_ factor: CGFloat) {
+    public func setZoom(_ factor: CGFloat) {
         sessionQueue.async { [weak self] in
             guard let self, let device = self.videoDevice else { return }
             let upperBound = min(device.maxAvailableVideoZoomFactor, 8.0)
@@ -455,7 +455,7 @@ final class CameraController: NSObject, ObservableObject {
 
 extension CameraController: AVCapturePhotoCaptureDelegate {
 
-    func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
+    public func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
         let id = photo.resolvedSettings.uniqueID
         let data = error == nil ? photo.fileDataRepresentation() : nil
         sessionQueue.async { [weak self] in
@@ -477,7 +477,7 @@ extension CameraController: AVCapturePhotoCaptureDelegate {
 
 extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
 
-    func captureOutput(_ output: AVCaptureOutput,
+    public func captureOutput(_ output: AVCaptureOutput,
                        didOutput sampleBuffer: CMSampleBuffer,
                        from connection: AVCaptureConnection) {
         if !didLogFirstFrame {
@@ -649,7 +649,7 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
     /// 사용자가 프리뷰에서 장표를 눌렀다 — 그 화면에 노출 · 초점을 맞추고, 그 점을 담은 화면만 잡는다.
     /// 노출이 밝은 화면에 맞으면 주변이 어두워져 화면 테두리가 또렷해지므로 감지도 쉬워진다.
     /// - Parameter point: 감지 프레임 기준 정규화 좌표(왼쪽 위 원점) — 테두리 오버레이와 같은 좌표계
-    func selectScreen(at point: CGPoint) {
+    public func selectScreen(at point: CGPoint) {
         videoQueue.async { [weak self] in
             guard let self else { return }
             self.anchor = point
@@ -671,7 +671,7 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
     /// 자동 촬영 결과를 반영한다.
     /// - saved=true: 이 화면을 기준 지문으로 삼아 같은 장표를 다시 담지 않는다.
     /// - saved=false(흔들림 등으로 버림): 기준을 그대로 두어, 안정되면 다시 담게 한다.
-    func finishAutoCapture(saved: Bool) {
+    public func finishAutoCapture(saved: Bool) {
         videoQueue.async { [weak self] in
             guard let self else { return }
             self.autoCapturePending = false
@@ -684,7 +684,7 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
 
     /// 수동 촬영 등 외부에서 한 장 담았을 때, 그 화면을 기준 지문으로 삼는다.
     /// (직후 자동 촬영이 같은 장표를 중복으로 담지 않도록)
-    func markCaptured() {
+    public func markCaptured() {
         videoQueue.async { [weak self] in
             guard let self else { return }
             self.lastAutoCaptureAt = CACurrentMediaTime()

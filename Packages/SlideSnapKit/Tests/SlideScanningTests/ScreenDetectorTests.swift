@@ -1,5 +1,5 @@
 import XCTest
-@testable import SlideSnap
+@testable import SlideScanning
 
 /// 강의실에서 실제로 찍은 사진 두 장(TV 가 나무 수납장 칸에 들어가 있다)에서 Vision 이 내놓은 후보로 시험한다.
 /// 좌표는 1024×768 로 줄인 사진의 픽셀 — 예전 규칙(가장 큰 네모)은 수납장을 골랐고,

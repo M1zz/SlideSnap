@@ -10,18 +10,23 @@
 import Foundation
 import ImageIO
 
-enum PPTXExporter {
+public enum PPTXExporter {
     /// 슬라이드 한 장의 입력. 이미지는 JPEG 또는 PNG 파일.
-    struct SlideInput {
-        let imageURL: URL
-        let notes: String?
+    public struct SlideInput {
+        public init(imageURL: URL, notes: String? = nil) {
+            self.imageURL = imageURL
+            self.notes = notes
+        }
+
+        public let imageURL: URL
+        public let notes: String?
     }
 
-    enum ExportError: LocalizedError {
+    public enum ExportError: LocalizedError {
         /// JPEG·PNG 가 아니거나 크기를 읽을 수 없는 이미지.
         case unsupportedImage(URL)
 
-        var errorDescription: String? {
+        public var errorDescription: String? {
             switch self {
             case .unsupportedImage(let url): return String(localized: "지원하지 않는 이미지입니다: \(url.lastPathComponent)")
             }
@@ -49,7 +54,7 @@ enum PPTXExporter {
     // MARK: - 공개 API
 
     /// slides 를 슬라이드로 담은 .pptx 를 outputURL 에 쓴다.
-    static func makePPTX(title: String, slides: [SlideInput], outputURL: URL) throws {
+    public static func makePPTX(title: String, slides: [SlideInput], outputURL: URL) throws {
         var zip = ZipWriter()
         var mediaExtensions = Set<String>()
         var slideParts: [(slide: String, rels: String, notes: String?, notesRels: String?)] = []
@@ -119,7 +124,7 @@ enum PPTXExporter {
     // MARK: - 이미지 정보
 
     /// 파일 시그니처로 형식을 판별해 ppt/media 에 쓸 확장자를 돌려준다.
-    static func imageExtension(of data: Data) -> String? {
+    public static func imageExtension(of data: Data) -> String? {
         let bytes = [UInt8](data.prefix(8))
         if bytes.starts(with: [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]) { return "png" }
         if bytes.starts(with: [0xFF, 0xD8, 0xFF]) { return "jpeg" }
@@ -127,7 +132,7 @@ enum PPTXExporter {
     }
 
     /// 화면에 보이는 방향 기준 픽셀 크기. EXIF 방향이 90°/270° 회전(5~8)이면 가로·세로를 바꾼다.
-    static func displayPixelSize(of data: Data) -> (width: Double, height: Double)? {
+    public static func displayPixelSize(of data: Data) -> (width: Double, height: Double)? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [String: Any],
               let w = (props[kCGImagePropertyPixelWidth as String] as? NSNumber)?.doubleValue,

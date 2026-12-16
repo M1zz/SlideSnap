@@ -1,4 +1,5 @@
 import SwiftUI
+import SlideSnapModels
 
 /// 사각형의 네 모서리 식별자
 enum Corner: CaseIterable {

@@ -1,6 +1,7 @@
 import Foundation
 #if canImport(FoundationModels)
 import FoundationModels
+import SlideSnapModels
 #endif
 
 /// 장표마다 복습 문제 하나를 기기 안의 Apple 언어 모델로 만든다.
