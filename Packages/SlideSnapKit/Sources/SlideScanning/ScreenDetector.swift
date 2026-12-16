@@ -39,7 +39,79 @@ public enum ScreenDetector {
             .max { $0.confidence < $1.confidence }
             .map(quad(from:))
 
-        return pick(rects: rects, document: document, aspect: aspect, previous: previous, anchor: anchor)
+        let picked = pick(rects: rects, document: document, aspect: aspect, previous: previous, anchor: anchor)
+        guard let gray = GrayImage(source, maxEdge: 512) else { return picked }
+
+        // 흔한 경우: Vision 의 모서리를 장표 바탕이 끝나는 계단에 맞춰 조금 다듬는다.
+        if let picked, let refined = EdgeFit.fit(gray, seed: picked), maxCornerDelta(refined, picked) < refineLimit {
+            return refined
+        }
+        // 헷갈리는 경우: Vision 이 못 찾았거나(모서리가 가림 · 화면 밖) 다듬은 것과 크게 어긋난다
+        // (문서 감지가 앞사람 머리를 피해 휘어 들어감). 후보를 모아 테두리 증거가 가장 많은 것을 고른다.
+        var candidates: [Quad] = []
+        if let picked {
+            candidates.append(picked)
+            if let refined = EdgeFit.fit(gray, seed: picked) { candidates.append(refined) }
+        }
+        for seed in seeds(previous: previous, document: document, anchor: anchor, source: source) {
+            guard let fitted = EdgeFit.fit(gray, seed: seed.quad, outwardOnly: seed.inside),
+                  screenRatio.contains(ratio(of: fitted, aspect: aspect)),
+                  anchor.map({ contains(fitted, $0) }) ?? true else { continue }
+            candidates.append(fitted)
+        }
+        return candidates.max { EdgeFit.support(gray, $0) < EdgeFit.support(gray, $1) }
+    }
+
+    /// 다듬은 모서리가 Vision 의 것과 이만큼 안이면 같은 것을 가리킨다고 본다.
+    static let refineLimit: CGFloat = 0.05
+
+    /// 변을 맞춰 볼 출발 자리. 앞의 것일수록 믿을 만하다.
+    /// - 직전 프레임의 네모: 잠깐 가려도 같은 장표를 이어 잡는다.
+    /// - 문서 감지 영역: 화면 밖 모서리 쪽은 화면 가장자리에 붙어 나온다.
+    /// - 누른 점 · 글자 묶음: 장표 안쪽이라 바깥으로 넓혀 가며 찾는다.
+    private static func seeds(previous: Quad?, document: Quad?, anchor: CGPoint?, source: CIImage) -> [(quad: Quad, inside: Bool)] {
+        var seeds: [(quad: Quad, inside: Bool)] = []
+        if let previous { seeds.append((previous, false)) }
+        if let document { seeds.append((document, false)) }
+        if let anchor { seeds.append((box(around: anchor, radius: 0.03), true)) }
+        if let text = textCluster(in: source) { seeds.append((text, true)) }
+        return seeds
+    }
+
+    private static func box(around p: CGPoint, radius r: CGFloat) -> Quad {
+        Quad(topLeft: CGPoint(x: p.x - r, y: p.y - r), topRight: CGPoint(x: p.x + r, y: p.y - r),
+             bottomRight: CGPoint(x: p.x + r, y: p.y + r), bottomLeft: CGPoint(x: p.x - r, y: p.y + r))
+    }
+
+    /// 장표만 한 글자 묶음이 보이는가 — 테두리를 못 찾아도 '사용자가 장표를 비추고 있다' 고 볼 단서.
+    /// 글자 한두 줄(간판 · 공책 귀퉁이)은 빼려고 묶음이 화면의 `minArea` 이상이어야 한다.
+    public static func slideText(in image: CIImage, minArea: CGFloat = 0.04) -> Quad? {
+        let extent = image.extent
+        let source = image.transformed(by: CGAffineTransform(translationX: -extent.minX, y: -extent.minY))
+        guard let cluster = textCluster(in: source), area(cluster) >= minArea else { return nil }
+        return cluster
+    }
+
+    /// 글자 줄들을 감싼 네모(정규화). 장표는 글자가 모인 곳이다 — 가장 큰 글자 줄 근처의 줄들만 묶는다.
+    static func textCluster(in image: CIImage) -> Quad? {
+        let request = VNDetectTextRectanglesRequest()
+        try? VNImageRequestHandler(ciImage: image, options: [:]).perform([request])
+        let boxes = (request.results ?? []).map(\.boundingBox)
+        guard let anchor = boxes.max(by: { $0.width * $0.height < $1.width * $1.height }) else { return nil }
+        // 가장 큰 줄에서 줄 높이 몇 배 안에 이어진 줄들만(다른 화면 · 칠판 글자는 뺀다)
+        var cluster = anchor
+        var changed = true
+        while changed {
+            changed = false
+            for b in boxes where !cluster.contains(b) {
+                let gap = cluster.insetBy(dx: -3 * anchor.height, dy: -3 * anchor.height)
+                if gap.intersects(b) { cluster = cluster.union(b); changed = true }
+            }
+        }
+        // Vision 은 왼쪽 아래 원점 → 왼쪽 위
+        let r = cluster
+        return Quad(topLeft: CGPoint(x: r.minX, y: 1 - r.maxY), topRight: CGPoint(x: r.maxX, y: 1 - r.maxY),
+                    bottomRight: CGPoint(x: r.maxX, y: 1 - r.minY), bottomLeft: CGPoint(x: r.minX, y: 1 - r.minY))
     }
 
     private static func rectangles(in image: CIImage) -> [Quad] {
@@ -195,7 +267,7 @@ public enum ScreenDetector {
         return true
     }
 
-    private static func isConvex(_ q: Quad) -> Bool {
+    static func isConvex(_ q: Quad) -> Bool {
         let pts = points(q)
         var sign: CGFloat = 0
         for i in 0..<4 {

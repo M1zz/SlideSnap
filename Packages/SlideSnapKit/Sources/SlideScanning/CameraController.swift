@@ -147,6 +147,16 @@ public final class CameraController: NSObject, ObservableObject {
     /// 작을수록 예민(작은 변화도 새 장표로), 클수록 둔감. 필요시 조정.
     private let contentChangeThreshold: Float = 12
 
+    // 테두리 없이 찍기 (videoQueue에서만 접근)
+    // 벽에 흐리게 비친 장표 · 꽉 차게 댄 화면처럼 테두리를 못 찾아도, 폰을 멈추고 글자가 있는 화면을 비추면 담는다.
+    private var previousSignature: [Float]?
+    /// 직전 감지와 화면이 거의 같았던 횟수(폰을 멈추고 있다)
+    private var steadyTicks = 0
+    /// 직전 감지와 이 값 아래로 다르면 멈춰 있다고 본다(지문 평균 절대차, 0~255).
+    private let steadyThreshold: Float = 5
+    /// 이만큼 멈춰 있어야(초당 10번 감지 → 약 1초) 테두리 없이 찍을지 본다.
+    private let steadyTicksForTextCapture = 10
+
     /// 감지에 사용할 축소본의 긴 변 길이(px). 작을수록 빠르고, 정규화 좌표라 정확도 손실은 적습니다.
     private let detectionMaxEdge: CGFloat = 512
 
@@ -564,11 +574,29 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
 
         // 자동 촬영 중복 방지를 위해 현재 화면의 내용 지문을 갱신한다.
         currentSignature = makeSignature(from: target)
+        if let previous = previousSignature, let current = currentSignature,
+           Self.signatureDistance(previous, current) < steadyThreshold {
+            steadyTicks += 1
+        } else {
+            steadyTicks = 0
+        }
+        previousSignature = currentSignature
 
         // 가장 큰 네모가 아니라 '장표 화면'을 고른다(수납장 · 벽 칸을 잡지 않게, → ScreenDetector).
         // 직전에 잡은 네모를 넘겨 같은 화면을 이어 잡게 한다 — 테두리가 번갈아 뛰면 잠기지 않아 자동 촬영이 안 된다.
-        let quad = ScreenDetector.detect(in: CIImage(cvPixelBuffer: target), previous: smoothedQuad, anchor: anchor)
+        let frame = CIImage(cvPixelBuffer: target)
+        let quad = ScreenDetector.detect(in: frame, previous: smoothedQuad, anchor: anchor)
         publish(quad, aspect: aspect)
+        if quad == nil { considerTextCapture(in: frame) }
+    }
+
+    /// 테두리를 못 찾았어도 사용자가 장표를 비추고 있으면 담는다 — 폰을 약 1초 멈췄고, 장표만 한 글자 묶음이 보일 때.
+    /// 글자 감지는 무거워서 멈춰 있는 동안에도 다섯 번에 한 번만 본다. 자르기는 찍은 사진에서 다시 찾는다(→ SlideFactory).
+    private func considerTextCapture(in frame: CIImage) {
+        guard autoCaptureFlag || standFlag, !autoCapturePending, anchor == nil,
+              steadyTicks >= steadyTicksForTextCapture, steadyTicks % 5 == 0,
+              ScreenDetector.slideText(in: frame) != nil else { return }
+        maybeAutoCapture()
     }
 
     /// 지터를 줄이도록 부드럽게 이어 붙이고, 여러 프레임 안정되면 잠금(lock) 상태로 표시합니다.

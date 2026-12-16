@@ -360,6 +360,9 @@ struct CameraCaptureView: View {
     @State private var lastThumbnail: UIImage?
     @State private var flashOpacity: Double = 0
     @State private var showBlurHint = false
+    /// 촬영이 어디서 막히는지 알려고 카메라를 열 때마다 이유별로 한 번만 남긴다.
+    @State private var loggedBlurSkip = false
+    @State private var loggedNoCorners = false
 
     /// 방금 담은 장표가 화면에서 썸네일 자리로 줄어들며 날아가는 연출
     @State private var flyingShot: UIImage?
@@ -1137,6 +1140,7 @@ struct CameraCaptureView: View {
                 if auto {
                     let blurry = await Task.detached(priority: .userInitiated) { image.isBlurry() }.value
                     if blurry {
+                        if !loggedBlurSkip { loggedBlurSkip = true; UsageLog.event("auto_blur_skip") }
                         processingCount = max(0, processingCount - 1)
                         camera.finishAutoCapture(saved: false)   // 기준 유지 → 안정되면 다시 시도
                         retakeShot = false
@@ -1182,6 +1186,11 @@ struct CameraCaptureView: View {
                 if let added = await store.addMeasuredSlide(image: image, to: presentationID, detectedQuad: quadAtCapture, createdAt: shotAt) {
                     lastSlideID = added.id
                     offerHighQualityIfNeeded(slideID: added.id, legibility: added.legibility, source: source)
+                    // 모서리를 못 찾아 펴지 못하고 통째로 담은 장표
+                    if !loggedNoCorners, store.presentation(presentationID)?.slides.last(where: { $0.id == added.id })?.corners == nil {
+                        loggedNoCorners = true
+                        UsageLog.event("capture_no_corners")
+                    }
                 }
                 processingCount = max(0, processingCount - 1)
             }
