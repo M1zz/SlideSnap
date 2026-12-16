@@ -5,7 +5,7 @@ import CoreGraphics
 
 /// 촬영한 장표 한 장
 public struct Slide: Identifiable, Codable, Equatable {
-    public init(id: UUID, createdAt: Date, originalFile: String, correctedFile: String, thumbFile: String, corners: Quad? = nil, autoDetected: Bool, recognizedText: String? = nil, enhanced: Bool? = nil, enhancedFile: String? = nil, memo: String? = nil, studyMark: StudyMark? = nil, rotation: Int? = nil, tags: [String]? = nil) {
+    public init(id: UUID, createdAt: Date, originalFile: String, correctedFile: String, thumbFile: String, corners: Quad? = nil, autoDetected: Bool, recognizedText: String? = nil, enhanced: Bool? = nil, enhancedFile: String? = nil, memo: String? = nil, studyMark: StudyMark? = nil, rotation: Int? = nil, tags: [String]? = nil, focal: Double? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.originalFile = originalFile
@@ -20,6 +20,7 @@ public struct Slide: Identifiable, Codable, Equatable {
         self.studyMark = studyMark
         self.rotation = rotation
         self.tags = tags
+        self.focal = focal
     }
 
     public let id: UUID
@@ -51,6 +52,10 @@ public struct Slide: Identifiable, Codable, Equatable {
 
     /// 사용자가 단 태그(예: "시험문제"). nil = 단 적 없음, [] = 모두 뗌.
     public var tags: [String]?
+
+    /// 찍은 렌즈의 초점 거리(사진 긴 변 = 1, 확대 배율 포함). 모서리를 고쳐 다시 펼 때도 같은 비율로 펴려고 적어 둔다.
+    /// nil = 모름(가져온 사진 · 기존 데이터) — 아이폰 기본 렌즈 값으로 편다.
+    public var focal: Double?
 
     /// 원본을 바로 세우려면 시계 방향으로 몇 번 돌려야 하는지(0...3).
     public var quarterTurns: Int { (((rotation ?? 0) % 4) + 4) % 4 }

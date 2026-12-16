@@ -56,6 +56,16 @@ public final class CameraController: NSObject, ObservableObject {
 
     /// 현재 줌 배율 (1.0 = 확대 없음)
     @Published public var zoomFactor: CGFloat = 1.0
+
+    /// 렌즈가 사진 긴 변으로 보는 각도(도). 카메라를 붙일 때 정해진다.
+    private var fieldOfView: CGFloat = 0
+
+    /// 지금 찍으면 사진의 초점 거리(사진 긴 변 = 1, 확대 포함) — 올려 · 내려 찍은 장표를 실제 비율로 펼 때 쓴다(→ `Quad.trueAspect`).
+    /// 메인 스레드에서 읽는다.
+    public var focal: CGFloat {
+        guard fieldOfView > 1, fieldOfView < 179 else { return Quad.defaultFocal * zoomFactor }
+        return 0.5 / tan(fieldOfView * .pi / 360) * zoomFactor
+    }
     /// 허용되는 최대 줌 배율
     @Published public var maxZoomFactor: CGFloat = 1.0
 
@@ -263,7 +273,9 @@ public final class CameraController: NSObject, ObservableObject {
                     // 손떨림·과확대를 막기 위해 8배로 상한을 둡니다.
                     let maxZ = min(device.maxAvailableVideoZoomFactor, 8.0)
                     let currentZoom = device.videoZoomFactor
+                    let fieldOfView = CGFloat(device.activeFormat.videoFieldOfView)
                     DispatchQueue.main.async {
+                        self.fieldOfView = fieldOfView
                         self.rebuildRotationCoordinator()
                         self.maxZoomFactor = maxZ
                         self.zoomFactor = currentZoom

@@ -110,7 +110,9 @@ public enum ImageProcessor {
     }
 
     /// 주어진 모서리를 기준으로 원근 보정을 적용해 반듯한 직사각형 이미지를 만듭니다.
-    public static func perspectiveCorrected(_ image: UIImage, quad: Quad) -> UIImage? {
+    /// 올려 찍거나 내려 찍어 눌려 보이는 장표도 실제 비율로 편다(→ `Quad.trueAspect`).
+    /// - Parameter focal: 찍은 렌즈의 초점 거리(사진 긴 변 = 1). 모르면 아이폰 기본 렌즈 값.
+    public static func perspectiveCorrected(_ image: UIImage, quad: Quad, focal: CGFloat? = nil) -> UIImage? {
         guard let cgImage = image.cgImage else { return nil }
         let ciImage = CIImage(cgImage: cgImage)
         let width = ciImage.extent.width
@@ -128,8 +130,23 @@ public enum ImageProcessor {
             "inputBottomLeft": ciVector(quad.bottomLeft)
         ])
 
-        guard let outputCG = ciContext.createCGImage(output, from: output.extent) else { return nil }
+        let flat = stretched(output, to: quad.trueAspect(imageSize: ciImage.extent.size, focal: focal ?? Quad.defaultFocal))
+        guard let outputCG = ciContext.createCGImage(flat, from: flat.extent.integral) else { return nil }
         return UIImage(cgImage: outputCG)
+    }
+
+    /// 편 그림을 실제 비율로 늘인다. 줄이지 않고 짧은 쪽만 늘여 글씨의 픽셀을 잃지 않는다.
+    private static func stretched(_ image: CIImage, to aspect: CGFloat?) -> CIImage {
+        let size = image.extent.size
+        guard let aspect, size.width > 0, size.height > 0 else { return image }
+        let target = Quad.snappedAspect(aspect)
+        let current = size.width / size.height
+        guard abs(target / current - 1) > 0.01 else { return image }
+        let transform = target > current
+            ? CGAffineTransform(scaleX: target / current, y: 1)
+            : CGAffineTransform(scaleX: 1, y: current / target)
+        let moved = image.transformed(by: CGAffineTransform(translationX: -image.extent.minX, y: -image.extent.minY))
+        return moved.transformed(by: transform, highQualityDownsample: true)
     }
 }
 

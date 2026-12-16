@@ -281,13 +281,14 @@ final class Store: ObservableObject {
         detectedQuad: Quad? = nil,
         createdAt: Date? = nil,
         enhance: Bool = false,
-        pinned: Bool = false
+        pinned: Bool = false,
+        focal: CGFloat? = nil
     ) async -> (id: UUID, legibility: CaptureLegibility)? {
         let directory = imagesDirectoryURL
         let made = await Task.detached(priority: .userInitiated) {
             SlideFactory.makeMeasuredSlide(
                 from: image, in: directory, detectedQuad: detectedQuad,
-                createdAt: createdAt, enhance: enhance, pinned: pinned
+                createdAt: createdAt, enhance: enhance, pinned: pinned, focal: focal
             )
         }.value
 
@@ -306,13 +307,13 @@ final class Store: ObservableObject {
     /// 그림 · 모서리 · 인식한 글자만 새것으로 바꾼다. 또렷하게 보정을 켜 둔 장표면 새 사진도 보정한다.
     /// - Returns: 바꿨으면 true.
     @discardableResult
-    func replaceSlide(_ slideID: UUID, in presentationID: UUID, with image: UIImage, detectedQuad: Quad? = nil, pinned: Bool = false) async -> Bool {
+    func replaceSlide(_ slideID: UUID, in presentationID: UUID, with image: UIImage, detectedQuad: Quad? = nil, pinned: Bool = false, focal: CGFloat? = nil) async -> Bool {
         guard let old = presentation(presentationID)?.slides.first(where: { $0.id == slideID }) else { return false }
         let directory = imagesDirectoryURL
         let made = await Task.detached(priority: .userInitiated) {
             SlideFactory.makeMeasuredSlide(
                 from: image, in: directory, detectedQuad: detectedQuad,
-                createdAt: old.createdAt, enhance: old.isEnhanced, pinned: pinned
+                createdAt: old.createdAt, enhance: old.isEnhanced, pinned: pinned, focal: focal
             )?.slide
         }.value
         guard let made else { return false }
@@ -334,7 +335,8 @@ final class Store: ObservableObject {
             autoDetected: made.autoDetected,
             recognizedText: made.recognizedText,
             enhanced: made.enhanced,
-            enhancedFile: made.enhancedFile
+            enhancedFile: made.enhancedFile,
+            focal: made.focal
         )
         replaced.memo = current.memo
         replaced.studyMark = current.studyMark

@@ -1097,12 +1097,12 @@ struct CameraCaptureView: View {
 
     /// 찍힌 사진에서 자를 자리(사진 좌표)와 그 자리로 편 작은 미리보기. 저장도 이 자리로 한다(다시 찾지 않는다).
     /// 정해 둔 자리면 그대로, 아니면 사진에서 다시 찾고(실시간 테두리를 힌트로) 못 찾으면 실시간 테두리.
-    nonisolated private static func cutout(_ image: UIImage, liveQuad: Quad?, pinned: Bool) async -> (Quad?, UIImage) {
+    nonisolated private static func cutout(_ image: UIImage, liveQuad: Quad?, pinned: Bool, focal: CGFloat) async -> (Quad?, UIImage) {
         await Task.detached(priority: .userInitiated) {
             let quad = pinned ? liveQuad : ImageProcessor.detectSlideQuad(in: image, hint: liveQuad) ?? liveQuad
             let quick = image.downsampled(maxDimension: 600)
             guard let quad else { return (nil, quick) }
-            return (quad, ImageProcessor.perspectiveCorrected(quick, quad: quad) ?? quick)
+            return (quad, ImageProcessor.perspectiveCorrected(quick, quad: quad, focal: focal) ?? quick)
         }.value
     }
 
@@ -1232,6 +1232,8 @@ struct CameraCaptureView: View {
         // 셔터를 누른 순간 잡혀 있던 모서리로 폅니다(화면 테두리는 늦게 따라오므로 감지값 그대로).
         let quadAtCapture = camera.latestQuad
         let pinnedAtCapture = camera.detection.isPinned
+        // 렌즈의 초점 거리(확대 포함) — 올려 · 내려 찍은 장표를 실제 비율로 편다.
+        let focalAtCapture = camera.focal
         // 실시간 테두리는 대충 잡은 것이라, 셔터 순간 걷어 내고 실제로 자를 자리가 정해지면 그것을 그린다.
         withAnimation(.easeOut(duration: 0.12)) { shutterPending = true }
         // 수동 촬영은 방금 담은 화면을 자동 촬영의 기준으로 삼아 같은 장표 중복을 막는다.
@@ -1262,14 +1264,14 @@ struct CameraCaptureView: View {
 
                 // 자를 자리를 먼저 정한다 — 화면에 그리는 테두리 · 날아가는 장표 · 저장하는 장표가 모두 같은 자리다.
                 // 화면의 모서리는 프리뷰 방향이라 사진 방향으로 돌려서 쓴다.
-                let (quad, quick) = await Self.cutout(image, liveQuad: quadAtCapture?.turned(clockwise: turn), pinned: pinnedAtCapture)
+                let (quad, quick) = await Self.cutout(image, liveQuad: quadAtCapture?.turned(clockwise: turn), pinned: pinnedAtCapture, focal: focalAtCapture)
                 startCut(quad?.turned(clockwise: 360 - turn))
                 fly(quick)
                 if reduceMotion { shutterPending = false }
 
                 // 다시 찍기: 그 자리에 바꿔 넣는다. 장표 화면에서 열었으면 닫고, 촬영 중이면 이어 찍는다.
                 if let target = activeRetake {
-                    let replaced = await store.replaceSlide(target.id, in: presentationID, with: image, detectedQuad: quad, pinned: true)
+                    let replaced = await store.replaceSlide(target.id, in: presentationID, with: image, detectedQuad: quad, pinned: true, focal: focalAtCapture)
                     processingCount = max(0, processingCount - 1)
                     retakeShot = false
                     guard replaced else { return }
@@ -1292,7 +1294,7 @@ struct CameraCaptureView: View {
                 LeeoEngagement.shared.registerSignificantEvent()
 
                 // 무거운 감지·보정·저장은 뒤에서 진행.
-                if let added = await store.addMeasuredSlide(image: image, to: presentationID, detectedQuad: quad, createdAt: shotAt, pinned: true) {
+                if let added = await store.addMeasuredSlide(image: image, to: presentationID, detectedQuad: quad, createdAt: shotAt, pinned: true, focal: focalAtCapture) {
                     lastSlideID = added.id
                     offerHighQualityIfNeeded(slideID: added.id, legibility: added.legibility, source: source)
                     // 모서리를 못 찾아 펴지 못하고 통째로 담은 장표

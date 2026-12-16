@@ -17,6 +17,7 @@ enum SlideFactory {
     /// - Parameter createdAt: 장표 시각. 사진 앱에서 가져온 사진은 촬영 시각을 넘긴다(nil이면 지금).
     /// - Parameter enhance: 가독성 보정본까지 만들어 켜 둘지.
     /// - Parameter pinned: 사용자가 정해 둔 장표 자리다 — 다시 찾지 않고 `detectedQuad` 그대로 자른다.
+    /// - Parameter focal: 찍은 렌즈의 초점 거리(→ `CameraController.focal`). 올려 · 내려 찍은 장표를 실제 비율로 편다.
     static func makeSlide(
         from image: UIImage,
         in directory: URL,
@@ -34,7 +35,8 @@ enum SlideFactory {
         detectedQuad: Quad? = nil,
         createdAt: Date? = nil,
         enhance: Bool = false,
-        pinned: Bool = false
+        pinned: Bool = false,
+        focal: CGFloat? = nil
     ) -> (slide: Slide, legibility: CaptureLegibility)? {
         let t0 = CACurrentMediaTime()
         let normalized = image.orientationNormalized()
@@ -45,7 +47,7 @@ enum SlideFactory {
         let tDetect = CACurrentMediaTime()
 
         let corrected: UIImage
-        if let quad, let result = ImageProcessor.perspectiveCorrected(normalized, quad: quad) {
+        if let quad, let result = ImageProcessor.perspectiveCorrected(normalized, quad: quad, focal: focal) {
             corrected = result
         } else {
             corrected = normalized
@@ -67,7 +69,8 @@ enum SlideFactory {
             thumbFile: "\(id.uuidString)-thumb.jpg",
             corners: quad,
             autoDetected: quad != nil,
-            recognizedText: recognizedText
+            recognizedText: recognizedText,
+            focal: focal.map(Double.init)
         )
 
         guard
@@ -103,7 +106,7 @@ enum SlideFactory {
 
         var updated = slide
         let corrected: UIImage
-        if let quad, let result = ImageProcessor.perspectiveCorrected(original, quad: quad) {
+        if let quad, let result = ImageProcessor.perspectiveCorrected(original, quad: quad, focal: slide.focal.map { CGFloat($0) }) {
             corrected = result
             updated.corners = quad
         } else {
