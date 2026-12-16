@@ -44,35 +44,45 @@ public enum EdgeFit {
     /// 화면 밖이라 잴 수 없는 변은 빼고 평균한다(화면 가장자리까지 담은 네모가 손해 보지 않게).
     /// 장표 안을 가로지르는 엉뚱한 변은 낮게, 장표 테두리를 따라가는 변은 높게 나온다(일부가 가려도 가운데 값은 버틴다).
     public static func support(_ image: GrayImage, _ quad: Quad) -> Double {
-        let w = CGFloat(image.width), h = CGFloat(image.height)
-        let corners = [quad.topLeft, quad.topRight, quad.bottomRight, quad.bottomLeft].map { CGPoint(x: $0.x * w, y: $0.y * h) }
+        let corners = [quad.topLeft, quad.topRight, quad.bottomRight, quad.bottomLeft]
         let center = CGPoint(x: corners.map(\.x).reduce(0, +) / 4, y: corners.map(\.y).reduce(0, +) / 4)
         var total = 0.0, measured = 0
         for k in 0..<4 {
-            let a = corners[k], b = corners[(k + 1) % 4]
-            let length = hypot(b.x - a.x, b.y - a.y)
-            guard length > 1 else { return 0 }
-            var normal = CGPoint(x: -(b.y - a.y) / length, y: (b.x - a.x) / length)
-            let mid = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
-            if (mid.x - center.x) * normal.x + (mid.y - center.y) * normal.y < 0 { normal = CGPoint(x: -normal.x, y: -normal.y) }
-            var steps: [Double] = []
-            for i in 0..<16 {
-                let t = 0.1 + 0.8 * CGFloat(i) / 15
-                let p = CGPoint(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t)
-                var inside = 0.0, outside = 0.0, n = 0.0
-                for d in 2...(window + 1) {
-                    let o = CGPoint(x: p.x + normal.x * CGFloat(d), y: p.y + normal.y * CGFloat(d))
-                    let q = CGPoint(x: p.x - normal.x * CGFloat(d), y: p.y - normal.y * CGFloat(d))
-                    guard o.x >= 0, o.y >= 0, o.x <= w - 1, o.y <= h - 1, q.x >= 0, q.y >= 0, q.x <= w - 1, q.y <= h - 1 else { continue }
-                    outside += sample(image, o.x, o.y); inside += sample(image, q.x, q.y); n += 1
-                }
-                if n > 0 { steps.append(abs(outside - inside) / n) }
+            guard let step = sideSupport(image, from: corners[k], to: corners[(k + 1) % 4], inside: center) else {
+                continue   // 통째로 화면 밖인 변은 따지지 않는다
             }
-            guard !steps.isEmpty else { continue }   // 통째로 화면 밖인 변은 따지지 않는다
-            total += steps.sorted()[steps.count / 2]
+            total += step
             measured += 1
         }
         return measured >= 2 ? total / Double(measured) : 0
+    }
+
+    /// 한 변(정규화 좌표 a→b) 위 점마다 안팎 밝기 차이를 재서 가운데 값. `inside` 는 네모 안쪽의 한 점.
+    /// 화면 밖이라 잴 수 없으면 nil.
+    static func sideSupport(_ image: GrayImage, from a: CGPoint, to b: CGPoint, inside: CGPoint) -> Double? {
+        let w = CGFloat(image.width), h = CGFloat(image.height)
+        let a = CGPoint(x: a.x * w, y: a.y * h), b = CGPoint(x: b.x * w, y: b.y * h)
+        let center = CGPoint(x: inside.x * w, y: inside.y * h)
+        let length = hypot(b.x - a.x, b.y - a.y)
+        guard length > 1 else { return 0 }
+        var normal = CGPoint(x: -(b.y - a.y) / length, y: (b.x - a.x) / length)
+        let mid = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
+        if (mid.x - center.x) * normal.x + (mid.y - center.y) * normal.y < 0 { normal = CGPoint(x: -normal.x, y: -normal.y) }
+        var steps: [Double] = []
+        for i in 0..<16 {
+            let t = 0.1 + 0.8 * CGFloat(i) / 15
+            let p = CGPoint(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t)
+            var inside = 0.0, outside = 0.0, n = 0.0
+            for d in 2...(window + 1) {
+                let o = CGPoint(x: p.x + normal.x * CGFloat(d), y: p.y + normal.y * CGFloat(d))
+                let q = CGPoint(x: p.x - normal.x * CGFloat(d), y: p.y - normal.y * CGFloat(d))
+                guard o.x >= 0, o.y >= 0, o.x <= w - 1, o.y <= h - 1, q.x >= 0, q.y >= 0, q.x <= w - 1, q.y <= h - 1 else { continue }
+                outside += sample(image, o.x, o.y); inside += sample(image, q.x, q.y); n += 1
+            }
+            if n > 0 { steps.append(abs(outside - inside) / n) }
+        }
+        guard !steps.isEmpty else { return nil }
+        return steps.sorted()[steps.count / 2]
     }
 
     // MARK: - 한 변

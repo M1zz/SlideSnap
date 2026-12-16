@@ -1,0 +1,58 @@
+import XCTest
+import CoreGraphics
+@testable import SlideScanning
+
+/// 비스듬한 모니터에서 Vision 이 화면 안의 허공에 아래 변을 그어 위쪽 띠만 잡았을 때, 화면 끝까지 채우는지.
+final class CutScreenTests: XCTestCase {
+
+    private let aspect: CGFloat = 4.0 / 3
+
+    /// 512×384 회색 그림 — 어두운 바탕에 밝은 네모 하나.
+    private func picture(_ q: Quad) -> GrayImage {
+        let w = 512, h = 384
+        var pixels = [UInt8](repeating: 30, count: w * h)
+        for y in 0..<h {
+            for x in 0..<w where ScreenDetector.contains(q, CGPoint(x: (CGFloat(x) + 0.5) / CGFloat(w), y: (CGFloat(y) + 0.5) / CGFloat(h))) {
+                pixels[y * w + x] = 170
+            }
+        }
+        return GrayImage(width: w, height: h, pixels: pixels)
+    }
+
+    private func lerp(_ a: CGPoint, _ b: CGPoint, _ t: CGFloat) -> CGPoint {
+        CGPoint(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t)
+    }
+
+    func testFillsScreenBelowLooseEdge() {
+        for (pitch, yaw) in [(15.0, 25.0), (-20, -20), (0, 30)] {
+            let screen = TrueAspectTests().shotForTests(aspect: 16.0 / 9, pitch: pitch, yaw: yaw, shift: (0, 0))
+            let image = picture(screen)
+            // 화면 위쪽 60% 띠 — 아래 변은 화면 한가운데의 아무 계단도 없는 곳에 걸려 있다.
+            let band = Quad(topLeft: screen.topLeft, topRight: screen.topRight,
+                            bottomRight: lerp(screen.topRight, screen.bottomRight, 0.6),
+                            bottomLeft: lerp(screen.topLeft, screen.bottomLeft, 0.6))
+            let filled = ScreenDetector.completed(band, in: image, aspect: aspect, focal: Quad.defaultFocal)
+            XCTAssertLessThan(ScreenDetector.maxCornerDelta(filled, screen), 0.015, "pitch \(pitch) yaw \(yaw)")
+
+            // 위쪽이 잘린 띠도 위로 채운다.
+            let lower = Quad(topLeft: lerp(screen.topLeft, screen.bottomLeft, 0.45),
+                             topRight: lerp(screen.topRight, screen.bottomRight, 0.45),
+                             bottomRight: screen.bottomRight, bottomLeft: screen.bottomLeft)
+            let up = ScreenDetector.completed(lower, in: image, aspect: aspect, focal: Quad.defaultFocal)
+            XCTAssertLessThan(ScreenDetector.maxCornerDelta(up, screen), 0.015, "위로 pitch \(pitch) yaw \(yaw)")
+        }
+    }
+
+    func testKeepsFlatBoxWhoseEdgesAreReal() {
+        // 네 변이 모두 뚜렷한 납작한 네모(수납장 칸 · 띠 장표)는 그대로 둔다.
+        let flat = TrueAspectTests().shotForTests(aspect: 2.4, pitch: 10, yaw: 15, shift: (0, 0))
+        let kept = ScreenDetector.completed(flat, in: picture(flat), aspect: aspect, focal: Quad.defaultFocal)
+        XCTAssertEqual(kept, flat)
+    }
+
+    func testLeavesScreenShapedQuadAlone() {
+        let screen = TrueAspectTests().shotForTests(aspect: 16.0 / 9, pitch: 20, yaw: 20, shift: (0, 0))
+        let kept = ScreenDetector.completed(screen, in: picture(screen), aspect: aspect, focal: Quad.defaultFocal)
+        XCTAssertEqual(kept, screen)
+    }
+}

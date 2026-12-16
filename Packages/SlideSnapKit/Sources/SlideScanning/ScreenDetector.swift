@@ -47,7 +47,7 @@ public enum ScreenDetector {
         let picked = pick(rects: rects, document: document, aspect: aspect, previous: previous, anchor: anchor, focal: focal)
         guard let gray = GrayImage(source, maxEdge: 512) else { return picked }
 
-        let chosen: Quad?
+        var chosen: Quad?
         if let picked {
             // Vision 의 모서리를 장표 바탕이 끝나는 계단에 맞춰 다듬는다 — 가깝고, 테두리 증거가 늘 때만.
             if let refined = EdgeFit.fit(gray, seed: picked), maxCornerDelta(refined, picked) < refineLimit,
@@ -69,6 +69,7 @@ public enum ScreenDetector {
                 }
                 .max { EdgeFit.support(gray, $0) < EdgeFit.support(gray, $1) }
         }
+        chosen = chosen.map { completed($0, in: gray, aspect: aspect, focal: focal) }
 
         // 이어 잡기: 직전 테두리가 이번에도 테두리 위에 놓여 있으면 바꾸지 않는다.
         // 프레임마다 1등을 새로 뽑으면 비슷한 후보(선반까지 · 수납장 바닥까지) 사이를 오가며 잠기지 않는다 — 그러면 찍히지 않는다.
@@ -90,6 +91,60 @@ public enum ScreenDetector {
 
     /// 다듬은 모서리가 Vision 의 것과 이만큼 안이면 같은 것을 가리킨다고 본다.
     static let refineLimit: CGFloat = 0.05
+
+    // MARK: - 잘린 화면 채우기
+
+    /// 화면은 16:9 보다 납작하지 않다. 이보다 납작한 네모는 화면 안의 창 · 칸 경계에 변 하나가 걸린 것이다.
+    static let widestScreen: CGFloat = 1.9
+    /// 채운 네모의 실제 가로/세로가 이 안이어야 한다(4:3 ~ 16:9, 초점 거리 어림만큼 넓게).
+    static let screenAspects: ClosedRange<CGFloat> = 1.25...1.85
+    /// 변 위 안팎 밝기 차이(0~255)가 이보다 작으면 그 변은 테두리가 아니라 허공에 걸린 것이다.
+    static let looseSide: Double = 12
+
+    /// 비스듬한 모니터를 찍으면 Vision 이 화면 안의 창 경계를 아래(위) 변으로 잡아 화면 위쪽 띠만 담곤 한다.
+    /// 그런 띠는 실제 비율이 화면보다 훨씬 납작하고, 그 변은 밝기 계단 위에 놓여 있지 않다.
+    /// (수납장 칸처럼 정말 납작한 테두리는 변마다 계단이 뚜렷하다 — 건드리지 않는다.)
+    /// 그런 변만 양옆 변을 따라 밀어 보며
+    /// 화면 비율이 되는 자리 가운데 밝기 계단이 가장 뚜렷한 곳을 진짜 변으로 삼는다.
+    /// 민 변은 원래 위 · 아래 변이 만나는 소실점을 지나게 둔다 — 실제 장표에서 위 · 아래 변은 평행이다.
+    static func completed(_ q: Quad, in gray: GrayImage, aspect: CGFloat, focal: CGFloat) -> Quad {
+        guard let ratio = q.trueAspect(imageSize: CGSize(width: aspect, height: 1), focal: focal),
+              ratio > widestScreen else { return q }
+        let found = [true, false].compactMap { extended(q, downward: $0, in: gray, aspect: aspect, focal: focal) }
+        return found.max { $0.support < $1.support }?.quad ?? q
+    }
+
+    private static func extended(_ q: Quad, downward: Bool, in gray: GrayImage, aspect: CGFloat,
+                                 focal: CGFloat) -> (quad: Quad, support: Double)? {
+        // 고정 변(fa→fb)과 미는 변(ma→mb). 미는 변의 새 자리는 옆변 fa→ma, fb→mb 의 연장선 위에 있다.
+        let (fa, fb, ma, mb) = downward ? (q.topLeft, q.topRight, q.bottomLeft, q.bottomRight)
+                                        : (q.bottomLeft, q.bottomRight, q.topLeft, q.topRight)
+        guard let fixed = Line(through: fa, fb), let moving = Line(through: ma, mb),
+              let farSide = Line(through: fb, mb) else { return nil }
+        let vanishing = fixed.intersection(moving)
+        let center = CGPoint(x: (fa.x + fb.x + ma.x + mb.x) / 4, y: (fa.y + fb.y + ma.y + mb.y) / 4)
+        guard let current = EdgeFit.sideSupport(gray, from: ma, to: mb, inside: center), current < looseSide else { return nil }
+        let size = CGSize(width: aspect, height: 1)
+
+        var best: (quad: Quad, support: Double)?
+        for i in 1...120 {
+            let t = 1 + CGFloat(i) * 0.01
+            let a = CGPoint(x: fa.x + (ma.x - fa.x) * t, y: fa.y + (ma.y - fa.y) * t)
+            let edge = vanishing.flatMap { Line(through: a, $0) }
+                ?? Line(a: moving.a, b: moving.b, c: moving.a * a.x + moving.b * a.y)
+            guard let b = edge.intersection(farSide) else { continue }
+            let quad = downward ? Quad(topLeft: fa, topRight: fb, bottomRight: b, bottomLeft: a)
+                                : Quad(topLeft: a, topRight: b, bottomRight: fb, bottomLeft: fa)
+            guard let ratio = quad.trueAspect(imageSize: size, focal: focal) else { continue }
+            if ratio < screenAspects.lowerBound { break }
+            guard screenAspects.contains(ratio), isSlideShape(quad, aspect: aspect, focal: focal),
+                  let support = EdgeFit.sideSupport(gray, from: a, to: b, inside: center) else { continue }
+            if support > best?.support ?? 0 { best = (quad, support) }
+        }
+        // 뚜렷한 계단이 있어야 믿는다 — 없으면 정말 납작한 장표일 수도 있다.
+        guard let best, best.support >= minKeepSupport else { return nil }
+        return best
+    }
 
     /// 변을 맞춰 볼 출발 자리. 앞의 것일수록 믿을 만하다.
     /// - 직전 프레임의 네모: 잠깐 가려도 같은 장표를 이어 잡는다.
