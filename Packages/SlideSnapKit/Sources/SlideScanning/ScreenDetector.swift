@@ -42,25 +42,44 @@ public enum ScreenDetector {
         let picked = pick(rects: rects, document: document, aspect: aspect, previous: previous, anchor: anchor)
         guard let gray = GrayImage(source, maxEdge: 512) else { return picked }
 
-        // 흔한 경우: Vision 의 모서리를 장표 바탕이 끝나는 계단에 맞춰 조금 다듬는다.
-        if let picked, let refined = EdgeFit.fit(gray, seed: picked), maxCornerDelta(refined, picked) < refineLimit {
-            return refined
-        }
-        // 헷갈리는 경우: Vision 이 못 찾았거나(모서리가 가림 · 화면 밖) 다듬은 것과 크게 어긋난다
-        // (문서 감지가 앞사람 머리를 피해 휘어 들어감). 후보를 모아 테두리 증거가 가장 많은 것을 고른다.
-        var candidates: [Quad] = []
+        let chosen: Quad?
         if let picked {
-            candidates.append(picked)
-            if let refined = EdgeFit.fit(gray, seed: picked) { candidates.append(refined) }
+            // Vision 의 모서리를 장표 바탕이 끝나는 계단에 맞춰 다듬는다 — 가깝고, 테두리 증거가 늘 때만.
+            if let refined = EdgeFit.fit(gray, seed: picked), maxCornerDelta(refined, picked) < refineLimit,
+               EdgeFit.support(gray, refined) >= EdgeFit.support(gray, picked) {
+                chosen = refined
+            } else {
+                chosen = picked
+            }
+        } else {
+            // Vision 이 못 찾았다(모서리가 가림 · 화면 밖). 장표가 있을 법한 자리에서 네 변을 맞춘 것 가운데 증거가 가장 많은 것.
+            chosen = seeds(previous: previous, document: document, anchor: anchor, source: source)
+                .compactMap { seed -> Quad? in
+                    guard let fitted = EdgeFit.fit(gray, seed: seed.quad, outwardOnly: seed.inside),
+                          screenRatio.contains(ratio(of: fitted, aspect: aspect)),
+                          anchor.map({ contains(fitted, $0) }) ?? true else { return nil }
+                    return fitted
+                }
+                .max { EdgeFit.support(gray, $0) < EdgeFit.support(gray, $1) }
         }
-        for seed in seeds(previous: previous, document: document, anchor: anchor, source: source) {
-            guard let fitted = EdgeFit.fit(gray, seed: seed.quad, outwardOnly: seed.inside),
-                  screenRatio.contains(ratio(of: fitted, aspect: aspect)),
-                  anchor.map({ contains(fitted, $0) }) ?? true else { continue }
-            candidates.append(fitted)
+
+        // 이어 잡기: 직전 테두리가 이번에도 테두리 위에 놓여 있으면 바꾸지 않는다.
+        // 프레임마다 1등을 새로 뽑으면 비슷한 후보(선반까지 · 수납장 바닥까지) 사이를 오가며 잠기지 않는다 — 그러면 찍히지 않는다.
+        if let previous, anchor.map({ contains(previous, $0) }) ?? true {
+            let kept = EdgeFit.support(gray, previous)
+            if let chosen {
+                if kept >= keepShare * EdgeFit.support(gray, chosen) { return previous }
+            } else if kept >= minKeepSupport {
+                return previous
+            }
         }
-        return candidates.max { EdgeFit.support(gray, $0) < EdgeFit.support(gray, $1) }
+        return chosen
     }
+
+    /// 직전 테두리의 증거가 이번에 고른 것의 이만큼 이상이면 직전 것을 그대로 둔다.
+    static let keepShare: Double = 0.85
+    /// 이번에 아무것도 못 찾았을 때 직전 테두리를 이어 가려면 필요한 증거(변 위 안팎 밝기 차이, 0~255).
+    static let minKeepSupport: Double = 30
 
     /// 다듬은 모서리가 Vision 의 것과 이만큼 안이면 같은 것을 가리킨다고 본다.
     static let refineLimit: CGFloat = 0.05
@@ -114,7 +133,7 @@ public enum ScreenDetector {
                     bottomRight: CGPoint(x: r.maxX, y: 1 - r.minY), bottomLeft: CGPoint(x: r.minX, y: 1 - r.minY))
     }
 
-    private static func rectangles(in image: CIImage) -> [Quad] {
+    static func rectangles(in image: CIImage) -> [Quad] {
         let request = VNDetectRectanglesRequest()
         request.minimumAspectRatio = 0.3
         request.maximumAspectRatio = 1.0
@@ -127,7 +146,7 @@ public enum ScreenDetector {
     }
 
     /// Vision 은 왼쪽 아래 원점 → 왼쪽 위 원점으로.
-    private static func quad(from o: VNRectangleObservation) -> Quad {
+    static func quad(from o: VNRectangleObservation) -> Quad {
         func flip(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x, y: 1 - p.y) }
         return Quad(topLeft: flip(o.topLeft), topRight: flip(o.topRight),
                     bottomRight: flip(o.bottomRight), bottomLeft: flip(o.bottomLeft))
