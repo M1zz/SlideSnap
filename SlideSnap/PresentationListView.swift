@@ -1409,10 +1409,15 @@ struct PresentationListView: View {
         }
     }
 
-    private static func dateString(_ date: Date) -> String {
+    /// 목록 줄마다 그리므로 한 번 만들어 같이 쓴다(DateFormatter 는 만드는 값이 비싸다).
+    private static let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.setLocalizedDateFormatFromTemplate("yMdEHHmm")
-        return formatter.string(from: date)
+        return formatter
+    }()
+
+    private static func dateString(_ date: Date) -> String {
+        dateFormatter.string(from: date)
     }
 }
 

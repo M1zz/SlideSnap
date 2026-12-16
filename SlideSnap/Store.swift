@@ -759,12 +759,19 @@ final class Store: ObservableObject {
             let titleMatches = matches(presentation.title)
             for (index, slide) in presentation.slides.enumerated() {
                 let ocr = slide.recognizedText ?? ""
-                let spoken = presentation.transcriptText(for: slide) ?? ""
                 // 내 메모 → 태그 → 장표 글자 → 그 장표를 보여 주던 동안 한 말 순서로 찾는다.
+                // 한 말은 녹음 속 장표를 다 훑어야 나와서(장표 수만큼) 앞에서 찾았으면 꺼내지 않는다.
                 let tags = (slide.tags ?? []).joined(separator: " · ")
-                let text = [slide.memo ?? "", tags, ocr, spoken].first(where: matches) ?? (spoken.isEmpty ? ocr : spoken)
-                let textMatches = matches(text)
-                guard titleMatches || textMatches else { continue }
+                var text = [slide.memo ?? "", tags, ocr].first(where: matches)
+                if text == nil {
+                    let spoken = presentation.transcriptText(for: slide) ?? ""
+                    if matches(spoken) {
+                        text = spoken
+                    } else if titleMatches {
+                        text = spoken.isEmpty ? ocr : spoken
+                    }
+                }
+                guard let text else { continue }
                 results.append(
                     SlideSearchResult(
                         id: slide.id,

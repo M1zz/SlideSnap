@@ -42,9 +42,17 @@ enum Contact {
 
     /// 필름 가장자리에 적는 날짜. `time` 이면 시각까지.
     static func date(_ date: Date, time: Bool) -> String {
+        (time ? dateTimeFormatter : dateOnlyFormatter).string(from: date)
+    }
+
+    /// 칸마다 그리므로 한 번 만들어 같이 쓴다.
+    private static let dateTimeFormatter = formatter("yMdEHHmm")
+    private static let dateOnlyFormatter = formatter("yMdE")
+
+    private static func formatter(_ template: String) -> DateFormatter {
         let formatter = DateFormatter()
-        formatter.setLocalizedDateFormatFromTemplate(time ? "yMdEHHmm" : "yMdE")
-        return formatter.string(from: date)
+        formatter.setLocalizedDateFormatFromTemplate(template)
+        return formatter
     }
 }
 
