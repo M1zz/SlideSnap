@@ -145,7 +145,15 @@ struct SettingsView: View {
                 PaywallView(embedded: true)
             } label: {
                 LabeledContent {
-                    if purchases.isKnown { Text(purchases.tier.title) }
+                    if purchases.isKnown {
+                        // Plus 평생인 사람은 Pro 를 차액만 내고 얻는다 — Pro 기능을 누르지 않아도 여기서 보이게 한다.
+                        if purchases.tier == .plus, purchases.ownsPlusLifetime,
+                           let upgrade = purchases.product(ProProduct.id(.pro, .lifetime, ownsPlusLifetime: true)) {
+                            Text(verbatim: "Plus · Pro +\(upgrade.displayPrice)")
+                        } else {
+                            Text(purchases.tier.title)
+                        }
+                    }
                 } label: {
                     Label("장표스냅 Plus · Pro", systemImage: "sparkles")
                 }

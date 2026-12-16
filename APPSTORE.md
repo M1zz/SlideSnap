@@ -89,7 +89,7 @@ CatchSlide: Lecture Slide Scan
 
 ### 부제
 
-Capture, straighten & search
+Silent camera for class notes
 
 ### 프로모션 텍스트
 
@@ -144,7 +144,7 @@ Privacy Policy: https://m1zz.github.io/SlideSnap/en/privacy.html
 
 ### 키워드
 
-summary,seminar,revision,cram,midterm,ocr,pdf,ai,notes,whiteboard,study,exam,college,ppt,silent
+midterm,cram,finals,exam,study,keystone,projector,blackboard,whiteboard,handout,pdf,ocr,summary,ppt
 
 ### 마케팅 URL
 
@@ -234,7 +234,7 @@ CatchSlide：课堂幻灯片扫描
 
 ### 부제
 
-拍摄、矫正、全文搜索
+静音拍课件和板书，自动矫正可搜索
 
 ### 프로모션 텍스트
 
@@ -289,7 +289,7 @@ CatchSlide Plus 和 Pro 订阅均为自动续期订阅。费用从你的 Apple �
 
 ### 키워드
 
-板书,课件,摘要,讲座,讲义,静音相机,课件ppt,无声相机,投影,梯形校正,无声拍照,研讨会,透视矫正,PDF,OCR,文字识别,笔记,复习,考试,大学生,白板,录音,期末,备考,演讲,文档
+无声相机,无声拍照,相机,拍照,PPT,梯形校正,透视,讲座,讲义,研讨会,期末,备考,复习,考试,笔记,摘要,PDF,文字识别,录音,大学生
 
 ### 마케팅 URL
 
