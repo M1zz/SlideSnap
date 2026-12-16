@@ -288,8 +288,10 @@ private struct DetectionQuadShape: Shape {
         return CGPoint(x: from.x + dx / m * length, y: from.y + dy / m * length)
     }
 
+    private func map(_ p: CGPoint, in size: CGSize) -> CGPoint { Self.viewPoint(p, aspect: aspect, in: size) }
+
     /// 정규화 좌표를 aspectFill 기준의 뷰 좌표로 변환
-    private func map(_ p: CGPoint, in size: CGSize) -> CGPoint {
+    static func viewPoint(_ p: CGPoint, aspect: CGFloat, in size: CGSize) -> CGPoint {
         guard size.width > 0, size.height > 0 else { return .zero }
         let viewAspect = size.width / size.height
         var drawW = size.width, drawH = size.height, offX: CGFloat = 0, offY: CGFloat = 0
@@ -358,7 +360,9 @@ struct CameraCaptureView: View {
     @State private var captureCount = 0
     @State private var processingCount = 0
     @State private var lastThumbnail: UIImage?
-    @State private var flashOpacity: Double = 0
+    /// 방금 담은 영역 — 초록 선이 한 바퀴 그리고(`cutProgress` 0→1), 펴진 장표가 그 자리에서 떠오른다.
+    @State private var cut: CutMark?
+    @State private var cutProgress: CGFloat = 0
     @State private var showBlurHint = false
     /// 촬영이 어디서 막히는지 알려고 카메라를 열 때마다 이유별로 한 번만 남긴다.
     @State private var loggedBlurSkip = false
@@ -405,11 +409,6 @@ struct CameraCaptureView: View {
                 }
             }
 
-            Color.white
-                .opacity(flashOpacity)
-                .ignoresSafeArea()
-                .allowsHitTesting(false)
-
             VStack {
                 topBar
                 continueBanner
@@ -428,9 +427,15 @@ struct CameraCaptureView: View {
                 if Self.sideControls { sideBar }
             }
 
+            // 감지 테두리와 같은 좌표(화면 전체)에 그린다 — 초록 선이 보던 테두리 위에 정확히 겹치게.
             GeometryReader { proxy in
-                flyingShotView(in: proxy.size)
+                let origin = proxy.frame(in: .named(Self.space)).origin
+                ZStack {
+                    cutStroke
+                    flyingShotView(in: proxy.size, origin: origin)
+                }
             }
+            .ignoresSafeArea()
             .allowsHitTesting(false)
         }
         .overlay {
@@ -1018,23 +1023,79 @@ struct CameraCaptureView: View {
 
     private static let space = "capture"
 
-    /// 담은 사진이 화면 가운데에서 썸네일 자리로 줄어들며 들어간다.
+    /// 담긴 영역. 테두리를 못 찾아 통째로 담으면 화면 전체(`Quad.full`) — 그때도 '여기까지 담았다' 를 보여 준다.
+    private struct CutMark: Equatable {
+        let quad: Quad
+        let aspect: CGFloat
+        let id = UUID()
+    }
+
+    /// 초록 선이 한 바퀴 그리는 데 걸리는 시간. 그다음에 펴진 장표가 떠오른다.
+    private static let cutDuration: Double = 0.5
+
+    /// 셔터 순간: 담길 영역의 테두리를 왼쪽 위 모서리부터 초록 선으로 한 바퀴 그린다.
+    private func startCut(_ quad: Quad?) {
+        guard !reduceMotion else { return }
+        cutProgress = 0
+        cut = CutMark(quad: quad ?? .full, aspect: camera.detection.aspect)
+        withAnimation(.easeInOut(duration: Self.cutDuration)) { cutProgress = 1 }
+    }
+
     @ViewBuilder
-    private func flyingShotView(in size: CGSize) -> some View {
+    private var cutStroke: some View {
+        if let cut {
+            DetectionQuadShape(quad: cut.quad, aspect: cut.aspect, style: .polygon)
+                .trim(from: 0, to: cutProgress)
+                .stroke(Color.green, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+                .shadow(color: .green.opacity(0.8), radius: 6)
+                .transition(.opacity)
+                .id(cut.id)
+        }
+    }
+
+    /// 날려 보낼 미리보기: 셔터 순간의 모서리로 편 장표(못 잡았으면 사진 그대로). 뒤에서 부른다.
+    nonisolated private static func flattened(_ image: UIImage, quad: Quad?) -> UIImage {
+        let quick = image.downsampled(maxDimension: 600)
+        guard let quad else { return quick }
+        return ImageProcessor.perspectiveCorrected(quick, quad: quad) ?? quick
+    }
+
+    /// 펴진 장표가 오려 낸 자리(초록 테두리를 감싼 네모)에서 떠올라 썸네일 자리로 줄어들며 들어간다.
+    /// - Parameter origin: 이 층(화면 전체)이 촬영 화면 좌표계에서 놓인 자리 — 썸네일 자리를 이 층 좌표로 옮길 때 쓴다.
+    @ViewBuilder
+    private func flyingShotView(in size: CGSize, origin: CGPoint) -> some View {
         if let shot = flyingShot, shot.size.width > 0 {
-            let width = size.width - 48
-            let height = min(width * shot.size.height / shot.size.width, size.height * 0.7)
-            let start = CGRect(x: (size.width - width) / 2, y: (size.height - height) / 2, width: width, height: height)
-            let rect = flyLanded ? thumbnailFrame : start
+            let start = Self.fitted(shot.size, in: cutBounds(in: size) ?? CGRect(origin: .zero, size: size).insetBy(dx: 24, dy: size.height * 0.15))
+            let landed = thumbnailFrame.offsetBy(dx: -origin.x, dy: -origin.y)
+            let rect = flyLanded ? landed : start
             Image(uiImage: shot)
                 .resizable()
                 .scaledToFill()
                 .frame(width: rect.width, height: rect.height)
-                .clipShape(RoundedRectangle(cornerRadius: flyLanded ? 10 : 18))
+                .clipShape(RoundedRectangle(cornerRadius: flyLanded ? 10 : 6))
+                .overlay(RoundedRectangle(cornerRadius: flyLanded ? 10 : 6).stroke(Color.green, lineWidth: flyLanded ? 0 : 3))
                 .accessibilityHidden(true)
-                .shadow(color: .black.opacity(0.35), radius: flyLanded ? 2 : 16)
+                .shadow(color: .black.opacity(0.4), radius: flyLanded ? 2 : 18)
                 .position(x: rect.midX, y: rect.midY)
         }
+    }
+
+    /// 초록 테두리를 감싼 네모(이 층 좌표).
+    private func cutBounds(in size: CGSize) -> CGRect? {
+        guard let cut else { return nil }
+        let points = [cut.quad.topLeft, cut.quad.topRight, cut.quad.bottomRight, cut.quad.bottomLeft]
+            .map { DetectionQuadShape.viewPoint($0, aspect: cut.aspect, in: size) }
+        let xs = points.map(\.x), ys = points.map(\.y)
+        return CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
+            .intersection(CGRect(origin: .zero, size: size))
+    }
+
+    /// `box` 안에 `size` 비율 그대로 가장 크게 들어가는 네모(가운데).
+    private static func fitted(_ size: CGSize, in box: CGRect) -> CGRect {
+        guard size.width > 0, size.height > 0, box.width > 0, box.height > 0 else { return box }
+        let scale = min(box.width / size.width, box.height / size.height)
+        let w = size.width * scale, h = size.height * scale
+        return CGRect(x: box.midX - w / 2, y: box.midY - h / 2, width: w, height: h)
     }
 
     private func fly(_ shot: UIImage) {
@@ -1043,15 +1104,20 @@ struct CameraCaptureView: View {
             lastThumbnail = shot
             return
         }
-        flyLanded = false
-        flyingShot = shot
-        // 시작 위치에 한 번 그린 다음 날려 보낸다.
-        DispatchQueue.main.async {
-            withAnimation(.smooth(duration: 0.5)) {
-                flyLanded = true
-            } completion: {
-                lastThumbnail = shot
-                if flyingShot === shot { flyingShot = nil }
+        // 초록 선이 다 그려질 때까지 기다렸다가, 오려 낸 자리에서 펴진 장표를 띄운다.
+        let wait = cut == nil ? 0 : Self.cutDuration + 0.05
+        DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
+            flyLanded = false
+            flyingShot = shot
+            // 시작 위치에 한 번 그린 다음 날려 보낸다.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) {
+                withAnimation(.smooth(duration: 0.5)) {
+                    flyLanded = true
+                    cut = nil
+                } completion: {
+                    lastThumbnail = shot
+                    if flyingShot === shot { flyingShot = nil }
+                }
             }
         }
     }
@@ -1116,16 +1182,9 @@ struct CameraCaptureView: View {
             // 다음 장표를 찍었다 — 권하던 장표는 이미 화면에서 지나갔으니, 다시 찍으면 다른 장표가 그 자리에 들어간다.
             withAnimation(.snappy) { hqOfferSlideID = nil }
         }
-        // 눈부시지 않게 살짝 밝아졌다가 천천히 돌아온다(동작 줄이기면 번쩍임 없이).
-        if !reduceMotion {
-            withAnimation(.easeOut(duration: 0.08)) { flashOpacity = 0.35 }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
-                withAnimation(.easeOut(duration: 0.35)) { flashOpacity = 0 }
-            }
-        }
-
         // 셔터를 누른 순간 잡혀 있던 모서리로 폅니다(화면 테두리는 늦게 따라오므로 감지값 그대로).
         let quadAtCapture = camera.latestQuad
+        startCut(quadAtCapture ?? camera.detection.quad)
         // 수동 촬영은 방금 담은 화면을 자동 촬영의 기준으로 삼아 같은 장표 중복을 막는다.
         if !auto { camera.markCaptured() }
 
@@ -1163,7 +1222,7 @@ struct CameraCaptureView: View {
                     } else {
                         withAnimation(.snappy) { armedRetake = nil }
                         Task.detached(priority: .userInitiated) {
-                            let quick = image.downsampled(maxDimension: 600)
+                            let quick = Self.flattened(image, quad: quadAtCapture)
                             await MainActor.run { fly(quick) }
                         }
                     }
@@ -1178,7 +1237,7 @@ struct CameraCaptureView: View {
                 // 촬영은 핵심 행동 — 로컬 카운트만 올린다(사용 통계 스냅샷의 eventCount에 반영).
                 LeeoEngagement.shared.registerSignificantEvent()
                 Task.detached(priority: .userInitiated) {
-                    let quick = image.downsampled(maxDimension: 600)
+                    let quick = Self.flattened(image, quad: quadAtCapture)
                     await MainActor.run { fly(quick) }
                 }
 
