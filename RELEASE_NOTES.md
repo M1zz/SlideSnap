@@ -3,6 +3,176 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.51.2
+
+### 앱스토어 (한국어)
+
+올려 찍거나 내려 찍은 장표도 반듯하게 펴져요
+찍힌 자리를 초록 선으로 그려 보여 줘요
+장표가 아닌 엉뚱한 네모는 잡지 않아요
+Pro에서 장표 자리를 정해 두고 따라가며 찍어요
+
+### App Store (en, en)
+
+Slides shot from below or above lie flat
+A green outline shows what was captured
+Shapes that can't be slides are ignored
+Pro: pin the slide area to follow it
+
+### App Store (en-GB)
+
+Slides shot from below or above lie flat
+A green outline shows what was captured
+Shapes that can't be slides are ignored
+Pro: pin the slide area to follow it
+
+### App Store (zh-Hans, zh-Hans)
+
+仰拍或俯拍的幻灯片也能拉得方正
+用绿色线条标出实际拍下的范围
+不会再误抓不可能是幻灯片的形状
+Pro 可固定幻灯片区域并跟着拍摄
+
+### App Store (zh-Hant, zh-Hant)
+
+仰拍或俯拍的投影片也能拉得方正
+用綠色線條標出實際拍下的範圍
+不會再誤抓不可能是投影片的形狀
+Pro 可固定投影片區域並跟著拍攝
+
+### App Store (ja, ja)
+
+見上げて・見下ろして撮ったスライドも正しく補正
+撮れた範囲を緑の線でなぞって表示
+スライドではありえない形は拾いません
+Proでスライドの範囲を決めて追いかけて撮影
+
+### App Store (Russian, ru)
+
+Слайды, снятые снизу или сверху, ровнее
+Зелёная рамка показывает, что снято
+Формы, не похожие на слайд, игнорируются
+Pro: закрепите область слайда для съёмки
+
+### App Store (Spanish, es)
+
+Diapositivas en ángulo, ya bien rectas
+Un contorno verde muestra lo capturado
+Ignora formas que no son diapositivas
+Pro: fija la zona de la diapositiva
+
+### App Store (German, de)
+
+Folien von unten oder oben werden gerade
+Ein grüner Rahmen zeigt die Aufnahme
+Formen, die keine Folie sind, ignoriert
+Pro: Folienbereich festlegen und folgen
+
+### App Store (French, fr)
+
+Diapos prises en biais bien redressées
+Un contour vert montre la zone capturée
+Formes hors diapositive ignorées
+Pro : fixez la zone de la diapositive
+
+### App Store (Italian, it)
+
+Slide riprese dal basso, ora dritte
+Un contorno verde mostra cosa è preso
+Ignorate le forme che non sono slide
+Pro: fissa l'area della slide e seguila
+
+### App Store (pt-BR, pt-BR)
+
+Slides fotografados em ângulo, retos
+O contorno verde mostra o capturado
+Formas que não são slides são ignoradas
+Pro: fixe a área do slide e siga
+
+### App Store (Thai, th)
+
+สไลด์ที่ถ่ายจากมุมล่างหรือบนก็ตรงแล้ว
+เส้นสีเขียวแสดงส่วนที่ถ่ายได้จริง
+ไม่จับรูปทรงที่ไม่ใช่สไลด์อีกต่อไป
+Pro กำหนดบริเวณสไลด์แล้วถ่ายตามได้
+
+### App Store (Vietnamese, vi)
+
+Slide chụp từ dưới hay trên đều phẳng
+Viền xanh cho thấy đúng vùng đã chụp
+Bỏ qua các hình không thể là slide
+Pro: ghim vùng slide và chụp theo
+
+### App Store (Czech, cs)
+
+Slajdy focené zdola či shora jsou rovné
+Zelený obrys ukáže, co se zachytilo
+Tvary, které nejsou slajd, se ignorují
+Pro: určete oblast slajdu a snímejte ji
+
+### App Store (Danish, da)
+
+Slides taget fra skrå vinkler rettes ud
+En grøn kant viser, hvad der blev taget
+Former, der ikke er slides, ignoreres
+Pro: fastlås slideområdet og følg det
+
+### App Store (Greek, el)
+
+Διαφάνειες από κάτω ή από πάνω ισιώνουν
+Πράσινο περίγραμμα δείχνει τι τραβήχτηκε
+Σχήματα εκτός διαφάνειας αγνοούνται
+Pro: ορίστε την περιοχή της διαφάνειας
+
+### App Store (Finnish, fi)
+
+Vinosti kuvatut kalvot suoristuvat
+Vihreä reunus näyttää kuvatun alueen
+Muut kuin kalvon muodot ohitetaan
+Pro: kiinnitä kalvon alue ja seuraa sitä
+
+### App Store (Indonesian, id)
+
+Slide dari bawah atau atas kini lurus
+Garis hijau menunjukkan area terambil
+Bentuk yang bukan slide tidak ditangkap
+Pro: tetapkan area slide dan ikuti
+
+### App Store (Norwegian, nb)
+
+Lysbilder tatt på skrå blir rette
+En grønn kant viser hva som ble tatt
+Former som ikke er lysbilder ignoreres
+Pro: fest lysbildeområdet og følg det
+
+### App Store (Dutch, nl)
+
+Dia's van onder of boven worden recht
+Een groene rand toont wat is vastgelegd
+Vormen die geen dia zijn, genegeerd
+Pro: zet het diagebied vast en volg het
+
+### App Store (Polish, pl)
+
+Slajdy z dołu lub z góry są prostowane
+Zielony obrys pokazuje, co uchwycono
+Kształty, które nie są slajdem, pomijane
+Pro: ustal obszar slajdu i śledź go
+
+### App Store (Swedish, sv)
+
+Bilder tagna snett rätas ut
+En grön kant visar vad som fångades
+Former som inte är bilder ignoreras
+Pro: lås bildområdet och följ det
+
+### App Store (Turkish, tr)
+
+Alttan veya üstten çekilen slayt düzelir
+Yeşil çizgi çekilen alanı gösterir
+Slayt olamayacak şekiller yakalanmaz
+Pro: slayt alanını sabitleyip takip edin
+
 ## 2026.51.1
 
 ### 앱스토어 (한국어)
