@@ -17,6 +17,8 @@ public final class LiveDetection: ObservableObject {
     @Published public var isLocked = false
     /// 감지에 사용된 프레임의 가로/세로 비율 (프리뷰 오버레이 좌표 변환용)
     @Published public var aspect: CGFloat = 3.0 / 4.0
+    /// 잡힌 장표가 화면에 비해 너무 작다 — 찍어도 글자가 뭉개지므로 자동으로 찍지 않고 확대를 권한다.
+    @Published public var isTooSmall = false
     /// 사용자가 장표 자리를 정해 두었다 — 네모를 찾지 않고 그 자리를 따라간다(→ CameraController.pin).
     @Published public var isPinned = false
     /// 자리 정하기 화면에서 고를 수 있는 네모들(`CameraController.showCandidates` 가 켜져 있을 때만 채운다).
@@ -163,6 +165,9 @@ public final class CameraController: NSObject, ObservableObject {
 
     /// 감지에 사용할 축소본의 긴 변 길이(px). 작을수록 빠르고, 정규화 좌표라 정확도 손실은 적습니다.
     private let detectionMaxEdge: CGFloat = 512
+
+    /// 장표가 화면의 이만큼보다 작으면 자동으로 찍지 않는다(해상도가 모자라 글자가 뭉개진다 — 확대하면 된다).
+    public static let minSlideShare: CGFloat = 1.0 / 6
 
     /// 사용자가 정해 준 장표 자리를 따라가는 중이면 있다.
     private var tracker: ScreenTracker?
@@ -632,7 +637,8 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
     private func considerTextCapture(in frame: CIImage) {
         guard autoCaptureFlag || standFlag, !autoCapturePending, anchor == nil,
               steadyTicks >= steadyTicksForTextCapture, steadyTicks % 5 == 0,
-              ScreenDetector.slideText(in: frame) != nil else { return }
+              // 글자 묶음은 장표보다 조금 작다 — 장표가 화면 1/6 이면 글자는 그 6할쯤.
+              ScreenDetector.slideText(in: frame, minArea: Self.minSlideShare * 0.6) != nil else { return }
         maybeAutoCapture()
     }
 
@@ -652,6 +658,7 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
                 self.latestQuad = nil
                 self.detection.quad = nil
                 if self.detection.isLocked { self.detection.isLocked = false }
+                if self.detection.isTooSmall { self.detection.isTooSmall = false }
             }
             return
         }
@@ -671,6 +678,7 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
         }
         smoothedQuad = smoothed
         let locked = stableFrames >= lockFrames
+        let tooSmall = ScreenDetector.area(smoothed) < Self.minSlideShare
         if locked, !wasLocked {
             focus(at: Self.center(of: smoothed))
         }
@@ -682,9 +690,10 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
             if detection.aspect != aspect { detection.aspect = aspect }
             detection.quad = smoothed
             if detection.isLocked != locked { detection.isLocked = locked }
+            if detection.isTooSmall != tooSmall { detection.isTooSmall = tooSmall }
         }
 
-        if locked {
+        if locked, !tooSmall {
             maybeAutoCapture()
         }
     }

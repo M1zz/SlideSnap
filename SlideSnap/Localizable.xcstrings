@@ -66400,6 +66400,148 @@
           }
         }
       }
+    },
+    "장표가 너무 작아요 · 확대하거나 가까이 가 주세요" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slajd je moc malý · Přibližte nebo se přesuňte blíž"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sliden er for lille · Zoom ind, eller gå tættere på"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folie zu klein · Zoome heran oder geh näher"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η διαφάνεια είναι πολύ μικρή · Μεγεθύνετε ή πλησιάστε"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide is too small · Zoom in or move closer"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide is too small · Zoom in or move closer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La diapositiva es muy pequeña · Haz zoom o acércate"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalvo on liian pieni · Lähennä tai siirry lähemmäs"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diapositive trop petite · Zoomez ou rapprochez-vous"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide terlalu kecil · Perbesar atau mendekatlah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide troppo piccola · Ingrandisci o avvicinati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スライドが小さすぎます · ズームするか近づいてください"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lysbildet er for lite · Zoom inn eller gå nærmere"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dia is te klein · Zoom in of kom dichterbij"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slajd jest za mały · Przybliż lub podejdź bliżej"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide pequeno demais · Aproxime o zoom ou chegue mais perto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слайд слишком мелкий · Приблизьте или подойдите ближе"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilden är för liten · Zooma in eller gå närmare"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สไลด์เล็กเกินไป · ซูมเข้าหรือเข้าไปใกล้ขึ้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slayt çok küçük · Yakınlaştırın ya da yaklaşın"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide quá nhỏ · Hãy phóng to hoặc lại gần hơn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "幻灯片太小 · 请放大或走近一些"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "投影片太小 · 請放大或走近一點"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

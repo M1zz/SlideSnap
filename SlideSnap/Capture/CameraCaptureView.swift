@@ -68,7 +68,7 @@ private struct DetectionLayer: View {
     var body: some View {
         ZStack {
             if let quad = detection.quad {
-                DetectionOverlay(quad: quad, aspect: detection.aspect, locked: detection.isLocked)
+                DetectionOverlay(quad: quad, aspect: detection.aspect, locked: detection.isLocked && !detection.isTooSmall)
                     .transition(.opacity)
             }
         }
@@ -76,7 +76,7 @@ private struct DetectionLayer: View {
         .allowsHitTesting(false)
         .animation(.easeInOut(duration: 0.25), value: detection.quad == nil)
         .onChange(of: detection.isLocked) { _, locked in
-            guard locked else { return }
+            guard locked, !detection.isTooSmall else { return }
             UIImpactFeedbackGenerator(style: .soft).impactOccurred()
             // VoiceOver: 장표가 화면에 잘 잡혔음을 소리로 알린다.
             AccessibilityNotification.Announcement(autoCapture
@@ -167,6 +167,21 @@ private struct DetectionStatusLabel: View {
                 .padding(.horizontal, 16)
                 .transition(.opacity.combined(with: .scale(scale: 0.95)))
                 .accessibilityElement(children: .combine)
+            } else if detection.quad != nil, detection.isTooSmall, autoCapture {
+                // 너무 작게 잡혔다 — 찍어도 글자가 뭉개지니 자동으로 찍지 않고 확대를 권한다.
+                HStack(spacing: 6) {
+                    Image(systemName: "plus.magnifyingglass")
+                    Text("장표가 너무 작아요 · 확대하거나 가까이 가 주세요")
+                        .font(.subheadline.weight(.semibold))
+                }
+                .foregroundStyle(.black)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(Color.yellow, in: Capsule())
+                .padding(.top, 4)
+                .padding(.horizontal, 16)
+                .transition(.opacity)
+                .accessibilityElement(children: .combine)
             } else if detection.quad != nil {
                 let locked = detection.isLocked
                 let lockedText = autoCapture
@@ -189,6 +204,7 @@ private struct DetectionStatusLabel: View {
         }
         .animation(.easeInOut(duration: 0.25), value: detection.quad == nil)
         .animation(.snappy, value: needsHelp)
+        .animation(.easeInOut(duration: 0.25), value: detection.isTooSmall)
         // 잠기거나, 눌렀거나, 자동 촬영을 끄면 처음부터 다시 센다.
         .task(id: "\(detection.isLocked)-\(tapCount)-\(nudgeEnabled)") {
             needsHelp = false
@@ -259,7 +275,7 @@ private struct ShutterRing: View {
 
     var body: some View {
         Circle()
-            .stroke(retakeArmed ? Color.orange : detection.isLocked ? Color.green : .white, lineWidth: 4)
+            .stroke(retakeArmed ? Color.orange : detection.isLocked && !detection.isTooSmall ? Color.green : .white, lineWidth: 4)
             .frame(width: 76, height: 76)
             .animation(.easeOut(duration: 0.15), value: detection.isLocked)
     }
