@@ -13,12 +13,13 @@ public enum ImageProcessor {
     /// 사진에서 장표 화면을 자동 감지합니다(→ ScreenDetector).
     /// 반환되는 Quad는 왼쪽 위 원점, 0...1 정규화 좌표입니다.
     /// - Parameter hint: 촬영 화면에서 잡아 두었던 모서리. 있으면 같은 화면을 고른다(사용자가 초록으로 본 그 네모).
-    public static func detectSlideQuad(in image: UIImage, hint: Quad? = nil) -> Quad? {
+    /// - Parameter focal: 찍은 렌즈의 초점 거리(→ `CameraController.focal`). 모르면 아이폰 기본 렌즈 값.
+    public static func detectSlideQuad(in image: UIImage, hint: Quad? = nil, focal: CGFloat? = nil) -> Quad? {
         // 12MP 원본에 감지를 돌리면 매우 느리므로 긴 변 1024px로 줄여서 감지합니다.
         // 정규화 좌표(0...1)라 축소해도 결과 좌표는 그대로입니다.
         let working = image.downsampled(maxDimension: 1024)
         guard let cgImage = working.cgImage else { return nil }
-        return ScreenDetector.detect(in: CIImage(cgImage: cgImage), previous: hint)
+        return ScreenDetector.detect(in: CIImage(cgImage: cgImage), previous: hint, focal: focal ?? Quad.defaultFocal)
     }
 
     /// 글자 인식에 쓸 언어 — 기기에 설정한 언어(우선순위 순)를 먼저, 그다음 영어·한국어.

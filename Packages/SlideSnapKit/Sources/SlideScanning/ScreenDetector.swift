@@ -11,6 +11,7 @@ import CoreImage
 /// 2) 장표처럼 가로로 긴 네모만 후보로 둔다(수납장은 거의 정사각형이다).
 /// 3) 문서 감지(VNDetectDocumentSegmentationRequest)가 가리키는 곳을 감싸는 가장 작은 후보를 고른다.
 /// 4) 직전에 고른 네모가 아직 후보에 있으면 그것을 이어 간다(테두리가 이리저리 뛰지 않게).
+/// 어느 단계든 실제 직사각형을 찍어서는 나올 수 없는 모양(→ `Quad.isRectangleView`)은 장표로 보지 않는다.
 public enum ScreenDetector {
 
     /// 이미지에서 장표 화면을 찾는다. 결과는 왼쪽 위 원점, 0...1 정규화 좌표.
@@ -18,7 +19,9 @@ public enum ScreenDetector {
     ///   - image: 바로 선(.up) 이미지. 긴 변 500~1000px 정도로 줄여서 넘긴다.
     ///   - previous: 직전에 고른 모서리(같은 좌표계). 있으면 그 자리를 이어 간다.
     ///   - anchor: 사용자가 '이 장표' 라고 누른 점(정규화). 있으면 그 점을 담은 화면만 고른다.
-    public static func detect(in image: CIImage, previous: Quad? = nil, anchor: CGPoint? = nil) -> Quad? {
+    ///   - focal: 렌즈의 초점 거리(사진 긴 변 = 1, 확대 포함) — 장표가 될 수 있는 모양인지 가릴 때 쓴다.
+    public static func detect(in image: CIImage, previous: Quad? = nil, anchor: CGPoint? = nil,
+                              focal: CGFloat = Quad.defaultFocal) -> Quad? {
         let extent = image.extent
         guard extent.width > 0, extent.height > 0 else { return nil }
         let aspect = extent.width / extent.height
@@ -38,14 +41,17 @@ public enum ScreenDetector {
             .filter { $0.confidence >= 0.5 }
             .max { $0.confidence < $1.confidence }
             .map(quad(from:))
+            .flatMap { isSlideShape($0, aspect: aspect, focal: focal) ? $0 : nil }
+        let previous = previous.flatMap { isSlideShape($0, aspect: aspect, focal: focal) ? $0 : nil }
 
-        let picked = pick(rects: rects, document: document, aspect: aspect, previous: previous, anchor: anchor)
+        let picked = pick(rects: rects, document: document, aspect: aspect, previous: previous, anchor: anchor, focal: focal)
         guard let gray = GrayImage(source, maxEdge: 512) else { return picked }
 
         let chosen: Quad?
         if let picked {
             // Vision 의 모서리를 장표 바탕이 끝나는 계단에 맞춰 다듬는다 — 가깝고, 테두리 증거가 늘 때만.
             if let refined = EdgeFit.fit(gray, seed: picked), maxCornerDelta(refined, picked) < refineLimit,
+               isSlideShape(refined, aspect: aspect, focal: focal),
                EdgeFit.support(gray, refined) >= EdgeFit.support(gray, picked) {
                 chosen = refined
             } else {
@@ -57,6 +63,7 @@ public enum ScreenDetector {
                 .compactMap { seed -> Quad? in
                     guard let fitted = EdgeFit.fit(gray, seed: seed.quad, outwardOnly: seed.inside),
                           screenRatio.contains(ratio(of: fitted, aspect: aspect)),
+                          isSlideShape(fitted, aspect: aspect, focal: focal),
                           anchor.map({ contains(fitted, $0) }) ?? true else { return nil }
                     return fitted
                 }
@@ -169,14 +176,17 @@ public enum ScreenDetector {
     ///   - previous: 직전에 고른 네모
     ///   - anchor: 사용자가 누른 점. 그 점을 담은 후보만 놓고 고른다 — 담은 것이 없으면 nil
     ///     (누른 곳과 다른 데에 테두리가 잡히면 더 헷갈린다. 노출이 화면에 맞춰지면 곧 잡힌다).
-    public static func pick(rects: [Quad], document: Quad?, aspect: CGFloat, previous: Quad? = nil, anchor: CGPoint? = nil) -> Quad? {
+    ///   - focal: 렌즈의 초점 거리 — 실제 직사각형을 찍어 나올 수 없는 모양은 후보에서 뺀다.
+    public static func pick(rects: [Quad], document: Quad?, aspect: CGFloat, previous: Quad? = nil, anchor: CGPoint? = nil,
+                            focal: CGFloat = Quad.defaultFocal) -> Quad? {
         if let anchor {
             let hit = rects.filter { contains($0, anchor) }
             let documentHit = document.flatMap { contains($0, anchor) ? $0 : nil }
             guard !hit.isEmpty || documentHit != nil else { return nil }
-            return pick(rects: hit, document: documentHit, aspect: aspect, previous: previous)
+            return pick(rects: hit, document: documentHit, aspect: aspect, previous: previous, focal: focal)
         }
-        let candidates = rects.filter { area($0) >= 0.01 && isConvex($0) }
+        let candidates = rects.filter { area($0) >= 0.01 && isSlideShape($0, aspect: aspect, focal: focal) }
+        let document = document.flatMap { isSlideShape($0, aspect: aspect, focal: focal) ? $0 : nil }
         let screens = candidates.filter { screenRatio.contains(ratio(of: $0, aspect: aspect)) }
 
         // 화면처럼 생긴 네모가 하나도 없으면 예전처럼 가장 큰 네모(종이 문서 · 세로 화면 등).
@@ -217,6 +227,15 @@ public enum ScreenDetector {
     }
 
     // MARK: - 기하
+
+    /// 장표가 될 수 있는 모양인가 — 볼록하고, 실제 직사각형을 어느 방향에서 찍으면 이렇게 보일 수 있다.
+    /// 작은 네모일수록 모서리 몇 픽셀의 흔들림이 각도를 크게 흔드니, 크기에 맞춰 봐주는 각도를 넓힌다.
+    public static func isSlideShape(_ q: Quad, aspect: CGFloat, focal: CGFloat = Quad.defaultFocal) -> Bool {
+        guard isConvex(q) else { return false }
+        let smallness = max(1, (1.0 / 6 / Double(max(area(q), 0.01))).squareRoot())
+        let tolerance = min(15, Quad.rectangleTolerance * smallness)
+        return q.isRectangleView(imageSize: CGSize(width: aspect, height: 1), focal: focal, tolerance: tolerance)
+    }
 
     /// 비스듬히 찍힌 네모의 가로 : 세로(마주 보는 변 길이의 평균으로).
     public static func ratio(of q: Quad, aspect: CGFloat) -> CGFloat {

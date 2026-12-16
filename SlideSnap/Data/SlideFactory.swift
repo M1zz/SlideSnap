@@ -41,7 +41,7 @@ enum SlideFactory {
         let t0 = CACurrentMediaTime()
         let normalized = image.orientationNormalized()
 
-        let stillQuad = pinned ? nil : ImageProcessor.detectSlideQuad(in: normalized, hint: validQuad(detectedQuad))
+        let stillQuad = pinned ? nil : ImageProcessor.detectSlideQuad(in: normalized, hint: validQuad(detectedQuad), focal: focal)
         let quad = stillQuad ?? validQuad(detectedQuad)
         let usedLiveQuad = stillQuad == nil && quad != nil
         let tDetect = CACurrentMediaTime()

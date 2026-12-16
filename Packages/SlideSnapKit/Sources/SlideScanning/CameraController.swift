@@ -57,14 +57,21 @@ public final class CameraController: NSObject, ObservableObject {
     /// 현재 줌 배율 (1.0 = 확대 없음)
     @Published public var zoomFactor: CGFloat = 1.0
 
-    /// 렌즈가 사진 긴 변으로 보는 각도(도). 카메라를 붙일 때 정해진다.
-    private var fieldOfView: CGFloat = 0
+    /// 1배일 때 렌즈의 초점 거리(사진 긴 변 = 1). 카메라를 붙일 때 정해진다. 메인 스레드.
+    private var lensFocal = Quad.defaultFocal
+    /// 같은 값의 sessionQueue 사본(줌을 바꿀 때 감지 쪽에 넘긴다).
+    private var sessionLensFocal = Quad.defaultFocal
+    /// 감지 프레임의 초점 거리(확대 포함). videoQueue 에서만 쓴다 — 장표가 될 수 있는 모양인지 가릴 때(→ `ScreenDetector`).
+    private var frameFocal = Quad.defaultFocal
 
     /// 지금 찍으면 사진의 초점 거리(사진 긴 변 = 1, 확대 포함) — 올려 · 내려 찍은 장표를 실제 비율로 펼 때 쓴다(→ `Quad.trueAspect`).
     /// 메인 스레드에서 읽는다.
-    public var focal: CGFloat {
-        guard fieldOfView > 1, fieldOfView < 179 else { return Quad.defaultFocal * zoomFactor }
-        return 0.5 / tan(fieldOfView * .pi / 360) * zoomFactor
+    public var focal: CGFloat { lensFocal * zoomFactor }
+
+    /// 렌즈가 사진 긴 변으로 보는 각도(도)로 초점 거리를 낸다.
+    private static func focal(fieldOfView: Float) -> CGFloat {
+        guard fieldOfView > 1, fieldOfView < 179 else { return Quad.defaultFocal }
+        return 0.5 / tan(CGFloat(fieldOfView) * .pi / 360)
     }
     /// 허용되는 최대 줌 배율
     @Published public var maxZoomFactor: CGFloat = 1.0
@@ -273,9 +280,11 @@ public final class CameraController: NSObject, ObservableObject {
                     // 손떨림·과확대를 막기 위해 8배로 상한을 둡니다.
                     let maxZ = min(device.maxAvailableVideoZoomFactor, 8.0)
                     let currentZoom = device.videoZoomFactor
-                    let fieldOfView = CGFloat(device.activeFormat.videoFieldOfView)
+                    let lens = Self.focal(fieldOfView: device.activeFormat.videoFieldOfView)
+                    self.sessionLensFocal = lens
+                    self.videoQueue.async { self.frameFocal = lens * currentZoom }
                     DispatchQueue.main.async {
-                        self.fieldOfView = fieldOfView
+                        self.lensFocal = lens
                         self.rebuildRotationCoordinator()
                         self.maxZoomFactor = maxZ
                         self.zoomFactor = currentZoom
@@ -490,6 +499,8 @@ public final class CameraController: NSObject, ObservableObject {
             } catch {
                 return
             }
+            let focal = self.sessionLensFocal * clamped
+            self.videoQueue.async { self.frameFocal = focal }
             DispatchQueue.main.async { self.zoomFactor = clamped }
         }
     }
@@ -639,7 +650,7 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
 
         // 가장 큰 네모가 아니라 '장표 화면'을 고른다(수납장 · 벽 칸을 잡지 않게, → ScreenDetector).
         // 직전에 잡은 네모를 넘겨 같은 화면을 이어 잡게 한다 — 테두리가 번갈아 뛰면 잠기지 않아 자동 촬영이 안 된다.
-        let quad = ScreenDetector.detect(in: frame, previous: smoothedQuad, anchor: anchor)
+        let quad = ScreenDetector.detect(in: frame, previous: smoothedQuad, anchor: anchor, focal: frameFocal)
         publish(quad, aspect: aspect)
         if quad == nil { considerTextCapture(in: frame) }
     }
@@ -793,7 +804,8 @@ extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate {
     private func publishCandidates(in frame: CIImage) {
         var found: [Quad] = []
         for q in [smoothedQuad].compactMap({ $0 }) + ScreenDetector.rectangles(in: frame)
-        where ScreenDetector.area(q) > 0.02 && ScreenDetector.isConvex(q)
+        where ScreenDetector.area(q) > 0.02
+            && ScreenDetector.isSlideShape(q, aspect: frame.extent.width / max(frame.extent.height, 1), focal: frameFocal)
             && !found.contains(where: { ScreenDetector.maxCornerDelta($0, q) < 0.03 }) {
             found.append(q)
         }

@@ -1099,7 +1099,7 @@ struct CameraCaptureView: View {
     /// 정해 둔 자리면 그대로, 아니면 사진에서 다시 찾고(실시간 테두리를 힌트로) 못 찾으면 실시간 테두리.
     nonisolated private static func cutout(_ image: UIImage, liveQuad: Quad?, pinned: Bool, focal: CGFloat) async -> (Quad?, UIImage) {
         await Task.detached(priority: .userInitiated) {
-            let quad = pinned ? liveQuad : ImageProcessor.detectSlideQuad(in: image, hint: liveQuad) ?? liveQuad
+            let quad = pinned ? liveQuad : ImageProcessor.detectSlideQuad(in: image, hint: liveQuad, focal: focal) ?? liveQuad
             let quick = image.downsampled(maxDimension: 600)
             guard let quad else { return (nil, quick) }
             return (quad, ImageProcessor.perspectiveCorrected(quick, quad: quad, focal: focal) ?? quick)
