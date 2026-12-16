@@ -222,6 +222,22 @@ private struct TapMark: View {
     }
 }
 
+/// 촬영 화면 위쪽 막대의 동그란 아이콘 단추. 글자를 빼서 단추가 몇 개든, 어느 언어든 한 줄에 들어간다
+/// (이름은 각 단추의 손쉬운 사용 이름으로 읽힌다).
+private struct TopBarIcon: View {
+    static let size: CGFloat = 44
+    let systemName: String
+    let tint: Color
+
+    var body: some View {
+        Image(systemName: systemName)
+            .font(.system(size: 18, weight: .semibold))
+            .foregroundStyle(tint)
+            .frame(width: Self.size, height: Self.size)
+            .background(.black.opacity(0.4), in: Circle())
+    }
+}
+
 /// 장표 자리를 정하는 단추. 정해 둔 동안은 핀이 초록이다.
 private struct PinButton: View {
     @ObservedObject var detection: LiveDetection
@@ -229,16 +245,9 @@ private struct PinButton: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 5) {
-                Image(systemName: detection.isPinned ? "pin.fill" : "viewfinder")
-                Text("장표 자리")
-                    .font(.subheadline.weight(.semibold))
-            }
-            .foregroundStyle(detection.isPinned ? Color.green : .white)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .background(.black.opacity(0.4), in: Capsule())
+            TopBarIcon(systemName: detection.isPinned ? "pin.fill" : "viewfinder", tint: detection.isPinned ? .green : .white)
         }
+        .accessibilityLabel("장표 자리")
         .accessibilityValue(detection.isPinned ? Text("정해 둠") : Text(""))
     }
 }
@@ -713,6 +722,8 @@ struct CameraCaptureView: View {
             } label: {
                 (retake == nil ? Text("완료") : Text("취소"))
                     .font(.headline)
+                    .lineLimit(1)
+                    .fixedSize()
                     .foregroundStyle(.white)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
@@ -730,15 +741,8 @@ struct CameraCaptureView: View {
             Button {
                 camera.autoCaptureEnabled.toggle()
             } label: {
-                HStack(spacing: 5) {
-                    Image(systemName: camera.autoCaptureEnabled ? "bolt.fill" : "bolt.slash")
-                    Text("자동")
-                        .font(.subheadline.weight(.semibold))
-                }
-                .foregroundStyle(camera.autoCaptureEnabled ? Color.green : .white)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(.black.opacity(0.4), in: Capsule())
+                TopBarIcon(systemName: camera.autoCaptureEnabled ? "bolt.fill" : "bolt.slash",
+                           tint: camera.autoCaptureEnabled ? .green : .white)
             }
             .accessibilityLabel("자동 촬영")
             .accessibilityValue(camera.autoCaptureEnabled ? Text("켬") : Text("끔"))
@@ -754,15 +758,7 @@ struct CameraCaptureView: View {
             soundHQ.toggle()
             if soundHQ { withAnimation(.snappy) { hqOfferSlideID = nil } }
         } label: {
-            HStack(spacing: 5) {
-                Image(systemName: soundHQ ? "speaker.wave.2.fill" : "speaker.slash")
-                Text("고화질")
-                    .font(.body.weight(.semibold))
-            }
-            .foregroundStyle(soundHQ ? Color.yellow : .white)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .background(.black.opacity(0.4), in: Capsule())
+            TopBarIcon(systemName: soundHQ ? "speaker.wave.2.fill" : "speaker.slash", tint: soundHQ ? .yellow : .white)
         }
         .accessibilityLabel("고화질 촬영 (셔터 소리 남)")
         .accessibilityValue(soundHQ ? Text("켬") : Text("끔"))
@@ -837,23 +833,24 @@ struct CameraCaptureView: View {
     /// 녹음 켜기/끄기. 녹음 중이면 빨간 점과 경과 시간을 보여 준다.
     private var recordButton: some View {
         Button(action: toggleRecording) {
-            HStack(spacing: 5) {
-                if recorder.isRecording {
+            if recorder.isRecording {
+                // 녹음 중에는 흐른 시간을 보인다(한 줄로).
+                HStack(spacing: 5) {
                     Circle()
-                        .fill(.red)
+                        .fill(.white)
                         .frame(width: 8, height: 8)
                     Text(recorder.elapsed.clockText)
                         .font(.body.weight(.semibold).monospacedDigit())
-                } else {
-                    Image(systemName: ProFeature.recording.icon(recordingOn ? "mic.fill" : "mic.slash"))
-                    Text("녹음")
-                        .font(.body.weight(.semibold))
+                        .lineLimit(1)
+                        .fixedSize()
                 }
+                .foregroundStyle(.white)
+                .padding(.horizontal, 14)
+                .frame(height: TopBarIcon.size)
+                .background(recordBackground, in: Capsule())
+            } else {
+                TopBarIcon(systemName: ProFeature.recording.icon(recordingOn ? "mic.fill" : "mic.slash"), tint: recordTint)
             }
-            .foregroundStyle(recordTint)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .background(recordBackground, in: Capsule())
         }
         .accessibilityLabel(recorder.isRecording ? Text("녹음 중지") : Text("녹음 시작"))
         .accessibilityValue(recorder.isRecording ? recorder.elapsed.clockText : "")
