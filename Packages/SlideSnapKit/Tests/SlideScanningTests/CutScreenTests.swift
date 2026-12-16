@@ -56,3 +56,31 @@ final class CutScreenTests: XCTestCase {
         XCTAssertEqual(kept, screen)
     }
 }
+
+/// 수납장 칸 안의 TV — 두 테두리가 모두 글자 영역을 감싸면 안쪽(TV)을 고른다.
+final class NestedFrameTests: XCTestCase {
+    private let aspect: CGFloat = 4.0 / 3
+    private let tv = Quad.q((0.160, 0.337), (0.549, 0.296), (0.549, 0.648), (0.161, 0.660))
+    private let cabinet = Quad.q((0.135, 0.338), (0.557, 0.282), (0.560, 0.698), (0.135, 0.701))
+    private let text = Quad.q((0.174, 0.359), (0.521, 0.391), (0.521, 0.602), (0.181, 0.617))
+
+    private func inner(_ a: Quad, _ b: Quad, _ document: Quad) -> Quad? {
+        ScreenDetector.inner(a, b, around: document, aspect: aspect, focal: Quad.defaultFocal)
+    }
+
+    func testPrefersScreenInsideCabinet() {
+        XCTAssertEqual(inner(cabinet, tv, text), tv)
+        XCTAssertEqual(inner(tv, cabinet, text), tv)
+        // 수납장 칸의 모서리 하나가 비뚤게 잡혀도(사진에서 실제로 나온 모양)
+        let skewed = Quad.q((0.13, 0.40), (0.56, 0.27), (0.57, 0.70), (0.13, 0.70))
+        XCTAssertEqual(inner(tv, skewed, text), tv)
+    }
+
+    func testNoOpinionUnlessBothWrapTheText() {
+        // 글자 영역을 다 감싸지 못한 안쪽 네모(글자 칸 하나)는 화면이 아니다.
+        let card = Quad.q((0.20, 0.40), (0.35, 0.39), (0.35, 0.50), (0.20, 0.51))
+        XCTAssertNil(inner(cabinet, card, text))
+        // 거의 같은 두 테두리는 고르지 않는다(평소의 이어 잡기에 맡긴다).
+        XCTAssertNil(inner(tv, tv, text))
+    }
+}

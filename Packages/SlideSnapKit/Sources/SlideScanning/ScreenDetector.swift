@@ -7,7 +7,8 @@ import CoreImage
 /// 네모 감지(VNDetectRectanglesRequest)만으로 '가장 큰 네모'를 고르면 강의실에서 자주 틀린다.
 /// TV 를 둘러싼 수납장 · 벽 칸이 화면보다 크고, 크기가 비슷한 테두리 두 개가 번갈아 1등이 되어
 /// 테두리가 잠기지 않으니(자동 촬영이 안 된다), 잠기더라도 가구를 찍는다. 그래서
-/// 1) 그림자를 밝힌 사본에서도 네모를 찾는다 — 어두운 장표를 띄운 검은 TV 는 원본에서 테두리가 안 잡힌다.
+/// 1) 그림자를 밝힌 사본 · 색을 키운 사본에서도 네모를 찾는다 — 어두운 장표를 띄운 검은 TV 는 원본에서 테두리가 안 잡히고,
+///    어두운 수납장에 들어앉은 TV 는 밝기로는 수납장과 구분되지 않는다(색으로만 갈린다).
 /// 2) 장표처럼 가로로 긴 네모만 후보로 둔다(수납장은 거의 정사각형이다).
 /// 3) 문서 감지(VNDetectDocumentSegmentationRequest)가 가리키는 곳을 감싸는 가장 작은 후보를 고른다.
 /// 4) 직전에 고른 네모가 아직 후보에 있으면 그것을 이어 간다(테두리가 이리저리 뛰지 않게).
@@ -30,10 +31,13 @@ public enum ScreenDetector {
         let source = image.transformed(by: CGAffineTransform(translationX: -extent.minX, y: -extent.minY))
         // 그림자를 밝힌 사본: 어두운 화면과 검은 테두리 사이의 경계가 살아난다.
         let brightened = source.applyingFilter("CIGammaAdjust", parameters: ["inputPower": 0.5])
+        // 색을 키운 사본: 수납장 · 벽에 들어앉은 TV 는 테두리가 주변과 밝기는 같고 색(검푸름 · 나무색)만 다르다.
+        let saturated = source.applyingFilter("CIColorControls", parameters: ["inputSaturation": 4])
 
         var rects: [Quad] = []
         rects += rectangles(in: source)
         rects += rectangles(in: brightened)
+        rects += rectangles(in: saturated)
 
         let documentRequest = VNDetectDocumentSegmentationRequest()
         try? VNImageRequestHandler(ciImage: source, options: [:]).perform([documentRequest])
@@ -74,6 +78,10 @@ public enum ScreenDetector {
         // 이어 잡기: 직전 테두리가 이번에도 테두리 위에 놓여 있으면 바꾸지 않는다.
         // 프레임마다 1등을 새로 뽑으면 비슷한 후보(선반까지 · 수납장 바닥까지) 사이를 오가며 잠기지 않는다 — 그러면 찍히지 않는다.
         if let previous, anchor.map({ contains(previous, $0) }) ?? true {
+            // 둘이 글자 영역을 함께 감싼 겹친 테두리(수납장 칸 안의 TV)면 테두리의 뚜렷함과 상관없이 안쪽 것.
+            if let chosen, let document, let inner = inner(previous, chosen, around: document, aspect: aspect, focal: focal) {
+                return inner
+            }
             let kept = EdgeFit.support(gray, previous)
             if let chosen {
                 if kept >= keepShare * EdgeFit.support(gray, chosen) { return previous }
@@ -83,6 +91,24 @@ public enum ScreenDetector {
         }
         return chosen
     }
+
+    /// 화면은 글자를 감싼 가장 안쪽 테두리다 — 수납장 칸 · 벽 칸 · 모니터 베젤은 그 바깥에 있다.
+    /// 두 네모가 모두 글자 영역을 감싸고 하나가 다른 하나 안에 들면 안쪽 것, 아니면 nil.
+    /// (수납장 칸은 TV 테두리보다 뚜렷하기 쉬워 테두리 증거로는 TV 를 고를 수 없다.)
+    /// 화면보다 납작한 안쪽 것(화면 위쪽 띠 — `completed` 가 채운 것의 원래 모양)은 고르지 않는다.
+    static func inner(_ a: Quad, _ b: Quad, around document: Quad, aspect: CGFloat, focal: CGFloat) -> Quad? {
+        guard coverage(of: document, by: a) >= containThreshold, coverage(of: document, by: b) >= containThreshold else { return nil }
+        // 한쪽만 다른 쪽 안에 들어야 한다 — 거의 같은 두 테두리는 서로 감싸니 평소의 이어 잡기에 맡긴다.
+        let bInA = coverage(of: b, by: a) >= nestThreshold, aInB = coverage(of: a, by: b) >= nestThreshold
+        guard bInA != aInB else { return nil }
+        let inside = bInA ? b : a
+        guard let ratio = inside.trueAspect(imageSize: CGSize(width: aspect, height: 1), focal: focal),
+              ratio <= widestScreen else { return nil }
+        return inside
+    }
+
+    /// 이만큼 이상 안에 들면 겹친 테두리로 본다 — 바깥 테두리의 모서리 하나가 몇 픽셀 비뚤게 잡혀도.
+    static let nestThreshold: CGFloat = 0.9
 
     /// 직전 테두리의 증거가 이번에 고른 것의 이만큼 이상이면 직전 것을 그대로 둔다.
     static let keepShare: Double = 0.85
