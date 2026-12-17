@@ -283,6 +283,8 @@ struct SettingsView: View {
             NavigationLink { RoadmapScreen() } label: {
                 Label(LeeoRoadmapText.entry, systemImage: "calendar")
             }
+            // 함께 쓰는 앱 - 같은 사람이 만든 다른 앱 (LeeoKit)
+            LeeoFamilySettingsRow<SlideSnapSpec>()
         } footer: {
             Text("\(String(localized: "버전")) \(Self.versionText)")
                 .frame(maxWidth: .infinity)
