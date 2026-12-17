@@ -279,6 +279,8 @@ struct SettingsView: View {
             NavigationLink { LeeoShortcutsView(appName: SlideSnapSpec.displayName) } label: {
                 Label(LeeoShortcutsText.entry, systemImage: "square.2.layers.3d")
             }
+            // 베타 테스터 되기 — 조건이 맞는 사람에게만 보인다 (LeeoKit)
+            LeeoBetaRow<SlideSnapSpec>()
             // 앞으로 만들 기능 — 원본은 SlideSnapRoadmap.swift
             NavigationLink { RoadmapScreen() } label: {
                 Label(LeeoRoadmapText.entry, systemImage: "calendar")

@@ -31,6 +31,11 @@ enum SlideSnapSpec: LeeoAppSpec {
         marketingURL: URL(string: "https://m1zz.github.io/SlideSnap/")!
     )
 
+    /// 베타 테스터 모집 — 의견을 보냈거나 10번 넘게 연 사람에게만 제안 창(한 번)과 설정의 줄이 보인다.
+    /// 링크는 App Store Connect > TestFlight > 외부 그룹 "테스터" 의 공개 링크(최대 20명)다.
+    static let beta: LeeoBetaConfig? = LeeoBetaConfig(
+        testFlightURL: URL(string: "https://testflight.apple.com/join/F9H97tN2")!)
+
     /// 페이월 퍼널(노출 · 게이트 · 구매 시도 · 완료 · 복원)을 FeedbackHub 사용 통계로 보낸다.
     /// 이것이 없으면 LeeoKit 의 기본 기록처가 아무 데도 보내지 않는 것(`LeeoNoopAnalytics`)이라,
     /// 페이월이 `paywallShown` 을 부르고 있어도 허브에는 한 건도 오지 않았다. 사용 통계(`LeeoUsageReporter`)와
