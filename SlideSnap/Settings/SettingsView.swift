@@ -195,7 +195,7 @@ struct SettingsView: View {
                 .disabled(purchases.isWorking)
             }
         } header: {
-            Text("요금제와 응원")
+            Text(LeeoTipText.planSection)
         } footer: {
             if purchases.isGrandfathered {
                 Text("유료 앱일 때 장표스냅을 사 주셔서 Pro를 평생 그대로 써요. 고맙습니다.")
