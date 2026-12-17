@@ -139,7 +139,8 @@
   },
   "closing": {
     "headline": "다음 강의부터\n장표는 반듯하게",
-    "cta": "App Store에서 받기"
+    "cta": "App Store에서 받기",
+    "story": ["만든 과정 읽기 (영어)", "https://m1zz.github.io/notes/catchslide-finding-the-slide/"]
   },
   "ui": {
     "skip": "본문으로 건너뛰기",

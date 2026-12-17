@@ -139,7 +139,8 @@
   },
   "closing": {
     "headline": "Straight slides,\nstarting next lecture",
-    "cta": "Get it on the App Store"
+    "cta": "Get it on the App Store",
+    "story": ["Read how it was made", "https://m1zz.github.io/notes/catchslide-finding-the-slide/"]
   },
   "ui": {
     "skip": "Skip to content",
