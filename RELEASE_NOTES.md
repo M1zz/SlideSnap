@@ -3,6 +3,152 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.51.3
+
+### 앱스토어 (한국어)
+
+비스듬히 놓인 모니터도 화면 전체를 담아요
+수납장에 들어간 TV도 TV만 정확히 잡아요
+설정에서 만든이의 다른 앱을 둘러볼 수 있어요
+
+### App Store (en, en)
+
+Angled monitors are now captured in full
+TVs set into cabinets are framed exactly
+More apps by the developer in Settings
+
+### App Store (en-GB)
+
+Angled monitors are now captured in full
+TVs set into cabinets are framed exactly
+More apps by the developer in Settings
+
+### App Store (zh-Hans, zh-Hans)
+
+斜放的显示器也能完整拍下整个屏幕
+嵌在柜子里的电视也能准确框住
+可在设置中查看开发者的其他应用
+
+### App Store (zh-Hant, zh-Hant)
+
+斜放的螢幕也能完整拍下整個畫面
+嵌在櫃子裡的電視也能準確框住
+可在設定中查看開發者的其他 App
+
+### App Store (ja, ja)
+
+斜めに置かれたモニターも画面全体を撮影
+棚に収まったテレビも正確に囲みます
+設定から開発者のほかのアプリを見られます
+
+### App Store (Russian, ru)
+
+Монитор под углом снимается целиком
+ТВ в нише шкафа выделяется точно
+Другие приложения автора — в настройках
+
+### App Store (Spanish, es)
+
+Monitores en ángulo, capturados enteros
+TV dentro de muebles, bien encuadradas
+Otras apps del desarrollador en Ajustes
+
+### App Store (German, de)
+
+Schräge Monitore werden ganz erfasst
+TVs im Schrank werden genau erkannt
+Weitere Apps des Entwicklers im Menü
+
+### App Store (French, fr)
+
+Écrans inclinés capturés en entier
+TV encastrées cadrées avec précision
+Autres apps du développeur en réglages
+
+### App Store (Italian, it)
+
+Monitor inclinati ripresi per intero
+TV nei mobili inquadrate con precisione
+Altre app dell'autore nelle Impostazioni
+
+### App Store (pt-BR, pt-BR)
+
+Monitores inclinados capturados inteiros
+TVs embutidas em móveis bem enquadradas
+Veja outros apps do criador em Ajustes
+
+### App Store (Thai, th)
+
+จอที่วางเอียงก็ถ่ายได้เต็มจอ
+ทีวีที่อยู่ในตู้ก็จับขอบได้แม่นยำ
+ดูแอปอื่นของผู้พัฒนาได้ในการตั้งค่า
+
+### App Store (Vietnamese, vi)
+
+Màn hình đặt nghiêng được chụp trọn
+TV đặt trong tủ được khoanh đúng
+Xem app khác của tác giả trong Cài đặt
+
+### App Store (Czech, cs)
+
+Šikmý monitor se zachytí celý
+Televize ve skříni se ohraničí přesně
+Další aplikace autora jsou v nastavení
+
+### App Store (Danish, da)
+
+Skrå skærme fanges nu helt
+TV i skabe indrammes præcist
+Udviklerens andre apps i indstillinger
+
+### App Store (Greek, el)
+
+Λοξές οθόνες καταγράφονται ολόκληρες
+Τηλεοράσεις σε ντουλάπι πλαισιώνονται
+Άλλες εφαρμογές του δημιουργού
+
+### App Store (Finnish, fi)
+
+Vinossa oleva näyttö kuvataan kokonaan
+Kaappiin upotettu TV rajataan tarkasti
+Kehittäjän muut sovellukset asetuksissa
+
+### App Store (Indonesian, id)
+
+Monitor miring kini terekam utuh
+TV di dalam lemari terbingkai tepat
+Lihat app lain pembuat di Pengaturan
+
+### App Store (Norwegian, nb)
+
+Skrå skjermer fanges nå helt
+TV i skap rammes inn nøyaktig
+Utviklerens andre apper i innstillinger
+
+### App Store (Dutch, nl)
+
+Schuine monitors volledig vastgelegd
+Tv's in een kast precies omlijnd
+Andere apps van de maker in Instellingen
+
+### App Store (Polish, pl)
+
+Monitor pod kątem uchwycony w całości
+Telewizor w szafce obrysowany dokładnie
+Inne aplikacje twórcy w ustawieniach
+
+### App Store (Swedish, sv)
+
+Snedställda skärmar fångas helt
+Tv i skåp ramas in exakt
+Utvecklarens andra appar i inställningar
+
+### App Store (Turkish, tr)
+
+Eğik monitörler artık tümüyle çekilir
+Dolaba gömülü TV'ler tam çerçevelenir
+Diğer uygulamalarımız Ayarlar’da
+
 ## 2026.51.2
 
 ### 앱스토어 (한국어)
