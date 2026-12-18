@@ -121,7 +121,7 @@ struct PaywallView: View {
                 if let message = purchases.failureMessage, !purchases.products.isEmpty {
                     Label(message, systemImage: "exclamationmark.triangle")
                         .font(.body)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(Color("OrangeText"))
                 }
                 legal
                 Button("코드 사용") { redeemingCode = true }
