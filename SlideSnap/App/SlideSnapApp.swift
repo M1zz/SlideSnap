@@ -1,5 +1,6 @@
 import SwiftUI
 import LeeoKit
+import UserNotifications
 
 @main
 struct SlideSnapApp: App {
@@ -19,6 +20,8 @@ struct SlideSnapApp: App {
         // 진단(MetricKit)은 이 줄 전까지 한 번도 구독된 적이 없어 허브에 기록이 0건이었다.
         // 사용 스냅샷은 발표 수 · 장표 수를 함께 담아 아래 onAppear 에서 보낸다.
         LeeoKit.bootstrap(SlideSnapSpec.self, usageReporting: false)
+        // 시험 전날 복습 알림을 누르면 그 장표를 연다 (→ ExamReminder.swift).
+        UNUserNotificationCenter.current().delegate = ExamReminderDelegate.shared
     }
 
     var body: some Scene {
@@ -71,6 +74,8 @@ struct SlideSnapApp: App {
                     UsageLog.snapshot(store)
                 }
                 .onChange(of: scenePhase) { _, phase in
+                    // 시험 알림의 장표 수 · 지운 발표를 지금 것에 맞춘다.
+                    if phase == .background { ExamReminder.refresh(store.presentations) }
                     // 앱을 다시 열 때 다른 기기에서 바뀐 내용을 가져온다.
                     if phase == .active {
                         Task {

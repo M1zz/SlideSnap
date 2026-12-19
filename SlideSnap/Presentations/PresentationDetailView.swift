@@ -119,6 +119,8 @@ struct PresentationDetailView: View {
     @State private var retakeTarget: RetakeTarget?
     @State private var showingStudy = false
     @State private var showingNotes = false
+    /// 시험 날짜 — 전날 저녁 복습 알림 (→ ExamReminder.swift)
+    @State private var showingExamDate = false
     @State private var showingDuplicates = false
     @State private var isExporting = false
     @State private var exportError: String?
@@ -213,6 +215,10 @@ struct PresentationDetailView: View {
         }
         .sheet(isPresented: $showingNotes) {
             PresentationNotesView(presentationID: presentationID)
+        }
+        .sheet(isPresented: $showingExamDate) {
+            ExamDateSheet(presentationID: presentationID)
+                .presentationDetents([.medium])
         }
         .fullScreenCover(isPresented: $showingStudy) {
             // Mac(Catalyst)의 전체 화면 덮개는 환경 객체를 넘겨받지 못해 앱이 꺼진다 — 직접 건넨다.
@@ -414,6 +420,12 @@ struct PresentationDetailView: View {
             startRename()
         } label: {
             Label("이름 변경", systemImage: "pencil")
+        }
+        // 시험 전날 저녁에 이 발표를 복습하라는 알림 — 무료 (→ ExamReminder.swift)
+        Button {
+            showingExamDate = true
+        } label: {
+            Label("시험 날짜", systemImage: "calendar.badge.clock")
         }
         Button {
             showingOwnTags = true
