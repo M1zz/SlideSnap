@@ -3,6 +3,152 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+시험 날짜를 정하면 전날 저녁에 복습을 알려 드려요
+장표가 아직 없는 발표도 제목으로 찾을 수 있어요
+글자 색이 더 또렷해졌어요
+
+### App Store (en)
+
+Set an exam date and get a review reminder the night before
+Find a presentation by title even before it has slides
+Text colors are easier to read
+
+### App Store (en-GB)
+
+Set an exam date and get a review reminder the night before
+Find a presentation by title even before it has slides
+Text colors are easier to read
+
+### App Store (zh-Hans)
+
+设好考试日期，前一晚提醒你复习
+还没有幻灯片的演示也能按标题搜到
+文字颜色更清楚了
+
+### App Store (zh-Hant)
+
+設好考試日期，前一晚提醒你複習
+還沒有投影片的簡報也能用標題搜尋
+文字顏色更清楚了
+
+### App Store (ja)
+
+試験日を決めると前日の夜に復習をお知らせします
+スライドがまだない発表もタイトルで探せます
+文字の色が見やすくなりました
+
+### App Store (ru)
+
+Укажите дату экзамена и повторите материал накануне
+Презентации без слайдов теперь находятся по названию
+Цвета текста стали читаемее
+
+### App Store (es)
+
+Pon la fecha del examen y te avisamos la noche antes
+Busca por título presentaciones aún sin diapositivas
+Colores de texto más fáciles de leer
+
+### App Store (de)
+
+Prüfungsdatum setzen und am Vorabend erinnert werden
+Vorträge ohne Folien lassen sich per Titel finden
+Schriftfarben sind besser lesbar
+
+### App Store (fr)
+
+Fixez la date d'examen, rappel la veille au soir
+Trouvez par titre une présentation encore sans diapos
+Textes plus faciles à lire
+
+### App Store (it)
+
+Imposta la data d'esame e ripassa la sera prima
+Trova per titolo anche presentazioni senza slide
+Colori del testo più leggibili
+
+### App Store (pt-BR)
+
+Defina a data da prova e revise na noite anterior
+Ache pelo título apresentações ainda sem slides
+Cores de texto mais fáceis de ler
+
+### App Store (th)
+
+ตั้งวันสอบแล้วเตือนทบทวนในคืนก่อนสอบ
+ค้นหางานนำเสนอจากชื่อได้แม้ยังไม่มีสไลด์
+สีตัวอักษรอ่านง่ายขึ้น
+
+### App Store (vi)
+
+Đặt ngày thi, được nhắc ôn vào tối hôm trước
+Tìm bài trình chiếu theo tên dù chưa có slide
+Màu chữ dễ đọc hơn
+
+### App Store (cs)
+
+Nastavte datum zkoušky a večer předtím přijde připomínka
+Prezentaci najdete podle názvu i bez snímků
+Barvy textu jsou čitelnější
+
+### App Store (da)
+
+Sæt eksamensdato og bliv mindet om det aftenen før
+Find præsentationer på titel selv uden slides
+Tekstfarverne er lettere at læse
+
+### App Store (el)
+
+Ορίστε ημερομηνία εξέτασης για υπενθύμιση το προηγούμενο βράδυ
+Βρείτε παρουσίαση με τίτλο ακόμη και χωρίς διαφάνειες
+Πιο ευανάγνωστα χρώματα κειμένου
+
+### App Store (fi)
+
+Aseta koepäivä, niin muistutamme edellisiltana
+Löydä esitys nimellä, vaikka dioja ei vielä ole
+Tekstin värit ovat selkeämmät
+
+### App Store (id)
+
+Atur tanggal ujian, diingatkan malam sebelumnya
+Cari presentasi lewat judul meski belum ada slide
+Warna teks lebih mudah dibaca
+
+### App Store (nb)
+
+Sett eksamensdato og bli minnet på det kvelden før
+Finn presentasjoner på tittel selv uten lysbilder
+Tekstfargene er lettere å lese
+
+### App Store (nl)
+
+Stel je examendatum in en herhaal de avond ervoor
+Vind presentaties op titel, ook zonder dia's
+Tekstkleuren zijn beter leesbaar
+
+### App Store (pl)
+
+Ustaw datę egzaminu i powtórz materiał dzień wcześniej
+Znajdź prezentację po tytule, nawet bez slajdów
+Kolory tekstu są czytelniejsze
+
+### App Store (sv)
+
+Ange provdatum och bli påmind kvällen innan
+Hitta presentationer på titel även utan bilder
+Textfärgerna är lättare att läsa
+
+### App Store (tr)
+
+Sınav tarihini girin, bir gece önce hatırlatalım
+Slaytı olmayan sunumları da başlıkla bulun
+Yazı renkleri daha okunaklı
+
 ## 2026.51.4
 
 ### 앱스토어 (한국어)
