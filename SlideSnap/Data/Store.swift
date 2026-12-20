@@ -753,10 +753,7 @@ final class Store: ObservableObject {
     func searchSlides(_ rawQuery: String) -> [SlideSearchResult] {
         let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return [] }
-        // 대소문자·악센트를 가리지 않는다(“etude” 로 “Étude” 를, “uber” 로 “Über” 를 찾는다).
-        func matches(_ s: String) -> Bool {
-            s.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil
-        }
+        func matches(_ s: String) -> Bool { Self.matches(s, query) }
 
         var results: [SlideSearchResult] = []
         for presentation in presentations {
@@ -789,6 +786,18 @@ final class Store: ObservableObject {
             }
         }
         return results
+    }
+
+    /// 장표가 아직 없는 발표는 장표 결과에 나올 것이 없다 — 제목이 맞으면 발표째로 찾아 준다.
+    static func emptyPresentations(_ presentations: [Presentation], matching rawQuery: String) -> [Presentation] {
+        let query = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return [] }
+        return presentations.filter { $0.slides.isEmpty && matches($0.title, query) }
+    }
+
+    /// 대소문자·악센트를 가리지 않는다(“etude” 로 “Étude” 를, “uber” 로 “Über” 를 찾는다).
+    private static func matches(_ s: String, _ query: String) -> Bool {
+        s.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil
     }
 
     /// 인식 텍스트에서 검색어 주변을 잘라 미리보기 문구를 만듭니다.

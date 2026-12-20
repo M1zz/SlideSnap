@@ -117,8 +117,8 @@ struct FindSlidesIntent: AppIntent {
     func perform() async throws -> some IntentResult & ReturnsValue<[SlideEntity]> & ProvidesDialog {
         let found = SlideLibrary.search(query)
         let dialog = found.isEmpty
-            ? IntentDialog(LocalizedStringResource("‘\(query)’이 들어간 장표가 없어요.", comment: "Siri: no slide found. Argument is the search word"))
-            : IntentDialog(LocalizedStringResource("‘\(query)’이 들어간 장표 \(found.count)장을 찾았어요.", comment: "Siri: slides found. Arguments: search word, count"))
+            ? IntentDialog(LocalizedStringResource("‘\(query)’ 글자가 들어간 장표가 없어요.", comment: "Siri: no slide found. Argument is the search word"))
+            : IntentDialog(LocalizedStringResource("‘\(query)’ 글자가 들어간 장표 \(found.count)장을 찾았어요.", comment: "Siri: slides found. Arguments: search word, count"))
         return .result(value: found, dialog: dialog)
     }
 }

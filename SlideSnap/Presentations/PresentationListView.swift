@@ -1028,13 +1028,19 @@ struct PresentationListView: View {
     @ViewBuilder
     private var searchResults: some View {
         let results = store.searchSlides(searchText)
-        if results.isEmpty {
+        let empty = Store.emptyPresentations(store.presentations, matching: searchText)
+        if results.isEmpty, empty.isEmpty {
             ContentUnavailableView.search(text: searchText)
         } else {
-            contactPlain(List(results) { result in
-                let route = SlideRoute(presentationID: result.presentationID, slideID: result.id)
-                openLink(route, open: { openSlide(route) }) {
-                    searchRow(result)
+            contactPlain(List {
+                Group {
+                    ForEach(empty) { presentation in
+                        openLink(presentation.id, open: { open(presentation.id) }) { row(presentation) }
+                    }
+                    ForEach(results) { result in
+                        let route = SlideRoute(presentationID: result.presentationID, slideID: result.id)
+                        openLink(route, open: { openSlide(route) }) { searchRow(result) }
+                    }
                 }
                 .listRowBackground(newDesign ? Contact.ink : nil)
                 .listRowSeparatorTint(newDesign ? Contact.line : nil)
