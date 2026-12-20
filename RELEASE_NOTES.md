@@ -41,31 +41,31 @@ Text colors are easier to read
 スライドがまだない発表もタイトルで探せます
 文字の色が見やすくなりました
 
-### App Store (ru)
+### App Store (Russian)
 
 Укажите дату экзамена и повторите материал накануне
 Презентации без слайдов теперь находятся по названию
 Цвета текста стали читаемее
 
-### App Store (es)
+### App Store (Spanish)
 
 Pon la fecha del examen y te avisamos la noche antes
 Busca por título presentaciones aún sin diapositivas
 Colores de texto más fáciles de leer
 
-### App Store (de)
+### App Store (German)
 
 Prüfungsdatum setzen und am Vorabend erinnert werden
 Vorträge ohne Folien lassen sich per Titel finden
 Schriftfarben sind besser lesbar
 
-### App Store (fr)
+### App Store (French)
 
 Fixez la date d'examen, rappel la veille au soir
 Trouvez par titre une présentation encore sans diapos
 Textes plus faciles à lire
 
-### App Store (it)
+### App Store (Italian)
 
 Imposta la data d'esame e ripassa la sera prima
 Trova per titolo anche presentazioni senza slide
@@ -77,73 +77,73 @@ Defina a data da prova e revise na noite anterior
 Ache pelo título apresentações ainda sem slides
 Cores de texto mais fáceis de ler
 
-### App Store (th)
+### App Store (Thai)
 
 ตั้งวันสอบแล้วเตือนทบทวนในคืนก่อนสอบ
 ค้นหางานนำเสนอจากชื่อได้แม้ยังไม่มีสไลด์
 สีตัวอักษรอ่านง่ายขึ้น
 
-### App Store (vi)
+### App Store (Vietnamese)
 
 Đặt ngày thi, được nhắc ôn vào tối hôm trước
 Tìm bài trình chiếu theo tên dù chưa có slide
 Màu chữ dễ đọc hơn
 
-### App Store (cs)
+### App Store (Czech)
 
 Nastavte datum zkoušky a večer předtím přijde připomínka
 Prezentaci najdete podle názvu i bez snímků
 Barvy textu jsou čitelnější
 
-### App Store (da)
+### App Store (Danish)
 
 Sæt eksamensdato og bliv mindet om det aftenen før
 Find præsentationer på titel selv uden slides
 Tekstfarverne er lettere at læse
 
-### App Store (el)
+### App Store (Greek)
 
 Ορίστε ημερομηνία εξέτασης για υπενθύμιση το προηγούμενο βράδυ
 Βρείτε παρουσίαση με τίτλο ακόμη και χωρίς διαφάνειες
 Πιο ευανάγνωστα χρώματα κειμένου
 
-### App Store (fi)
+### App Store (Finnish)
 
 Aseta koepäivä, niin muistutamme edellisiltana
 Löydä esitys nimellä, vaikka dioja ei vielä ole
 Tekstin värit ovat selkeämmät
 
-### App Store (id)
+### App Store (Indonesian)
 
 Atur tanggal ujian, diingatkan malam sebelumnya
 Cari presentasi lewat judul meski belum ada slide
 Warna teks lebih mudah dibaca
 
-### App Store (nb)
+### App Store (Norwegian Bokmål)
 
 Sett eksamensdato og bli minnet på det kvelden før
 Finn presentasjoner på tittel selv uten lysbilder
 Tekstfargene er lettere å lese
 
-### App Store (nl)
+### App Store (Dutch)
 
 Stel je examendatum in en herhaal de avond ervoor
 Vind presentaties op titel, ook zonder dia's
 Tekstkleuren zijn beter leesbaar
 
-### App Store (pl)
+### App Store (Polish)
 
 Ustaw datę egzaminu i powtórz materiał dzień wcześniej
 Znajdź prezentację po tytule, nawet bez slajdów
 Kolory tekstu są czytelniejsze
 
-### App Store (sv)
+### App Store (Swedish)
 
 Ange provdatum och bli påmind kvällen innan
 Hitta presentationer på titel även utan bilder
 Textfärgerna är lättare att läsa
 
-### App Store (tr)
+### App Store (Turkish)
 
 Sınav tarihini girin, bir gece önce hatırlatalım
 Slaytı olmayan sunumları da başlıkla bulun
