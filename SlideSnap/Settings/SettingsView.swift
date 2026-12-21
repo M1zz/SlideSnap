@@ -137,7 +137,7 @@ struct SettingsView: View {
     }
 
     /// 요금제와 응원 — 돈 이야기는 여기 한 칸에 모은다(두번알림 · 클립키보드와 같다).
-    /// 요금제 → (구독 관리 · 평생으로 바꾸기) → 응원 → 선물하기 → 구매 복원.
+    /// 요금제 → (구독 관리 · 평생으로 바꾸기) → 내 회원 카드 → 응원 → 선물하기 → 구매 복원.
     private var planSection: some View {
         Section {
             // 설정의 다른 줄처럼 화면으로 넘어간다.
@@ -169,6 +169,8 @@ struct SettingsView: View {
                     }
                 }
             }
+            // 내 회원 카드 — 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다.
+            LeeoMemberCardRow<SlideSnapSpec>()
             // 응원 — 낸 사람에게는 후원 단계 배지(LeeoSupporterBadge)가 선다. 팁 상품이 App Store 에서 와야 줄이 선다.
             LeeoTipJarLink<SlideSnapSpec>(tipJar: SlideSnapTip.tipJar)
             if SettingsGiftView.hasContent(purchases) {
