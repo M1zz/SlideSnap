@@ -51,6 +51,19 @@ extension ProTier {
         }
         return pages.map(\.1)
     }
+
+    /// 회원 카드 화면에 넘길 요금제. 무료면 nil. 새로 열린 것부터, 아래 칸에서 열린 것까지 적는다.
+    @MainActor var plan: LeeoPlan? {
+        guard self > .free else { return nil }
+        let icons = ["presentations": "rectangle.stack.fill", "enhance": "wand.and.stars", "pdf": "doc.on.doc",
+                     "recording": "mic.fill", "summary": "sparkles", "export": "square.and.arrow.up",
+                     "tags": "tag.fill", "stand": "iphone.gen3", "pin": "viewfinder"]
+        return LeeoPlan(id: self == .pro ? "pro" : "plus", name: self == .pro ? "Pro" : "Plus",
+                        features: Self.allCases.reversed().filter { $0 <= self }
+                            .flatMap { $0.showcases() }
+                            .filter { $0.id != "plus" }
+                            .map { .init(icon: icons[$0.id] ?? "sparkles", title: $0.title, detail: $0.detail) })
+    }
 }
 
 // MARK: - 그림 조각

@@ -140,22 +140,26 @@ struct SettingsView: View {
     /// 요금제 → (구독 관리 · 평생으로 바꾸기) → 내 회원 카드 → 응원 → 선물하기 → 구매 복원.
     private var planSection: some View {
         Section {
-            // 설정의 다른 줄처럼 화면으로 넘어간다.
-            NavigationLink {
-                PaywallView(embedded: true)
-            } label: {
-                LabeledContent {
-                    if purchases.isKnown {
-                        // Plus 평생인 사람은 Pro 를 차액만 내고 얻는다 — Pro 기능을 누르지 않아도 여기서 보이게 한다.
-                        if purchases.tier == .plus, purchases.ownsPlusLifetime,
-                           let upgrade = purchases.product(ProProduct.id(.pro, .lifetime, ownsPlusLifetime: true)) {
-                            Text(verbatim: "Plus · Pro +\(upgrade.displayPrice)")
-                        } else {
-                            Text(purchases.tier.title)
-                        }
-                    }
+            // 산 사람은 여기서 내 회원 카드로 들어간다. Pro 면 이 줄 하나로 끝난다.
+            LeeoMemberCardRow<SlideSnapSpec>(purchases.tier.plan) { PaywallView() }
+            if purchases.tier < .pro {
+                // 설정의 다른 줄처럼 화면으로 넘어간다.
+                NavigationLink {
+                    PaywallView(embedded: true)
                 } label: {
-                    Label("장표스냅 Plus · Pro", systemImage: "sparkles")
+                    LabeledContent {
+                        if purchases.isKnown {
+                            // Plus 평생인 사람은 Pro 를 차액만 내고 얻는다 — Pro 기능을 누르지 않아도 여기서 보이게 한다.
+                            if purchases.tier == .plus, purchases.ownsPlusLifetime,
+                               let upgrade = purchases.product(ProProduct.id(.pro, .lifetime, ownsPlusLifetime: true)) {
+                                Text(verbatim: "Plus · Pro +\(upgrade.displayPrice)")
+                            } else {
+                                Text(purchases.tier.title)
+                            }
+                        }
+                    } label: {
+                        Label("장표스냅 Plus · Pro", systemImage: "sparkles")
+                    }
                 }
             }
             if purchases.subscription != nil {
@@ -169,8 +173,6 @@ struct SettingsView: View {
                     }
                 }
             }
-            // 내 회원 카드 — 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다.
-            LeeoMemberCardRow<SlideSnapSpec>()
             // 응원 — 낸 사람에게는 후원 단계 배지(LeeoSupporterBadge)가 선다. 팁 상품이 App Store 에서 와야 줄이 선다.
             LeeoTipJarLink<SlideSnapSpec>(tipJar: SlideSnapTip.tipJar)
             if SettingsGiftView.hasContent(purchases) {
