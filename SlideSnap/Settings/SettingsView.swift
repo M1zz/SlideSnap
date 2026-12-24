@@ -283,8 +283,10 @@ struct SettingsView: View {
             NavigationLink { LeeoShortcutsView(appName: SlideSnapSpec.displayName) } label: {
                 Label(LeeoShortcutsText.entry, systemImage: "square.2.layers.3d")
             }
-            // 사진 앱 공유 창에서 장표스냅을 맨 앞에 두는 법 (LeeoKit)
+            // 사진 앱 공유 창에서 장표스냅을 맨 앞에 두는 법 (LeeoKit, 아이폰 · 아이패드에만 있다)
+            #if os(iOS)
             LeeoShareFavoriteRow()
+            #endif
             // 베타 테스터 되기 — 조건이 맞는 사람에게만 보인다 (LeeoKit)
             LeeoBetaRow<SlideSnapSpec>()
             // 앞으로 만들 기능 — 원본은 SlideSnapRoadmap.swift

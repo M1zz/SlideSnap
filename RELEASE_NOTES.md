@@ -3,6 +3,128 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.52.2
+
+### 앱스토어 (한국어)
+
+공유 창 맨 앞에 두는 법을 설정에서 알려 드려요
+구매한 분은 설정에서 회원 카드를 볼 수 있어요
+
+### App Store (en)
+
+Settings shows how to put us first when sharing
+Plus and Pro members get a card in Settings
+
+### App Store (en-GB)
+
+Settings shows how to put us first when sharing
+Plus and Pro members get a card in Settings
+
+### App Store (zh-Hans)
+
+设置里会教你把本应用排在分享面板最前
+Plus 和 Pro 用户可在设置中查看会员卡
+
+### App Store (zh-Hant)
+
+設定裡會教你把本 App 排在分享面板最前面
+Plus 和 Pro 用戶可在設定中查看會員卡
+
+### App Store (ja)
+
+共有画面の先頭に置く方法を設定で案内します
+PlusとProの方は設定で会員カードを見られます
+
+### App Store (Russian)
+
+В настройках: как поднять нас в меню «Поделиться»
+У владельцев Plus и Pro есть карта в настройках
+
+### App Store (Spanish)
+
+En Ajustes: cómo ponernos primero al compartir
+Con Plus o Pro tienes tu tarjeta en Ajustes
+
+### App Store (German)
+
+So stehen wir beim Teilen ganz vorn: Einstellungen
+Mit Plus oder Pro gibt es eine Mitgliedskarte
+
+### App Store (French)
+
+Réglages : comment nous placer en tête du partage
+Avec Plus ou Pro, votre carte est dans Réglages
+
+### App Store (Italian)
+
+In Impostazioni: come metterci primi in Condividi
+Con Plus o Pro hai la tua tessera in Impostazioni
+
+### App Store (pt-BR)
+
+Nos Ajustes: como nos deixar em 1º ao compartilhar
+Quem tem Plus ou Pro vê seu cartão nos Ajustes
+
+### App Store (Thai)
+
+การตั้งค่าบอกวิธีวางแอปไว้หน้าสุดตอนแชร์
+ผู้ใช้ Plus และ Pro ดูบัตรสมาชิกได้ในการตั้งค่า
+
+### App Store (Vietnamese)
+
+Cài đặt chỉ cách đưa ứng dụng lên đầu khi chia sẻ
+Người dùng Plus và Pro có thẻ hội viên ở Cài đặt
+
+### App Store (Czech)
+
+Nastavení poradí, jak nás mít při sdílení první
+S Plus nebo Pro máte v Nastavení členskou kartu
+
+### App Store (Danish)
+
+Indstillinger viser, hvordan vi kommer først i Del
+Med Plus eller Pro får du et medlemskort
+
+### App Store (Greek)
+
+Οι Ρυθμίσεις δείχνουν πώς να μας βάλεις πρώτους
+Με Plus ή Pro έχεις κάρτα μέλους στις Ρυθμίσεις
+
+### App Store (Finnish)
+
+Asetukset kertovat, miten nousemme jaossa kärkeen
+Plus- ja Pro-käyttäjillä on jäsenkortti
+
+### App Store (Indonesian)
+
+Pengaturan memandu agar kami muncul pertama saat berbagi
+Pengguna Plus dan Pro punya kartu di Pengaturan
+
+### App Store (Norwegian Bokmål)
+
+Innstillinger viser hvordan vi kommer først i Del
+Med Plus eller Pro får du et medlemskort
+
+### App Store (Dutch)
+
+Instellingen toont hoe je ons vooraan zet bij delen
+Met Plus of Pro heb je een ledenkaart
+
+### App Store (Polish)
+
+Ustawienia pokażą, jak dać nas na początek listy
+Masz Plus lub Pro? Karta czeka w Ustawieniach
+
+### App Store (Swedish)
+
+Inställningar visar hur vi hamnar först i Dela
+Med Plus eller Pro får du ett medlemskort
+
+### App Store (Turkish)
+
+Paylaşırken başa almanın yolu Ayarlar'da
+Plus ve Pro kullanıcılarının kartı Ayarlar'da
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어)

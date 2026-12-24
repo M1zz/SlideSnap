@@ -1,13 +1,13 @@
 {
-  "originHash" : "2eaf871ab0770cf51003798183e8e6f07b96025655cd70ca0bf93b58a0645fd7",
+  "originHash" : "d6cb49e1a839844d5785498507a9818f7b275bac589bf8c5d427b85a326f3019",
   "pins" : [
     {
       "identity" : "leeokit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/M1zz/LeeoKit.git",
       "state" : {
-        "revision" : "ecda69f52679f633bf762e2c0d82b0ff07a75f0a",
-        "version" : "3.100.2"
+        "revision" : "3d820c866714595cd1231c5e74eed1225867b014",
+        "version" : "3.100.4"
       }
     }
   ],
