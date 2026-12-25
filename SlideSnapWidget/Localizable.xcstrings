@@ -174,7 +174,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "コントロールセンター、ロック画面、アクションボタンからすぐに CatchSlide のカメラを開きます。"
+            "value" : "コントロールセンター、ロック画面、アクションボタンからすぐにCatchSlideのカメラを開きます。"
           }
         },
         "ru" : {
@@ -186,7 +186,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre la cámara de CatchSlide desde el Centro de control, la pantalla bloqueada o el botón de acción."
+            "value" : "Abre la cámara de CatchSlide desde el Centro de control, la pantalla de bloqueo o el botón de acción."
           }
         },
         "de" : {
@@ -216,7 +216,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิดกล้อง CatchSlide ได้ทันทีจากศูนย์ควบคุม หน้าจอล็อก หรือปุ่มการทำงาน"
+            "value" : "เปิดกล้อง CatchSlide ได้ทันทีจากศูนย์ควบคุม หน้าจอล็อค หรือปุ่มแอ็คชั่น"
           }
         },
         "vi" : {
@@ -228,7 +228,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevři fotoaparát CatchSlide přímo z Ovládacího centra, zamčené obrazovky nebo akčním tlačítkem."
+            "value" : "Otevři fotoaparát CatchSlide přímo z Ovládacího centra, zamčené obrazovky nebo tlačítkem Akce."
           }
         },
         "da" : {
@@ -258,7 +258,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne CatchSlide-kameraet rett fra Kontrollsenter, låseskjermen eller handlingsknappen."
+            "value" : "Åpne CatchSlide-kameraet rett fra Kontrollsenter, låst skjerm eller handlingsknappen."
           }
         },
         "nl" : {
@@ -442,7 +442,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap to open the CatchSlide camera right away. Works on the Home Screen and Lock Screen."
+            "value" : "Tap to open the CatchSlide camera straight away. Works on the Home Screen and Lock Screen."
           }
         },
         "zh-Hans" : {
@@ -454,7 +454,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "輕點即可直接開啟 CatchSlide 相機。可用於主畫面與鎖定畫面。"
+            "value" : "點一下即可直接打開 CatchSlide 相機。可用於主畫面與鎖定畫面。"
           }
         },
         "ja" : {
@@ -472,7 +472,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca para abrir la cámara de CatchSlide al instante. Funciona en la pantalla de inicio y en la pantalla bloqueada."
+            "value" : "Toca para abrir la cámara de CatchSlide al instante. Funciona en la pantalla de inicio y en la pantalla de bloqueo."
           }
         },
         "de" : {
@@ -484,7 +484,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touchez pour ouvrir aussitôt l’appareil photo de CatchSlide. Disponible sur l’écran d’accueil et l’écran de verrouillage."
+            "value" : "Touchez pour ouvrir aussitôt l’appareil photo de CatchSlide. Disponible sur l’écran d’accueil et l’écran verrouillé."
           }
         },
         "it" : {
@@ -502,7 +502,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แตะเพื่อเปิดกล้อง CatchSlide ทันที ใช้ได้ทั้งบนหน้าจอโฮมและหน้าจอล็อก"
+            "value" : "แตะเพื่อเปิดกล้อง CatchSlide ทันที ใช้ได้ทั้งบนหน้าจอโฮมและหน้าจอล็อค"
           }
         },
         "vi" : {
@@ -514,7 +514,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Klepnutím hned otevřeš fotoaparát CatchSlide. Funguje na domovské obrazovce i na zamčené obrazovce."
+            "value" : "Klepnutím hned otevřeš fotoaparát CatchSlide. Funguje na ploše i na zamčené obrazovce."
           }
         },
         "da" : {
@@ -526,25 +526,25 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πατήστε για να ανοίξει αμέσως η κάμερα του CatchSlide. Λειτουργεί στην Αρχική οθόνη και στην Οθόνη κλειδώματος."
+            "value" : "Αγγίξτε για να ανοίξει αμέσως η κάμερα του CatchSlide. Λειτουργεί στην οθόνη Αφετηρίας και στην οθόνη κλειδώματος."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Napauta, niin CatchSlide-kamera avautuu heti. Toimii Koti- ja Lukitusnäytöllä."
+            "value" : "Napauta, niin CatchSlide-kamera avautuu heti. Toimii Koti-valikossa ja lukitulla näytöllä."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ketuk untuk langsung membuka kamera CatchSlide. Bisa dipakai di Layar Utama dan Layar Kunci."
+            "value" : "Ketuk untuk langsung membuka kamera CatchSlide. Bisa dipakai di Layar Utama dan Layar Terkunci."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trykk for å åpne CatchSlide-kameraet med én gang. Fungerer på Hjem-skjermen og låseskjermen."
+            "value" : "Trykk for å åpne CatchSlide-kameraet med én gang. Fungerer på Hjem-skjermen og låst skjerm."
           }
         },
         "nl" : {
@@ -556,7 +556,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dotknij, aby od razu otworzyć aparat CatchSlide. Działa na ekranie początkowym i ekranie blokady."
+            "value" : "Stuknij, aby od razu otworzyć aparat CatchSlide. Działa na ekranie początkowym i ekranie blokady."
           }
         },
         "sv" : {
@@ -568,7 +568,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dokunduğunuzda CatchSlide kamerası hemen açılır. Ana Ekran'da ve Kilit Ekranı'nda kullanılabilir."
+            "value" : "Dokunduğunuzda CatchSlide kamerası hemen açılır. Ana Ekran'da ve Kilitli Ekran'da kullanılabilir."
           }
         }
       }
@@ -597,7 +597,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "輕點即拍"
+            "value" : "點一下即拍"
           }
         },
         "ja" : {
@@ -669,7 +669,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πατήστε για λήψη"
+            "value" : "Αγγίξτε για λήψη"
           }
         },
         "fi" : {
@@ -699,7 +699,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dotknij, aby zrobić zdjęcie"
+            "value" : "Stuknij, aby zrobić zdjęcie"
           }
         },
         "sv" : {

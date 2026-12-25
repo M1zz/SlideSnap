@@ -485,7 +485,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "進行中の予定の名前を新しい発表につけるため、CatchSlide はこのデバイスの中でカレンダーを読み取ります。"
+            "value" : "進行中の予定の名前を新しいプレゼンにつけるため、CatchSlideはこのデバイスの中でカレンダーを読み取ります。"
           }
         },
         "ru" : {
@@ -521,13 +521,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O CatchSlide lê sua agenda neste dispositivo para dar às novas apresentações o nome do evento em andamento."
+            "value" : "O CatchSlide lê seu calendário neste dispositivo para dar às novas apresentações o nome do evento em andamento."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CatchSlide อ่านปฏิทินบนอุปกรณ์นี้เพื่อตั้งชื่องานนำเสนอใหม่ตามนัดที่กำลังดำเนินอยู่"
+            "value" : "CatchSlide อ่านปฏิทินบนอุปกรณ์นี้เพื่อตั้งชื่องานนำเสนอใหม่ตามกิจกรรมที่กำลังดำเนินอยู่"
           }
         },
         "vi" : {
@@ -551,7 +551,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το CatchSlide διαβάζει το ημερολόγιο σε αυτή τη συσκευή για να ονομάζει τις νέες παρουσιάσεις με το τρέχον συμβάν."
+            "value" : "Το CatchSlide διαβάζει το ημερολόγιο σε αυτή τη συσκευή για να ονομάζει τις νέες παρουσιάσεις με το τρέχον γεγονός."
           }
         },
         "fi" : {
@@ -581,7 +581,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CatchSlide czyta kalendarz na tym urządzeniu, aby nazywać nowe prezentacje według trwającego wydarzenia."
+            "value" : "CatchSlide odczytuje kalendarz na tym urządzeniu, aby nazywać nowe prezentacje według trwającego wydarzenia."
           }
         },
         "sv" : {
@@ -676,7 +676,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CatchSlide ถอดเสียงจากการบันทึกบนอุปกรณ์ของคุณ เพื่อให้อ่านและค้นหาได้ว่าแต่ละสไลด์พูดถึงอะไร"
+            "value" : "CatchSlide ถอดเสียงบันทึกเป็นข้อความบนอุปกรณ์ของคุณ เพื่อให้อ่านและค้นหาได้ว่าแต่ละสไลด์พูดถึงอะไร"
           }
         },
         "vi" : {
@@ -813,7 +813,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CatchSlide registra l'intervento mentre catturi le diapositive, così puoi riascoltare cosa è stato detto in ciascuna."
+            "value" : "CatchSlide registra l’intervento mentre catturi le diapositive, così puoi riascoltare cosa è stato detto in ciascuna."
           }
         },
         "pt-BR" : {

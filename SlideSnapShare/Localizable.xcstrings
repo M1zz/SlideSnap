@@ -1800,7 +1800,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada foto é endireitada pelas bordas do slide e o texto é reconhecido para você poder pesquisar. «Texto mais nítido» remove sombras e contrastes esmaecidos."
+            "value" : "Cada foto é endireitada pelas bordas do slide e o texto é reconhecido para você poder pesquisar. “Texto mais nítido” remove sombras e contrastes esmaecidos."
           }
         },
         "th" : {
@@ -1895,7 +1895,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "照片已传送"
+            "value" : "照片已发送"
           }
         },
         "zh-Hant" : {
@@ -1907,7 +1907,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "写真を渡しました"
+            "value" : "写真を送りました"
           }
         },
         "ru" : {
@@ -2038,7 +2038,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法传送照片，请重试。"
+            "value" : "无法发送照片，请重试。"
           }
         },
         "zh-Hant" : {
@@ -2050,7 +2050,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "写真を渡せませんでした。もう一度お試しください。"
+            "value" : "写真を送れませんでした。もう一度お試しください。"
           }
         },
         "ru" : {
@@ -2747,7 +2747,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Organize in CatchSlide"
+            "value" : "Organise in CatchSlide"
           }
         },
         "zh-Hans" : {
@@ -2905,13 +2905,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Open CatchSlide to find %lld photo\norganised in “%@”."
+                  "value" : "Open CatchSlide to find %lld photo\norganised in ‘%@’."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Open CatchSlide to find %lld photos\norganised in “%@”."
+                  "value" : "Open CatchSlide to find %lld photos\norganised in ‘%@’."
                 }
               }
             }
@@ -3079,19 +3079,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Abra o CatchSlide para encontrar %lld foto\norganizada em «%@»."
+                  "value" : "Abra o CatchSlide para encontrar %lld foto\norganizada em “%@”."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Abra o CatchSlide para encontrar %lld fotos\norganizadas em «%@»."
+                  "value" : "Abra o CatchSlide para encontrar %lld fotos\norganizadas em “%@”."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Abra o CatchSlide para encontrar %lld fotos\norganizadas em «%@»."
+                  "value" : "Abra o CatchSlide para encontrar %lld fotos\norganizadas em “%@”."
                 }
               }
             }

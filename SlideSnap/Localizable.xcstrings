@@ -162,19 +162,19 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "(无文字)"
+            "value" : "（无文字）"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "(無文字)"
+            "value" : "（無文字）"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "(テキストなし)"
+            "value" : "（テキストなし）"
           }
         },
         "ru" : {
@@ -968,7 +968,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ / %@"
+            "value" : "%1$@ / %2$@"
           }
         },
         "el" : {
@@ -992,13 +992,13 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ / %@"
+            "value" : "%1$@ / %2$@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ / %@"
+            "value" : "%1$@ / %2$@"
           }
         },
         "pl" : {
@@ -1010,7 +1010,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ / %@"
+            "value" : "%1$@ / %2$@"
           }
         },
         "tr" : {
@@ -1227,7 +1227,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selezionati: %lld"
+            "value" : "Selezionate: %lld"
           }
         },
         "pt-BR" : {
@@ -1263,7 +1263,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επιλογή: %lld"
+            "value" : "Επιλεγμένα: %lld"
           }
         },
         "fi" : {
@@ -1849,7 +1849,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επιλογή: %lld"
+            "value" : "Επιλεγμένες: %lld"
           }
         },
         "fi" : {
@@ -2215,7 +2215,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Саммари от ИИ"
+            "value" : "Сводка от ИИ"
           }
         },
         "es" : {
@@ -2357,7 +2357,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Саммари от ИИ доступно на устройствах с поддержкой Apple Intelligence (iOS 26 и новее)."
+            "value" : "Сводка от ИИ доступна на устройствах с поддержкой Apple Intelligence (iOS 26 и новее)."
           }
         },
         "es" : {
@@ -2499,7 +2499,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подвести итоги с ИИ"
+            "value" : "Составить сводку с ИИ"
           }
         },
         "es" : {
@@ -2523,7 +2523,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riassumi con l'IA"
+            "value" : "Riassumi con l’IA"
           }
         },
         "pt-BR" : {
@@ -2737,7 +2737,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Intelligence är fortfarande på väg att bli redo. Försök igen om en stund."
+            "value" : "Apple Intelligence förbereds fortfarande. Försök igen om en stund."
           }
         },
         "tr" : {
@@ -2754,7 +2754,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF se nepodařilo vytvořit. Zkontrolujte úložiště zařízení a zkuste to znovu."
+            "value" : "PDF se nepodařilo vytvořit. Zkontroluj úložiště zařízení a zkus to znovu."
           }
         },
         "da" : {
@@ -2802,7 +2802,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de créer le PDF. Vérifiez l'espace de stockage de l'appareil et réessayez."
+            "value" : "Impossible de créer le PDF. Vérifiez l’espace de stockage de l’appareil et réessayez."
           }
         },
         "id" : {
@@ -2938,7 +2938,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud-Sync"
+            "value" : "iCloud-Synchronisierung"
           }
         },
         "fr" : {
@@ -3234,7 +3234,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non hai effettuato l'accesso a iCloud."
+            "value" : "Non hai effettuato l’accesso a iCloud."
           }
         },
         "pt-BR" : {
@@ -3376,13 +3376,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non hai effettuato l'accesso a iCloud. Accedi da Impostazioni e riattiva la funzione."
+            "value" : "Non hai effettuato l’accesso a iCloud. Accedi da Impostazioni e riattiva la funzione."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você não está conectado ao iCloud. Entre em Ajustes e ative novamente."
+            "value" : "Você não está conectado ao iCloud. Inicie a sessão nos Ajustes e ative novamente."
           }
         },
         "th" : {
@@ -4402,13 +4402,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ปิดการปรับแต่ง"
+            "value" : "ปิดการปรับให้อ่านง่าย"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tắt chế độ tăng cường"
+            "value" : "Tắt tăng độ dễ đọc"
           }
         },
         "cs" : {
@@ -4456,7 +4456,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wyłącz poprawę"
+            "value" : "Wyłącz poprawę czytelności"
           }
         },
         "sv" : {
@@ -4764,13 +4764,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See your decks, slides and recordings on every iPhone, iPad and Mac signed in with the same Apple ID. Photos and recordings use your iCloud storage."
+            "value" : "See your presentations, slides and recordings on every iPhone, iPad and Mac signed in with the same Apple Account. Photos and recordings use your iCloud storage."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See your decks, slides and recordings on every iPhone, iPad and Mac signed in with the same Apple Account. Photos and recordings use your iCloud storage."
+            "value" : "See your presentations, slides and recordings on every iPhone, iPad and Mac signed in with the same Apple Account. Photos and recordings use your iCloud storage."
           }
         },
         "zh-Hans" : {
@@ -4806,7 +4806,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Greife auf allen iPhone-, iPad- und Mac-Geräten, die mit demselben Apple-Account angemeldet sind, auf Präsentationen, Folien und Aufnahmen zu. Fotos und Aufnahmen belegen Speicherplatz in iCloud."
+            "value" : "Greife auf allen iPhone-, iPad- und Mac-Geräten, die mit demselben Apple Account angemeldet sind, auf Präsentationen, Folien und Aufnahmen zu. Fotos und Aufnahmen belegen Speicherplatz in iCloud."
           }
         },
         "fr" : {
@@ -4860,7 +4860,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Näe esitykset, kalvot ja äänitteet kaikilla iPhone-, iPad- ja Mac-laitteilla, joihin olet kirjautunut samalla Apple ID:llä. Kuvat ja äänitteet käyttävät iCloud-tilaa."
+            "value" : "Näe esitykset, kalvot ja äänitteet kaikilla iPhone-, iPad- ja Mac-laitteilla, joihin olet kirjautunut samalla Apple-tilillä. Kuvat ja äänitteet käyttävät iCloud-tilaa."
           }
         },
         "id" : {
@@ -6313,7 +6313,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Po cztery na stronie (skrót)"
+            "value" : "Po cztery na stronie (przegląd)"
           }
         },
         "sv" : {
@@ -6598,7 +6598,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przepisz ponownie"
+            "value" : "Transkrybuj ponownie"
           }
         },
         "sv" : {
@@ -6650,7 +6650,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подвести итоги заново"
+            "value" : "Составить сводку заново"
           }
         },
         "es" : {
@@ -7233,7 +7233,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zuletzt abgeglichen: %@"
+            "value" : "Zuletzt synchronisiert: %@"
           }
         },
         "fr" : {
@@ -8025,7 +8025,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przepisano"
+            "value" : "Transkrypcja gotowa"
           }
         },
         "sv" : {
@@ -8167,7 +8167,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przepisz"
+            "value" : "Transkrybuj"
           }
         },
         "sv" : {
@@ -8451,7 +8451,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przepisywanie…"
+            "value" : "Trwa transkrypcja…"
           }
         },
         "sv" : {
@@ -8503,7 +8503,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Расшифруйте запись, чтобы видеть, что говорили на каждом слайде. Текст также используется для поиска и саммари от ИИ."
+            "value" : "Расшифруйте запись, чтобы видеть, что говорили на каждом слайде. Текст также используется для поиска и сводки от ИИ."
           }
         },
         "es" : {
@@ -8545,7 +8545,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chép lời để xem người nói đã nói gì ở từng slide. Văn bản chép lời cũng được dùng để tìm kiếm và tóm tắt bằng AI."
+            "value" : "Chép lời để xem người nói đã nói gì ở từng slide. Bản chép lời cũng được dùng để tìm kiếm và tóm tắt bằng AI."
           }
         },
         "cs" : {
@@ -8593,7 +8593,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przepisz nagranie, aby zobaczyć, co powiedziano przy każdym slajdzie. Transkrypcje służą też do wyszukiwania i podsumowań AI."
+            "value" : "Transkrybuj nagranie, aby zobaczyć, co powiedziano przy każdym slajdzie. Transkrypcje służą też do wyszukiwania i podsumowań AI."
           }
         },
         "sv" : {
@@ -8687,7 +8687,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Văn bản chép lời cũng sẽ bị xóa."
+            "value" : "Bản chép lời cũng sẽ bị xóa."
           }
         },
         "cs" : {
@@ -8805,7 +8805,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Propos tenus"
+            "value" : "Ce qui a été dit"
           }
         },
         "it" : {
@@ -8899,13 +8899,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deck Notes"
+            "value" : "Presentation Notes"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deck Notes"
+            "value" : "Presentation Notes"
           }
         },
         "zh-Hans" : {
@@ -8965,7 +8965,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บันทึกของงานนำเสนอ"
+            "value" : "โน้ตของงานนำเสนอ"
           }
         },
         "vi" : {
@@ -9083,7 +9083,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abgleichen"
+            "value" : "Synchronisieren"
           }
         },
         "fr" : {
@@ -10065,7 +10065,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "話者：%@"
+            "value" : "発表者：%@"
           }
         },
         "ru" : {
@@ -10327,13 +10327,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uloženo, ale některé snímky chybí"
+            "value" : "Uloženo, ale některé slajdy chybí"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gemt, men nogle dias mangler"
+            "value" : "Gemt, men nogle slides mangler"
           }
         },
         "de" : {
@@ -10369,7 +10369,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tallennettu, mutta osa dioista puuttuu"
+            "value" : "Tallennettu, mutta osa kalvoista puuttuu"
           }
         },
         "fr" : {
@@ -10387,7 +10387,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvato, ma mancano alcune slide"
+            "value" : "Salvato, ma mancano alcune diapositive"
           }
         },
         "ja" : {
@@ -10429,7 +10429,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sparat, men vissa bilder saknas"
+            "value" : "Sparat, men vissa slides saknas"
           }
         },
         "th" : {
@@ -10447,13 +10447,13 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đã lưu nhưng thiếu một số trang chiếu"
+            "value" : "Đã lưu nhưng thiếu một số slide"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已存储，但少了部分幻灯片"
+            "value" : "已保存，但少了部分幻灯片"
           }
         },
         "zh-Hant" : {
@@ -10470,13 +10470,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vynechané snímky bez souboru obrázku: %lld"
+            "value" : "Vynechané slajdy bez souboru obrázku: %lld"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dias udeladt, fordi billedfilen manglede: %lld"
+            "value" : "Slides udeladt, fordi billedfilen manglede: %lld"
           }
         },
         "de" : {
@@ -10512,7 +10512,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diat, joista puuttui kuvatiedosto, jätettiin pois: %lld"
+            "value" : "Kalvot, joista puuttui kuvatiedosto, jätettiin pois: %lld"
           }
         },
         "fr" : {
@@ -10530,13 +10530,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slide escluse perché manca il file immagine: %lld"
+            "value" : "Diapositive escluse perché manca il file immagine: %lld"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "画像ファイルが見つからず、%lld 枚のスライドを入れられませんでした。"
+            "value" : "画像ファイルが見つからず、%lld枚のスライドを入れられませんでした。"
           }
         },
         "nb" : {
@@ -10572,7 +10572,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bilder som utelämnades eftersom bildfilen saknades: %lld"
+            "value" : "Slides som utelämnades eftersom bildfilen saknades: %lld"
           }
         },
         "th" : {
@@ -10590,7 +10590,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Số trang chiếu bị bỏ qua vì thiếu tệp ảnh: %lld"
+            "value" : "Số slide bị bỏ qua vì thiếu tệp ảnh: %lld"
           }
         },
         "zh-Hans" : {
@@ -10643,7 +10643,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Слайды, записи, расшифровки, конспекты и заметки"
+            "value" : "Слайды, записи, расшифровки, сводки и заметки"
           }
         },
         "es" : {
@@ -10655,7 +10655,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Folien, Aufnahmen, Mitschriften, Zusammenfassungen und Notizen"
+            "value" : "Folien, Aufnahmen, Transkripte, Zusammenfassungen und Notizen"
           }
         },
         "fr" : {
@@ -10679,7 +10679,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "สไลด์ เสียงที่อัด ข้อความที่ถอด สรุป และโน้ต"
+            "value" : "สไลด์ เสียงบันทึก ข้อความถอดเสียง สรุป และโน้ต"
           }
         },
         "vi" : {
@@ -10703,13 +10703,13 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Διαφάνειες, ηχογραφήσεις, απομαγνητοφωνήσεις, συνόψεις και σημειώσεις"
+            "value" : "Διαφάνειες, ηχογραφήσεις, μεταγραφές, συνόψεις και σημειώσεις"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kalvot, nauhoitteet, litteroinnit, tiivistelmät ja muistiinpanot"
+            "value" : "Kalvot, äänitteet, litteraatit, tiivistelmät ja muistiinpanot"
           }
         },
         "id" : {
@@ -10727,7 +10727,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dia's, opnames, transcripties, samenvattingen en notities"
+            "value" : "Dia's, opnamen, transcripties, samenvattingen en notities"
           }
         },
         "pl" : {
@@ -10780,7 +10780,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "発表の同期（オンのとき）"
+            "value" : "プレゼンの同期（オンのとき）"
           }
         },
         "ru" : {
@@ -10798,7 +10798,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Präsentations-Sync (wenn an)"
+            "value" : "Präsentationen synchronisieren (wenn an)"
           }
         },
         "fr" : {
@@ -10882,13 +10882,13 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Synkning av presentationer (när på)"
+            "value" : "Synkronisering av presentationer (när på)"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sunum eşzamanlama (açıkken)"
+            "value" : "Sunum senkronizasyonu (açıkken)"
           }
         }
       }
@@ -10971,7 +10971,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi mở app"
+            "value" : "Khi mở ứng dụng"
           }
         },
         "cs" : {
@@ -11543,7 +11543,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Camera mở ngay khi bạn mở app."
+            "value" : "Camera mở ngay khi bạn mở ứng dụng."
           }
         },
         "cs" : {
@@ -11567,7 +11567,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kamera aukeaa heti, kun avaat apin."
+            "value" : "Kamera aukeaa heti, kun avaat sovelluksen."
           }
         },
         "id" : {
@@ -11614,13 +11614,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenašly se žádné obrázky snímků k uložení."
+            "value" : "Nenašly se žádné obrázky slajdů k uložení."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fandt ingen diasbilleder at gemme."
+            "value" : "Fandt ingen slidebilleder at gemme."
           }
         },
         "de" : {
@@ -11656,13 +11656,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tallennettavia diakuvia ei löytynyt."
+            "value" : "Tallennettavia kalvokuvia ei löytynyt."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune image de diapositive à enregistrer n'a été trouvée."
+            "value" : "Aucune image de diapositive à enregistrer n’a été trouvée."
           }
         },
         "id" : {
@@ -11674,7 +11674,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessuna immagine delle slide da salvare."
+            "value" : "Nessuna immagine delle diapositive da salvare."
           }
         },
         "ja" : {
@@ -11734,13 +11734,13 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không tìm thấy ảnh trang chiếu nào để lưu."
+            "value" : "Không tìm thấy ảnh slide nào để lưu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "找不到可存储的幻灯片图片。"
+            "value" : "找不到可保存的幻灯片图片。"
           }
         },
         "zh-Hant" : {
@@ -11781,7 +11781,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "少し前まで撮っていた時やカレンダーの予定中はカメラから、それ以外は発表の一覧から始まります。"
+            "value" : "少し前まで撮っていたときやカレンダーの予定中はカメラから、それ以外はプレゼンの一覧から始まります。"
           }
         },
         "ru" : {
@@ -11817,13 +11817,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre a câmera se você acabou de capturar ou há um evento em andamento na agenda; senão, mostra suas apresentações."
+            "value" : "Abre a câmera se você acabou de capturar ou há um evento em andamento no calendário; senão, mostra suas apresentações."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ถ้าเพิ่งถ่ายหรือมีนัดในปฏิทินอยู่ตอนนี้ จะเปิดกล้องก่อน ไม่เช่นนั้นจะแสดงรายการงานนำเสนอ"
+            "value" : "ถ้าเพิ่งถ่ายหรือมีกิจกรรมในปฏิทินอยู่ตอนนี้ จะเปิดกล้องก่อน ไม่เช่นนั้นจะแสดงรายการงานนำเสนอ"
           }
         },
         "vi" : {
@@ -11847,7 +11847,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ανοίγει την κάμερα αν μόλις τραβούσατε ή αν τρέχει τώρα συμβάν ημερολογίου, αλλιώς τις παρουσιάσεις."
+            "value" : "Ανοίγει την κάμερα αν μόλις τραβούσατε ή αν υπάρχει τώρα γεγονός στο ημερολόγιο, αλλιώς τις παρουσιάσεις."
           }
         },
         "fi" : {
@@ -11924,7 +11924,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "発表の一覧から始まります。ウィジェット、コントロールセンター、ショートカットからはいつでもすぐ撮れます。"
+            "value" : "プレゼンの一覧から始まります。ウィジェット、コントロールセンター、ショートカットからはいつでもすぐ撮れます。"
           }
         },
         "ru" : {
@@ -11954,7 +11954,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra prima le presentazioni. Dal widget, da Centro di Controllo o da Comandi puoi sempre andare subito alla fotocamera."
+            "value" : "Mostra prima le presentazioni. Dal widget, da Centro di Controllo o da Comandi Rapidi puoi sempre andare subito alla fotocamera."
           }
         },
         "pt-BR" : {
@@ -11972,7 +11972,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hiện danh sách bài thuyết trình trước. Bạn luôn có thể chụp ngay từ widget, Trung tâm điều khiển hoặc Phím tắt."
+            "value" : "Hiện danh sách bài thuyết trình trước. Bạn luôn có thể chụp ngay từ tiện ích, Trung tâm điều khiển hoặc Phím tắt."
           }
         },
         "cs" : {
@@ -12032,7 +12032,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Önce sunumlarınızı gösterir. Widget'tan, Denetim Merkezi'nden veya Kestirmeler'den her zaman doğrudan çekebilirsiniz."
+            "value" : "Önce sunumlarınızı gösterir. Araç takımından, Denetim Merkezi'nden veya Kestirmeler'den her zaman doğrudan çekebilirsiniz."
           }
         }
       }
@@ -12103,7 +12103,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nomear pela Agenda"
+            "value" : "Nomear pelo Calendário"
           }
         },
         "th" : {
@@ -12210,7 +12210,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カレンダーをオンにすると、進行中の予定の名前を新しい発表の名前にします。予定はこのデバイスの中でだけ読み取ります。"
+            "value" : "カレンダーをオンにすると、進行中の予定の名前を新しいプレゼンの名前にします。予定はこのデバイスの中でだけ読み取ります。"
           }
         },
         "ru" : {
@@ -12228,7 +12228,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit Kalender heißen neue Präsentationen wie der laufende Termin. Termine werden nur auf diesem Gerät gelesen."
+            "value" : "Ist „Kalender“ aktiviert, werden neue Präsentationen nach dem laufenden Termin benannt. Termine werden nur auf diesem Gerät gelesen."
           }
         },
         "fr" : {
@@ -12246,13 +12246,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Com a Agenda ativada, novas apresentações recebem o nome do evento em andamento. Os eventos são lidos só neste dispositivo."
+            "value" : "Com o Calendário ativado, novas apresentações recebem o nome do evento em andamento. Os eventos são lidos só neste dispositivo."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เมื่อเปิดปฏิทิน งานนำเสนอใหม่จะใช้ชื่อนัดที่กำลังดำเนินอยู่ นัดจะถูกอ่านบนอุปกรณ์นี้เท่านั้น"
+            "value" : "เมื่อเปิดปฏิทิน งานนำเสนอใหม่จะใช้ชื่อกิจกรรมที่กำลังดำเนินอยู่ กิจกรรมจะถูกอ่านบนอุปกรณ์นี้เท่านั้น"
           }
         },
         "vi" : {
@@ -12276,7 +12276,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Με ενεργό το Ημερολόγιο, οι νέες παρουσιάσεις παίρνουν το όνομα του τρέχοντος συμβάντος. Τα συμβάντα διαβάζονται μόνο σε αυτή τη συσκευή."
+            "value" : "Με ενεργό το Ημερολόγιο, οι νέες παρουσιάσεις παίρνουν το όνομα του τρέχοντος γεγονότος. Τα γεγονότα διαβάζονται μόνο σε αυτή τη συσκευή."
           }
         },
         "fi" : {
@@ -12306,7 +12306,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Po włączeniu Kalendarza nowe prezentacje dostają nazwę trwającego wydarzenia. Wydarzenia są czytane tylko na tym urządzeniu."
+            "value" : "Po włączeniu Kalendarza nowe prezentacje dostają nazwę trwającego wydarzenia. Wydarzenia są odczytywane tylko na tym urządzeniu."
           }
         },
         "sv" : {
@@ -12389,7 +12389,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acesso à Agenda não permitido"
+            "value" : "Acesso ao Calendário não permitido"
           }
         },
         "th" : {
@@ -12532,13 +12532,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para usar nomes de eventos, permita acesso total à Agenda nos Ajustes."
+            "value" : "Para usar nomes de eventos, permita acesso total ao Calendário nos Ajustes."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "หากต้องการใช้ชื่อนัด โปรดอนุญาตการเข้าถึงปฏิทินทั้งหมดในการตั้งค่า"
+            "value" : "หากต้องการใช้ชื่อกิจกรรม โปรดอนุญาตการเข้าถึงปฏิทินทั้งหมดในการตั้งค่า"
           }
         },
         "vi" : {
@@ -12562,7 +12562,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Για να χρησιμοποιήσετε ονόματα συμβάντων, επιτρέψτε πλήρη πρόσβαση στο Ημερολόγιο από τις Ρυθμίσεις."
+            "value" : "Για να χρησιμοποιήσετε ονόματα γεγονότων, επιτρέψτε πλήρη πρόσβαση στο Ημερολόγιο από τις Ρυθμίσεις."
           }
         },
         "fi" : {
@@ -12747,7 +12747,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” devam et"
+            "value" : "“%@” sunumuna devam et"
           }
         }
       }
@@ -12824,7 +12824,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "การถ่าย"
+            "value" : "การถ่ายภาพ"
           }
         },
         "vi" : {
@@ -12842,7 +12842,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optagelse"
+            "value" : "Fotografering"
           }
         },
         "el" : {
@@ -12860,13 +12860,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pemotretan"
+            "value" : "Potret"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opptak"
+            "value" : "Fotografering"
           }
         },
         "nl" : {
@@ -12925,7 +12925,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "発表を無制限に"
+            "value" : "プレゼンを無制限に"
           }
         },
         "ru" : {
@@ -13092,7 +13092,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tout Plus inclus"
+            "value" : "Tout ce qu’inclut Plus"
           }
         },
         "it" : {
@@ -13140,7 +13140,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kaikki Plus-tilauksen edut"
+            "value" : "Kaikki Plusin edut"
           }
         },
         "id" : {
@@ -13253,7 +13253,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เก็บเลกเชอร์ทั้งเทอมหรือทุกเซสชันงานสัมมนาได้ไม่จำกัด"
+            "value" : "เก็บเลกเชอร์ทั้งเทอมหรือทุกเซสชันงานประชุมวิชาการได้ไม่จำกัด"
           }
         },
         "vi" : {
@@ -13396,7 +13396,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ลบเงาและความคมชัดที่จาง ให้ตัวอักษรชัดขึ้น"
+            "value" : "ลบเงาและคอนทราสต์ที่จาง ให้ตัวอักษรชัดขึ้น"
           }
         },
         "vi" : {
@@ -13420,7 +13420,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αφαιρεί σκιές και θολή αντίθεση για καθαρό κείμενο."
+            "value" : "Αφαιρεί σκιές και ξεθωριασμένη αντίθεση για καθαρό κείμενο."
           }
         },
         "fi" : {
@@ -13646,7 +13646,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Краткое изложение прямо на устройстве, ничего не отправляется."
+            "value" : "Сводка прямо на устройстве, ничего не отправляется."
           }
         },
         "es" : {
@@ -13736,7 +13736,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streszcza wystąpienia na urządzeniu, niczego nie wysyłając."
+            "value" : "Podsumowuje wystąpienia na urządzeniu, niczego nie wysyłając."
           }
         },
         "sv" : {
@@ -13789,7 +13789,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Экспорт слайдов, итогов и заметок одним файлом."
+            "value" : "Экспорт слайдов, сводок и заметок одним файлом."
           }
         },
         "es" : {
@@ -13926,7 +13926,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone・iPad・Macで同じ発表を見られます。"
+            "value" : "iPhone・iPad・Macで同じプレゼンを見られます。"
           }
         },
         "ru" : {
@@ -14379,7 +14379,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vos avis"
+            "value" : "Commentaires"
           }
         },
         "it" : {
@@ -14397,7 +14397,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ความคิดเห็น"
+            "value" : "ส่งความคิดเห็น"
           }
         },
         "vi" : {
@@ -14850,7 +14850,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Διορθωμένη"
+            "value" : "Βελτιωμένο"
           }
         },
         "fi" : {
@@ -14957,7 +14957,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "C'è qualcosa che non ti convince o che vorresti migliorare?\nAnche un piccolo suggerimento aiuta a rendere l'app migliore."
+            "value" : "C’è qualcosa che non ti convince o che vorresti migliorare?\nAnche un piccolo suggerimento aiuta a rendere l’app migliore."
           }
         },
         "pt-BR" : {
@@ -14969,7 +14969,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "มีอะไรที่ไม่สะดวก หรืออยากให้ปรับปรุงไหม\nข้อเสนอแนะเล็ก ๆ ก็ช่วยให้แอปดีขึ้นได้มาก"
+            "value" : "มีอะไรที่ไม่สะดวก หรืออยากให้ปรับปรุงไหม\nความคิดเห็นเล็ก ๆ ก็ช่วยให้แอปดีขึ้นได้มาก"
           }
         },
         "vi" : {
@@ -16407,7 +16407,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada foto é endireitada pelas bordas do slide e o texto é reconhecido para você poder pesquisar. «Texto mais nítido» remove sombras e contrastes esmaecidos."
+            "value" : "Cada foto é endireitada pelas bordas do slide e o texto é reconhecido para você poder pesquisar. “Texto mais nítido” remove sombras e contrastes esmaecidos."
           }
         },
         "th" : {
@@ -16645,7 +16645,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "照片已传送"
+            "value" : "照片已发送"
           }
         },
         "zh-Hant" : {
@@ -16657,7 +16657,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "写真を渡しました"
+            "value" : "写真を送りました"
           }
         },
         "ru" : {
@@ -16788,7 +16788,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法传送照片，请重试。"
+            "value" : "无法发送照片，请重试。"
           }
         },
         "zh-Hant" : {
@@ -16800,7 +16800,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "写真を渡せませんでした。もう一度お試しください。"
+            "value" : "写真を送れませんでした。もう一度お試しください。"
           }
         },
         "ru" : {
@@ -17974,7 +17974,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unire in una sola le %lld presentazioni selezionate?\nLe diapositive vengono accodate nell'ordine dell'elenco. L'operazione non si può annullare."
+            "value" : "Unire in una sola le %lld presentazioni selezionate?\nLe diapositive vengono accodate nell’ordine dell’elenco. L’operazione non si può annullare."
           }
         },
         "pt-BR" : {
@@ -18468,7 +18468,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Vill du radera den valda slidan?"
+                  "value" : "Vill du radera den valda sliden?"
                 }
               },
               "other" : {
@@ -18535,7 +18535,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Чтобы пользоваться саммари от ИИ, включите Apple Intelligence в Настройки > Apple Intelligence и Siri."
+            "value" : "Чтобы пользоваться сводкой от ИИ, включите Apple Intelligence в разделе «Настройки» > «Apple Intelligence и Siri»."
           }
         },
         "es" : {
@@ -18583,7 +18583,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shrnutí od AI zapneš v Nastavení > Apple Intelligence a Siri zapnutím Apple Intelligence."
+            "value" : "Chceš-li používat Shrnutí od AI, zapni Apple Intelligence v Nastavení > Apple Intelligence a Siri."
           }
         },
         "da" : {
@@ -18625,7 +18625,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aby korzystać z podsumowań AI, włącz Apple Intelligence w Ustawienia > Apple Intelligence i Siri."
+            "value" : "Aby korzystać z podsumowań AI, włącz Apple Intelligence w: Ustawienia > Apple Intelligence i Siri."
           }
         },
         "sv" : {
@@ -18696,7 +18696,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrir les réglages"
+            "value" : "Ouvrir Réglages"
           }
         },
         "it" : {
@@ -18844,7 +18844,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consenti l'accesso al riconoscimento vocale in Impostazioni."
+            "value" : "Consenti l’accesso al riconoscimento vocale in Impostazioni."
           }
         },
         "pt-BR" : {
@@ -18939,7 +18939,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A “Received Feedback” menu will appear below."
+            "value" : "A ‘Received Feedback’ menu will appear below."
           }
         },
         "zh-Hans" : {
@@ -18993,7 +18993,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um menu «Comentários recebidos» vai aparecer abaixo."
+            "value" : "Um menu “Comentários recebidos” vai aparecer abaixo."
           }
         },
         "th" : {
@@ -19333,7 +19333,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Klaar"
+            "value" : "Gereed"
           }
         },
         "pl" : {
@@ -19391,7 +19391,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Саммари"
+            "value" : "Сводка"
           }
         },
         "es" : {
@@ -19533,7 +19533,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пока не из чего делать выводы. Дождитесь распознавания текста на слайдах или расшифруйте запись и повторите попытку."
+            "value" : "Пока не из чего составлять сводку. Дождитесь распознавания текста на слайдах или расшифруйте запись и повторите попытку."
           }
         },
         "es" : {
@@ -19557,7 +19557,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non c'è ancora nulla da riassumere. Attendi il riconoscimento del testo delle diapositive o trascrivi una registrazione, poi riprova."
+            "value" : "Non c’è ancora nulla da riassumere. Attendi il riconoscimento del testo delle diapositive o trascrivi una registrazione, poi riprova."
           }
         },
         "pt-BR" : {
@@ -19569,7 +19569,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ยังไม่มีเนื้อหาให้สรุป รอให้จดจำข้อความบนสไลด์เสร็จ หรือถอดเสียงจากการบันทึกก่อน แล้วลองอีกครั้ง"
+            "value" : "ยังไม่มีเนื้อหาให้สรุป รอให้จดจำข้อความบนสไลด์เสร็จ หรือถอดเสียงจากเสียงบันทึกก่อน แล้วลองอีกครั้ง"
           }
         },
         "vi" : {
@@ -19623,7 +19623,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie ma jeszcze czego podsumować. Poczekaj na rozpoznanie tekstu ze slajdów lub przepisz nagranie i spróbuj ponownie."
+            "value" : "Nie ma jeszcze czego podsumować. Poczekaj na rozpoznanie tekstu ze slajdów lub transkrybuj nagranie i spróbuj ponownie."
           }
         },
         "sv" : {
@@ -19837,7 +19837,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Donner votre avis"
+            "value" : "Laisser un commentaire"
           }
         },
         "it" : {
@@ -20139,7 +20139,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ลบการบันทึกเสียงนี้ไหม"
+            "value" : "ลบเสียงบันทึกนี้ไหม"
           }
         },
         "vi" : {
@@ -20342,7 +20342,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vill du radera den här slidan?"
+            "value" : "Vill du radera den här sliden?"
           }
         },
         "tr" : {
@@ -20484,7 +20484,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spela upp från den här slidan"
+            "value" : "Spela upp från den här sliden"
           }
         },
         "tr" : {
@@ -20620,13 +20620,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Powiedziane przy tym slajdzie"
+            "value" : "Co powiedziano przy tym slajdzie"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sagt på den här slidan"
+            "value" : "Sagt på den här sliden"
           }
         },
         "tr" : {
@@ -21426,7 +21426,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossibile caricare l'immagine"
+            "value" : "Impossibile caricare l’immagine"
           }
         },
         "pt-BR" : {
@@ -21556,7 +21556,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sobald du wieder online bist, wird erneut abgeglichen."
+            "value" : "Sobald du wieder online bist, wird erneut synchronisiert."
           }
         },
         "fr" : {
@@ -21752,7 +21752,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tauko"
+            "value" : "Keskeytä"
           }
         },
         "id" : {
@@ -21782,7 +21782,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paus"
+            "value" : "Pausa"
           }
         },
         "tr" : {
@@ -22583,7 +22583,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rút ra các ý chính từ chữ trên slide và văn bản chép lời. Mọi thứ được xử lý ngay trên thiết bị của bạn."
+            "value" : "Rút ra các ý chính từ chữ trên slide và bản chép lời. Mọi thứ được xử lý ngay trên thiết bị của bạn."
           }
         },
         "cs" : {
@@ -23286,7 +23286,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O slide não foi detectado, então esta é a foto original. Você pode definir os cantos em «Ajustar cantos»."
+            "value" : "O slide não foi detectado, então esta é a foto original. Você pode definir os cantos em “Ajustar cantos”."
           }
         },
         "th" : {
@@ -23352,7 +23352,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slidan kändes inte igen, så det här är originalfotot. Du kan ställa in hörnen själv under Justera hörn."
+            "value" : "Sliden kändes inte igen, så det här är originalfotot. Du kan ställa in hörnen själv under Justera hörn."
           }
         },
         "tr" : {
@@ -23924,7 +23924,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Placera slidan i ramen"
+            "value" : "Placera sliden i ramen"
           }
         },
         "tr" : {
@@ -23947,7 +23947,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Organize in CatchSlide"
+            "value" : "Organise in CatchSlide"
           }
         },
         "zh-Hans" : {
@@ -24105,13 +24105,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Open CatchSlide to find %lld photo\norganised in “%@”."
+                  "value" : "Open CatchSlide to find %lld photo\norganised in ‘%@’."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Open CatchSlide to find %lld photos\norganised in “%@”."
+                  "value" : "Open CatchSlide to find %lld photos\norganised in ‘%@’."
                 }
               }
             }
@@ -24279,19 +24279,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Abra o CatchSlide para encontrar %lld foto\norganizada em «%@»."
+                  "value" : "Abra o CatchSlide para encontrar %lld foto\norganizada em “%@”."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Abra o CatchSlide para encontrar %lld fotos\norganizadas em «%@»."
+                  "value" : "Abra o CatchSlide para encontrar %lld fotos\norganizadas em “%@”."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Abra o CatchSlide para encontrar %lld fotos\norganizadas em «%@»."
+                  "value" : "Abra o CatchSlide para encontrar %lld fotos\norganizadas em “%@”."
                 }
               }
             }
@@ -24598,7 +24598,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đang đọc slide và văn bản chép lời…"
+            "value" : "Đang đọc slide và bản chép lời…"
           }
         },
         "cs" : {
@@ -25020,7 +25020,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ใช้"
+            "value" : "ปรับใช้"
           }
         },
         "vi" : {
@@ -25567,7 +25567,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jetzt abgleichen"
+            "value" : "Jetzt synchronisieren"
           }
         },
         "fr" : {
@@ -26293,7 +26293,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'accesso alla fotocamera non è consentito.\nConsentilo in Impostazioni."
+            "value" : "L’accesso alla fotocamera non è consentito.\nConsentilo in Impostazioni."
           }
         },
         "pt-BR" : {
@@ -27589,13 +27589,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "รายการบันทึกเสียง"
+            "value" : "รายการเสียงบันทึก"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Danh sách ghi âm"
+            "value" : "Danh sách bản ghi âm"
           }
         },
         "cs" : {
@@ -27773,7 +27773,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ส่งออกไฟล์บันทึกเสียง"
+            "value" : "ส่งออกเสียงบันทึก"
           }
         },
         "tr" : {
@@ -28181,7 +28181,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μη έγκυρη διαδρομή εγγραφής ZIP: %@"
+            "value" : "Μη έγκυρη διαδρομή καταχώρισης ZIP: %@"
           }
         },
         "fi" : {
@@ -28193,7 +28193,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Path entri ZIP tidak valid: %@"
+            "value" : "Jalur entri ZIP tidak valid: %@"
           }
         },
         "nb" : {
@@ -28431,7 +28431,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "VoiceOver legge ogni pulsante e dettaglio, nell'ordine giusto."
+            "value" : "VoiceOver legge ogni pulsante e dettaglio, nell’ordine giusto."
           }
         },
         "pt-BR" : {
@@ -28538,7 +28538,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "適配大字體的畫面"
+            "value" : "支援大字體的畫面"
           }
         },
         "ja" : {
@@ -29200,7 +29200,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lettlest farger"
+            "value" : "Lettleste farger"
           }
         },
         "nl" : {
@@ -29301,7 +29301,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เพิ่มคอนทราสต์ หรือแม้แยกสีได้ยาก ก็ยังอ่านเนื้อหาได้ชัดเจน"
+            "value" : "แม้เพิ่มคอนทราสต์หรือแยกสีได้ยาก ก็ยังอ่านเนื้อหาได้ชัดเจน"
           }
         },
         "vi" : {
@@ -29581,7 +29581,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ative «Reduzir Movimento» para efeitos de tela mais suaves."
+            "value" : "Ative “Reduzir Movimento” para efeitos de tela mais suaves."
           }
         },
         "th" : {
@@ -30016,7 +30016,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "รองรับหลายภาษาขึ้น"
+            "value" : "รองรับภาษาเพิ่มขึ้น"
           }
         },
         "vi" : {
@@ -30123,7 +30123,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приложение стало доступно на новых языках."
+            "value" : "Приложение станет доступно на новых языках."
           }
         },
         "es" : {
@@ -30147,7 +30147,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa l'app in più lingue."
+            "value" : "Usa l’app in più lingue."
           }
         },
         "pt-BR" : {
@@ -30171,7 +30171,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikace je nově dostupná v dalších jazycích."
+            "value" : "Používej aplikaci v dalších jazycích."
           }
         },
         "da" : {
@@ -30213,7 +30213,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacja jest teraz dostępna w kolejnych językach."
+            "value" : "Korzystaj z aplikacji w kolejnych językach."
           }
         },
         "sv" : {
@@ -30433,7 +30433,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una breve panoramica di cosa puoi fare la prima volta che apri l'app."
+            "value" : "Una breve panoramica di cosa puoi fare la prima volta che apri l’app."
           }
         },
         "pt-BR" : {
@@ -30719,7 +30719,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scopri le novità la prima volta che apri l'app dopo un aggiornamento."
+            "value" : "Scopri le novità la prima volta che apri l’app dopo un aggiornamento."
           }
         },
         "pt-BR" : {
@@ -31226,7 +31226,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siri ve Kısayollar"
+            "value" : "Siri ve Kestirmeler"
           }
         }
       }
@@ -31243,7 +31243,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ask Siri or run a shortcut to start capturing slides right away."
+            "value" : "Ask Siri or run a shortcut to start capturing slides straight away."
           }
         },
         "zh-Hans" : {
@@ -31267,7 +31267,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Попросите Siri или запустите команду, чтобы сразу начать снимать слайды."
+            "value" : "Попросите Siri или запустите быструю команду, чтобы сразу начать снимать слайды."
           }
         },
         "es" : {
@@ -31369,7 +31369,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siri'ye söyleyin ya da bir kısayol çalıştırıp hemen slayt çekmeye başlayın."
+            "value" : "Siri'ye söyleyin ya da bir kestirme çalıştırıp hemen slayt çekmeye başlayın."
           }
         }
       }
@@ -31529,7 +31529,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save your presentations to a file and bring them back anytime."
+            "value" : "Save your presentations to a file and bring them back at any time."
           }
         },
         "zh-Hans" : {
@@ -31696,7 +31696,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Блокировка Face ID"
+            "value" : "Блокировка с Face ID"
           }
         },
         "es" : {
@@ -31732,7 +31732,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ล็อกด้วย Face ID"
+            "value" : "ล็อคด้วย Face ID"
           }
         },
         "vi" : {
@@ -31839,7 +31839,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закройте приложение с помощью Face ID или Touch ID, чтобы презентации оставались личными."
+            "value" : "Заблокируйте приложение с помощью Face ID или Touch ID, чтобы презентации оставались личными."
           }
         },
         "es" : {
@@ -31863,7 +31863,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blocca l'app con Face ID o Touch ID per proteggere le tue presentazioni."
+            "value" : "Blocca l’app con Face ID o Touch ID per proteggere le tue presentazioni."
           }
         },
         "pt-BR" : {
@@ -31875,7 +31875,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ล็อกแอปด้วย Face ID หรือ Touch ID เพื่อปกป้องงานนำเสนอของคุณ"
+            "value" : "ล็อคแอปด้วย Face ID หรือ Touch ID เพื่อปกป้องงานนำเสนอของคุณ"
           }
         },
         "vi" : {
@@ -31970,7 +31970,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "適配摺疊式 iPhone"
+            "value" : "支援摺疊式 iPhone"
           }
         },
         "ja" : {
@@ -32435,7 +32435,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancella tutte le tue presentazioni direttamente dall'app, quando vuoi."
+            "value" : "Cancella tutte le tue presentazioni direttamente dall’app, quando vuoi."
           }
         },
         "pt-BR" : {
@@ -32721,13 +32721,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se l'app si chiude mentre catturi, le diapositive già scattate vengono conservate."
+            "value" : "Se l’app si chiude mentre catturi, le diapositive già scattate vengono conservate."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se o app fechar durante a captura, os slides que você já tirou são mantidos."
+            "value" : "Se o app fechar durante a captura, os slides que você já capturou são mantidos."
           }
         },
         "th" : {
@@ -32787,7 +32787,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jeśli aplikacja zamknie się w trakcie fotografowania, zrobione slajdy zostaną zachowane."
+            "value" : "Jeśli aplikacja zamknie się w trakcie fotografowania, zrobione zdjęcia slajdów zostaną zachowane."
           }
         },
         "sv" : {
@@ -32875,7 +32875,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บันทึก"
+            "value" : "โน้ต"
           }
         },
         "vi" : {
@@ -32963,13 +32963,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "为这页添加备注"
+            "value" : "为这张幻灯片添加备注"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "為這頁加上備註"
+            "value" : "為這張投影片加上備註"
           }
         },
         "ja" : {
@@ -33005,7 +33005,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aggiungi una nota a questa slide"
+            "value" : "Aggiungi una nota a questa diapositiva"
           }
         },
         "pt-BR" : {
@@ -33017,25 +33017,25 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "จดบันทึกสไลด์นี้"
+            "value" : "จดโน้ตในสไลด์นี้"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thêm ghi chú cho trang chiếu này"
+            "value" : "Thêm ghi chú cho slide này"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přidat poznámku ke snímku"
+            "value" : "Přidat poznámku ke slajdu"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tilføj en note til dette dias"
+            "value" : "Tilføj en note til denne slide"
           }
         },
         "el" : {
@@ -33047,7 +33047,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lisää muistiinpano tähän diaan"
+            "value" : "Lisää muistiinpano tähän kalvoon"
           }
         },
         "id" : {
@@ -33077,7 +33077,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lägg till en anteckning på bilden"
+            "value" : "Lägg till en anteckning på den här sliden"
           }
         },
         "tr" : {
@@ -33105,13 +33105,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "为刚拍的这页添加备注"
+            "value" : "为刚拍的幻灯片添加备注"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "為剛拍的這頁加上備註"
+            "value" : "為剛拍的投影片加上備註"
           }
         },
         "ja" : {
@@ -33129,7 +33129,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nota para la diapositiva que acabas de tomar"
+            "value" : "Nota para la diapositiva que acabas de capturar"
           }
         },
         "de" : {
@@ -33147,37 +33147,37 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nota sulla slide appena scattata"
+            "value" : "Nota sulla diapositiva appena scattata"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nota no slide que você acabou de tirar"
+            "value" : "Nota no slide que você acabou de capturar"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "จดบันทึกสไลด์ที่เพิ่งถ่าย"
+            "value" : "จดโน้ตในสไลด์ที่เพิ่งถ่าย"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ghi chú cho trang chiếu vừa chụp"
+            "value" : "Ghi chú cho slide vừa chụp"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poznámka k právě vyfocenému snímku"
+            "value" : "Poznámka k právě vyfocenému slajdu"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Note til diaset, du lige har taget"
+            "value" : "Note til den slide, du lige har taget"
           }
         },
         "el" : {
@@ -33189,7 +33189,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muistiinpano juuri otettuun diaan"
+            "value" : "Muistiinpano juuri kuvattuun kalvoon"
           }
         },
         "id" : {
@@ -33213,19 +33213,19 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notatka do właśnie zrobionego slajdu"
+            "value" : "Notatka do właśnie sfotografowanego slajdu"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anteckning till bilden du just tog"
+            "value" : "Anteckning till sliden du just tog"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az önce çektiğin slayta not"
+            "value" : "Az önce çektiğiniz slayta not"
           }
         }
       }
@@ -33301,7 +33301,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "มีบันทึก"
+            "value" : "มีโน้ต"
           }
         },
         "vi" : {
@@ -33381,25 +33381,25 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Zatím máte uložený %lld snímek"
+                  "value" : "Zatím máš uložený %lld slajd"
                 }
               },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Zatím máte uložené %lld snímky"
+                  "value" : "Zatím máš uložené %lld slajdy"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Zatím máte uložených %lld snímků"
+                  "value" : "Zatím máš uloženo %lld slajdu"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Zatím máte uložených %lld snímků"
+                  "value" : "Zatím máš uložených %lld slajdů"
                 }
               }
             }
@@ -33447,13 +33447,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Έχετε ήδη αποτυπώσει %lld διαφάνεια"
+                  "value" : "Έχετε τραβήξει %lld διαφάνεια μέχρι τώρα"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Έχετε ήδη αποτυπώσει %lld διαφάνειες"
+                  "value" : "Έχετε τραβήξει %lld διαφάνειες μέχρι τώρα"
                 }
               }
             }
@@ -33525,13 +33525,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Olet tallentanut jo %lld dian"
+                  "value" : "Olet tallentanut jo %lld kalvon"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Olet tallentanut jo %lld diaa"
+                  "value" : "Olet tallentanut jo %lld kalvoa"
                 }
               }
             }
@@ -33564,7 +33564,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kamu sudah menyimpan %lld slide"
+            "value" : "Anda sudah menyimpan %lld slide"
           }
         },
         "it" : {
@@ -33573,19 +33573,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Finora hai catturato %lld slide"
+                  "value" : "Finora hai catturato %lld diapositiva"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Finora hai catturato %lld slide"
+                  "value" : "Finora hai catturato %lld diapositive"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Finora hai catturato %lld slide"
+                  "value" : "Finora hai catturato %lld diapositive"
                 }
               }
             }
@@ -33594,7 +33594,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "これまでに%lld枚のスライドを残しました"
+            "value" : "これまでに%lld枚のスライドを撮りました"
           }
         },
         "ko" : {
@@ -33729,13 +33729,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Du har fångat %lld bild hittills"
+                  "value" : "Du har fotat %lld slide hittills"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Du har fångat %lld bilder hittills"
+                  "value" : "Du har fotat %lld slides hittills"
                 }
               }
             }
@@ -33744,7 +33744,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "คุณเก็บสไลด์ไว้แล้ว %lld หน้า"
+            "value" : "คุณถ่ายสไลด์ไว้แล้ว %lld สไลด์"
           }
         },
         "tr" : {
@@ -33753,13 +33753,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Şimdiye kadar %lld slayt kaydettin"
+                  "value" : "Şimdiye kadar %lld slayt kaydettiniz"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Şimdiye kadar %lld slayt kaydettin"
+                  "value" : "Şimdiye kadar %lld slayt kaydettiniz"
                 }
               }
             }
@@ -33768,19 +33768,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bạn đã lưu lại %lld trang chiếu"
+            "value" : "Đến nay bạn đã chụp %lld slide"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你已经拍下了 %lld 页幻灯片"
+            "value" : "你已经拍下了 %lld 张幻灯片"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你已經拍下了 %lld 頁簡報"
+            "value" : "你已經拍下了 %lld 張投影片"
           }
         }
       }
@@ -33821,7 +33821,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Еще"
+            "value" : "Ещё"
           }
         },
         "es" : {
@@ -33839,7 +33839,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plus"
+            "value" : "Plus d’options"
           }
         },
         "it" : {
@@ -33869,7 +33869,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Další"
+            "value" : "Více"
           }
         },
         "da" : {
@@ -34107,7 +34107,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Автосъемка"
+            "value" : "Автосъёмка"
           }
         },
         "es" : {
@@ -34161,7 +34161,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatisk optagelse"
+            "value" : "Automatisk fotografering"
           }
         },
         "el" : {
@@ -34185,7 +34185,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatisk opptak"
+            "value" : "Automatisk fotografering"
           }
         },
         "nl" : {
@@ -34203,7 +34203,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Automatisk tagning"
+            "value" : "Automatisk fotografering"
           }
         },
         "tr" : {
@@ -34560,7 +34560,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vedi slide scattate"
+            "value" : "Vedi diapositive scattate"
           }
         },
         "pt-BR" : {
@@ -34578,19 +34578,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xem trang chiếu đã chụp"
+            "value" : "Xem slide đã chụp"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zobrazit vyfocené snímky"
+            "value" : "Zobrazit vyfocené slajdy"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se optagne slides"
+            "value" : "Se de slides, du har taget"
           }
         },
         "el" : {
@@ -34602,7 +34602,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Näytä kuvatut diat"
+            "value" : "Näytä kuvatut kalvot"
           }
         },
         "id" : {
@@ -34626,13 +34626,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokaż zrobione slajdy"
+            "value" : "Pokaż sfotografowane slajdy"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Visa tagna bilder"
+            "value" : "Visa fotade slides"
           }
         },
         "tr" : {
@@ -34769,7 +34769,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przesuń wcześniej"
+            "value" : "Przesuń bliżej początku"
           }
         },
         "sv" : {
@@ -34912,7 +34912,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przesuń później"
+            "value" : "Przesuń bliżej końca"
           }
         },
         "sv" : {
@@ -36505,7 +36505,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hledá v textu na slajdech a ve vašich poznámkách."
+            "value" : "Hledá v textu na slajdech a ve tvých poznámkách."
           }
         },
         "da" : {
@@ -36619,7 +36619,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slaytlarındaki yazıda ve notlarında arar."
+            "value" : "Slaytlarınızdaki yazıda ve notlarınızda arar."
           }
         },
         "vi" : {
@@ -36961,7 +36961,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No slides contain “%@”."
+            "value" : "No slides contain ‘%@’."
           }
         },
         "es" : {
@@ -36991,7 +36991,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessuna diapositiva contiene “%@”."
+            "value" : "Nessuna diapositiva contiene «%@»."
           }
         },
         "ja" : {
@@ -37103,7 +37103,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Found %2$lld slides with “%1$@”."
+            "value" : "Found %2$lld slides with ‘%1$@’."
           }
         },
         "es" : {
@@ -37133,7 +37133,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trovate %2$lld diapositive con “%1$@”."
+            "value" : "Trovate %2$lld diapositive con «%1$@»."
           }
         },
         "ja" : {
@@ -37411,7 +37411,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foto slide"
+            "value" : "Potret slide"
           }
         },
         "it" : {
@@ -37499,7 +37499,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hned otevře fotoaparát a můžete fotit slajdy."
+            "value" : "Hned otevře fotoaparát a můžeš fotit slajdy."
           }
         },
         "da" : {
@@ -37529,7 +37529,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens the camera right away to capture slides."
+            "value" : "Opens the camera straight away to capture slides."
           }
         },
         "es" : {
@@ -37553,7 +37553,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Langsung membuka kamera untuk memfoto slide."
+            "value" : "Langsung membuka kamera untuk memotret slide."
           }
         },
         "it" : {
@@ -37695,7 +37695,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foto slide"
+            "value" : "Potret slide"
           }
         },
         "it" : {
@@ -37938,7 +37938,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slovo, které se má hledat v textu slajdů nebo ve vašich poznámkách"
+            "value" : "Slovo, které se má hledat v textu slajdů nebo ve tvých poznámkách"
           }
         },
         "da" : {
@@ -38058,7 +38058,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slaytlardaki yazıda veya notlarında aranacak kelime"
+            "value" : "Slaytlardaki yazıda veya notlarınızda aranacak kelime"
           }
         },
         "vi" : {
@@ -38093,7 +38093,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbner en optaget slide i appen."
+            "value" : "Åbner en slide, du har taget, i appen."
           }
         },
         "de" : {
@@ -38129,7 +38129,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa kuvatun kalvon apissa."
+            "value" : "Avaa kuvatun kalvon sovelluksessa."
           }
         },
         "fr" : {
@@ -38141,7 +38141,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Membuka slide yang sudah difoto di app."
+            "value" : "Membuka slide yang sudah dipotret di app."
           }
         },
         "it" : {
@@ -38207,7 +38207,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Çektiğin bir slaytı uygulamada açar."
+            "value" : "Çektiğiniz bir slaytı uygulamada açar."
           }
         },
         "vi" : {
@@ -38236,7 +38236,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slajd, který chcete otevřít"
+            "value" : "Slajd, který chceš otevřít"
           }
         },
         "da" : {
@@ -38427,7 +38427,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kysy Siriltä ilman apin nimeä"
+            "value" : "Kysy Siriltä ilman sovelluksen nimeä"
           }
         },
         "fr" : {
@@ -38534,7 +38534,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siri najde a otevře vaše slajdy, i když neřeknete název aplikace."
+            "value" : "Siri najde a otevře tvoje slajdy, i když neřekneš název aplikace."
           }
         },
         "da" : {
@@ -38576,7 +38576,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siri löytää ja avaa kalvosi, vaikka et sanoisi apin nimeä."
+            "value" : "Siri löytää ja avaa kalvosi, vaikka et sanoisi sovelluksen nimeä."
           }
         },
         "fr" : {
@@ -38654,7 +38654,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uygulamanın adını söylemesen de Siri slaytlarını bulup açar."
+            "value" : "Uygulamanın adını söylemeseniz de Siri slaytlarınızı bulup açar."
           }
         },
         "vi" : {
@@ -39470,7 +39470,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "U tohoto Apple účtu jsme nenašli žádné nákupy."
+            "value" : "U tohoto účtu Apple jsme nenašli žádné nákupy."
           }
         },
         "da" : {
@@ -39796,7 +39796,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Właśnie zrobione slajdy zapisaliśmy w najnowszej prezentacji. Aby zrobić z nich nową prezentację, potrzebujesz Plus."
+            "value" : "Właśnie sfotografowane slajdy zapisaliśmy w najnowszej prezentacji. Aby zrobić z nich nową prezentację, potrzebujesz Plus."
           }
         },
         "sv" : {
@@ -40310,7 +40310,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เก็บได้ทั้งภาคเรียนหรือทั้งงานสัมมนา ตัวอักษรคมชัดขึ้น"
+            "value" : "เก็บได้ทั้งภาคเรียนหรือทั้งงานประชุมวิชาการ ตัวอักษรคมชัดขึ้น"
           }
         },
         "vi" : {
@@ -40642,7 +40642,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upgraden naar Pro voor altijd"
+            "value" : "Upgrade naar Pro levenslang"
           }
         },
         "pl" : {
@@ -40784,7 +40784,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koop voor altijd"
+            "value" : "Koop levenslang"
           }
         },
         "pl" : {
@@ -40990,31 +40990,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver también mensual"
+            "value" : "Ver también el plan mensual"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auch monatlich zeigen"
+            "value" : "Auch Monatsabo anzeigen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voir aussi mensuel"
+            "value" : "Voir aussi l’offre mensuelle"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra anche mensile"
+            "value" : "Mostra anche il piano mensile"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver também mensal"
+            "value" : "Ver também o plano mensal"
           }
         },
         "th" : {
@@ -41540,7 +41540,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在載入價格⋯"
+            "value" : "正在載入價格…"
           }
         },
         "ja" : {
@@ -41606,7 +41606,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Henter priser …"
+            "value" : "Henter priser…"
           }
         },
         "el" : {
@@ -41706,7 +41706,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Tarife konnten nicht geladen werden. Prüf deine Internetverbindung und versuch es erneut."
+            "value" : "Die Tarife konnten nicht geladen werden. Prüfe deine Internetverbindung und versuche es erneut."
           }
         },
         "fr" : {
@@ -42026,7 +42026,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Předplatné se automaticky obnovuje za stejnou cenu, pokud ho nezrušíš nejpozději 24 hodin před koncem období, a platí se z tvého Apple účtu. Spravovat a rušit ho můžeš v nastavení účtu App Store. Navždy je jednorázový nákup, ne předplatné."
+            "value" : "Předplatné se automaticky obnovuje za stejnou cenu, pokud ho nezrušíš nejpozději 24 hodin před koncem období, a platí se z tvého účtu Apple. Spravovat a rušit ho můžeš v nastavení účtu App Store. Navždy je jednorázový nákup, ne předplatné."
           }
         },
         "da" : {
@@ -42062,7 +42062,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abonnementen worden automatisch verlengd tegen dezelfde prijs, tenzij je ze uiterlijk 24 uur voor het einde van de periode opzegt, en worden via je Apple Account afgerekend. Beheer of zeg ze op in de instellingen van je App Store-account. Voor altijd is een eenmalige aankoop, geen abonnement."
+            "value" : "Abonnementen worden automatisch verlengd tegen dezelfde prijs, tenzij je ze uiterlijk 24 uur voor het einde van de periode opzegt, en worden via je Apple Account afgerekend. Beheer of zeg ze op in de instellingen van je App Store-account. Levenslang is een eenmalige aankoop, geen abonnement."
           }
         },
         "pl" : {
@@ -42440,7 +42440,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ปรับมุมมอง · ไร้เสียง · ถ่ายอัตโนมัติ"
+            "value" : "ปรับให้ตรง · เงียบ · ถ่ายอัตโนมัติ"
           }
         },
         "vi" : {
@@ -42458,7 +42458,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Udretning · lydløs · automatisk optagelse"
+            "value" : "Udretning · lydløs · automatisk fotografering"
           }
         },
         "el" : {
@@ -42482,7 +42482,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oppretting · lydløst · automatisk opptak"
+            "value" : "Oppretting · lydløst · automatisk fotografering"
           }
         },
         "nl" : {
@@ -42500,7 +42500,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uppriktning · ljudlöst · automatisk tagning"
+            "value" : "Upprätning · ljudlöst · automatisk fotografering"
           }
         },
         "tr" : {
@@ -42670,19 +42670,19 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从照片导入 · 共享扩展 · 小组件"
+            "value" : "从照片导入 · 共享表单 · 小组件"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "從照片匯入 · 分享延伸功能 · 小工具"
+            "value" : "從照片匯入 · 分享表單 · 小工具"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "写真から読み込み・共有機能拡張・ウィジェット"
+            "value" : "写真から読み込み・共有シート・ウィジェット"
           }
         },
         "ru" : {
@@ -42742,7 +42742,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Import fra Fotos · Del · widgets"
+            "value" : "Import fra Fotos · delingsmenu · widgets"
           }
         },
         "el" : {
@@ -42754,7 +42754,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tuonti Kuvista · Jaa · widgetit"
+            "value" : "Tuonti Kuvista · jakovalikko · widgetit"
           }
         },
         "id" : {
@@ -42766,31 +42766,31 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Import fra Bilder · Del · widgeter"
+            "value" : "Import fra Bilder · delingsmeny · widgeter"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importeren uit Foto's · Deel · widgets"
+            "value" : "Importeren uit Foto's · deelmenu · widgets"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Import ze Zdjęć · Udostępnij · widżety"
+            "value" : "Import ze Zdjęć · arkusz udostępniania · widżety"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Import från Bilder · Dela · widgetar"
+            "value" : "Import från Bilder · delningsmenyn · widgetar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotoğraflar'dan içe aktarma · Paylaş · widget'lar"
+            "value" : "Fotoğraflar'dan içe aktarma · Paylaş · araç takımları"
           }
         }
       }
@@ -42812,7 +42812,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "分享图片 · PDF 每页一张"
+            "value" : "共享图片 · PDF 每页一张"
           }
         },
         "zh-Hant" : {
@@ -42830,7 +42830,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отправка картинок · PDF по одному"
+            "value" : "Отправка изображений · PDF по одному"
           }
         },
         "es" : {
@@ -44340,7 +44340,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zrealizuj kod"
+            "value" : "Wykorzystaj kod"
           }
         },
         "sv" : {
@@ -44476,7 +44476,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yapay zekâyla tekrar soruları oluştur"
+            "value" : "Yapay zekayla tekrar soruları oluştur"
           }
         },
         "vi" : {
@@ -44600,7 +44600,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ИИ-сводка и вопросы для повторения"
+            "value" : "Сводка от ИИ и вопросы для повторения"
           }
         },
         "sv" : {
@@ -44618,7 +44618,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yapay zekâ özeti ve tekrar soruları"
+            "value" : "Yapay Zeka Özeti ve tekrar soruları"
           }
         },
         "vi" : {
@@ -44700,7 +44700,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Belajar dari slide yang kamu potret di iPhone"
+            "value" : "Belajar dari slide yang Anda potret di iPhone"
           }
         },
         "it" : {
@@ -44730,7 +44730,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ucz się ze slajdów zrobionych iPhone’em"
+            "value" : "Ucz się ze slajdów sfotografowanych iPhone’em"
           }
         },
         "pt-BR" : {
@@ -45220,7 +45220,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resumér forelæsninger og få et repetitionsspørgsmål til hvert slide – direkte på enheden"
+            "value" : "Resumér forelæsninger og få et repetitionsspørgsmål til hver slide – direkte på enheden"
           }
         },
         "de" : {
@@ -45304,13 +45304,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resuma suas aulas e receba uma pergunta de revisão por slide, tudo no seu aparelho"
+            "value" : "Resuma suas aulas e receba uma pergunta de revisão por slide, tudo no seu dispositivo"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Краткое содержание лекций и вопрос к каждому слайду прямо на устройстве"
+            "value" : "Сводка лекций и вопрос к каждому слайду прямо на устройстве"
           }
         },
         "sv" : {
@@ -45694,7 +45694,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ulangi lagi"
+            "value" : "Perlu diulang"
           }
         },
         "it" : {
@@ -46776,7 +46776,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zapni v Nastavení synchronizaci s iCloudem a objeví se tu slajdy z přednášek vyfocené iPhonem nebo iPadem. Můžeš také importovat fotky."
+            "value" : "Zapni v Nastavení synchronizaci iCloudu a objeví se tu slajdy z přednášek vyfocené iPhonem nebo iPadem. Můžeš také importovat fotky."
           }
         },
         "da" : {
@@ -46818,7 +46818,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laita iCloud-synkronointi päälle asetuksista, niin iPhonella tai iPadilla kuvaamasi luentokalvot kertyvät tänne. Voit myös tuoda kuvia."
+            "value" : "Ota iCloud-synkronointi käyttöön Asetuksissa, niin iPhonella tai iPadilla kuvaamasi luentokalvot kertyvät tänne. Voit myös tuoda kuvia."
           }
         },
         "fr" : {
@@ -46830,7 +46830,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nyalakan Sinkronisasi iCloud di Pengaturan, dan slide kuliah yang kamu potret dengan iPhone atau iPad akan muncul di sini. Kamu juga bisa mengimpor foto."
+            "value" : "Nyalakan Sinkronisasi iCloud di Pengaturan, dan slide kuliah yang Anda potret dengan iPhone atau iPad akan muncul di sini. Anda juga bisa mengimpor foto."
           }
         },
         "it" : {
@@ -46848,7 +46848,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slå på iCloud-synkronisering i Innstillinger, så samles forelesningsbildene du tar med iPhone eller iPad her. Du kan også importere bilder."
+            "value" : "Slå på iCloud-synkronisering i Innstillinger, så samles forelesningslysbildene du tar med iPhone eller iPad, her. Du kan også importere bilder."
           }
         },
         "nl" : {
@@ -46860,7 +46860,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Włącz synchronizację iCloud w Ustawieniach, a slajdy z wykładów zrobione iPhone’em lub iPadem pojawią się tutaj. Możesz też zaimportować zdjęcia."
+            "value" : "Włącz synchronizację iCloud w Ustawieniach, a slajdy z wykładów sfotografowane iPhone’em lub iPadem pojawią się tutaj. Możesz też zaimportować zdjęcia."
           }
         },
         "pt-BR" : {
@@ -46890,7 +46890,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ayarlar’da iCloud eşzamanlamayı açın; iPhone veya iPad ile çektiğiniz ders slaytları burada toplanır. Fotoğrafları da içe aktarabilirsiniz."
+            "value" : "Ayarlar’da iCloud Senkronizasyonu’nu açın; iPhone veya iPad ile çektiğiniz ders slaytları burada toplanır. Fotoğrafları da içe aktarabilirsiniz."
           }
         },
         "vi" : {
@@ -46902,13 +46902,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在设置中打开 iCloud 同步后，用 iPhone 或 iPad 拍下的课堂幻灯片会汇集到这里。也可以从照片导入。"
+            "value" : "在“设置”中打开 iCloud 同步后，用 iPhone 或 iPad 拍下的课堂幻灯片会汇集到这里。也可以从照片导入。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在設定中開啟 iCloud 同步後，用 iPhone 或 iPad 拍下的課堂投影片會集中到這裡。也可以從照片匯入。"
+            "value" : "在「設定」中開啟 iCloud 同步後，用 iPhone 或 iPad 拍下的課堂投影片會集中到這裡。也可以從照片匯入。"
           }
         }
       }
@@ -47214,7 +47214,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dette slide har hverken tekst eller noter. Vurder selv, om du huskede det."
+            "value" : "Denne slide har hverken tekst eller noter. Vurder selv, om du huskede den."
           }
         },
         "de" : {
@@ -47262,7 +47262,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slide ini tidak berisi teks atau catatan. Tentukan sendiri apakah kamu mengingatnya."
+            "value" : "Slide ini tidak berisi teks atau catatan. Tentukan sendiri apakah Anda mengingatnya."
           }
         },
         "it" : {
@@ -47316,7 +47316,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "สไลด์นี้ไม่มีข้อความหรือบันทึก ลองตัดสินเองว่าจำได้หรือไม่"
+            "value" : "สไลด์นี้ไม่มีข้อความหรือโน้ต ลองตัดสินเองว่าจำได้หรือไม่"
           }
         },
         "tr" : {
@@ -47356,7 +47356,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tænk over, hvad dette slide handlede om, og vis så svaret."
+            "value" : "Tænk over, hvad denne slide handlede om, og vis så svaret."
           }
         },
         "de" : {
@@ -48097,7 +48097,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volver a tomar"
+            "value" : "Repetir"
           }
         },
         "fi" : {
@@ -48121,7 +48121,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riscatta"
+            "value" : "Scatta di nuovo"
           }
         },
         "ja" : {
@@ -48145,13 +48145,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zrób ponownie"
+            "value" : "Powtórz zdjęcie"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tirar de novo"
+            "value" : "Fotografar de novo"
           }
         },
         "ru" : {
@@ -48240,7 +48240,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volver a tomar la diapositiva %lld"
+            "value" : "Repetir la diapositiva %lld"
           }
         },
         "fi" : {
@@ -48264,7 +48264,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riscatta la diapositiva %lld"
+            "value" : "Scatta di nuovo la diapositiva %lld"
           }
         },
         "ja" : {
@@ -48288,13 +48288,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zrób slajd %lld ponownie"
+            "value" : "Powtórz slajd %lld"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tirar o slide %lld de novo"
+            "value" : "Fotografar o slide %lld de novo"
           }
         },
         "ru" : {
@@ -48306,7 +48306,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta om bild %lld"
+            "value" : "Ta om slide %lld"
           }
         },
         "th" : {
@@ -48526,7 +48526,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volver a tomar la última diapositiva"
+            "value" : "Repetir la última diapositiva"
           }
         },
         "fi" : {
@@ -48550,7 +48550,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riscatta l’ultima diapositiva"
+            "value" : "Scatta di nuovo l’ultima diapositiva"
           }
         },
         "ja" : {
@@ -48574,13 +48574,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zrób ostatni slajd ponownie"
+            "value" : "Powtórz ostatni slajd"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tirar o último slide de novo"
+            "value" : "Fotografar o último slide de novo"
           }
         },
         "ru" : {
@@ -48592,7 +48592,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta om senaste bilden"
+            "value" : "Ta om senaste sliden"
           }
         },
         "th" : {
@@ -48639,7 +48639,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Annuller ny optagelse"
+            "value" : "Annuller nyt billede"
           }
         },
         "de" : {
@@ -48693,7 +48693,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Annulla riscatto"
+            "value" : "Annulla nuovo scatto"
           }
         },
         "ja" : {
@@ -48705,7 +48705,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avbryt ny opptak"
+            "value" : "Avbryt nytt bilde"
           }
         },
         "nl" : {
@@ -48717,7 +48717,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anuluj ponowne zdjęcie"
+            "value" : "Anuluj powtarzanie zdjęcia"
           }
         },
         "pt-BR" : {
@@ -49086,7 +49086,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選んだカレンダーの予定だけを新しい発表の名前に使います。時間割のように分けているカレンダーがあれば、それだけを選んでください。"
+            "value" : "選んだカレンダーの予定だけを新しいプレゼンの名前に使います。時間割のように分けているカレンダーがあれば、それだけを選んでください。"
           }
         },
         "ru" : {
@@ -49140,7 +49140,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nové prezentace se pojmenují jen podle událostí z vybraných kalendářů. Pokud máte samostatný kalendář, třeba rozvrh přednášek, vyberte jen ten."
+            "value" : "Nové prezentace se pojmenují jen podle událostí z vybraných kalendářů. Pokud máš samostatný kalendář, třeba rozvrh přednášek, vyber jen ten."
           }
         },
         "da" : {
@@ -49176,7 +49176,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alleen afspraken uit de gekozen agenda’s geven nieuwe presentaties hun naam. Heb je een aparte agenda, bijvoorbeeld je collegerooster, kies dan alleen die."
+            "value" : "Alleen agenda-items uit de gekozen agenda’s geven nieuwe presentaties hun naam. Heb je een aparte agenda, bijvoorbeeld je collegerooster, kies dan alleen die."
           }
         },
         "pl" : {
@@ -49234,7 +49234,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Всё сказанное — рядом с каждым слайдом, а краткое изложение устройство сделает само."
+            "value" : "Всё сказанное — рядом с каждым слайдом, а сводку устройство составит само."
           }
         },
         "es" : {
@@ -49388,7 +49388,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aufnahme"
+            "value" : "Tonaufnahme"
           }
         },
         "fr" : {
@@ -49530,7 +49530,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aufnahme starten"
+            "value" : "Tonaufnahme starten"
           }
         },
         "fr" : {
@@ -49672,7 +49672,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aufnahme beenden"
+            "value" : "Tonaufnahme beenden"
           }
         },
         "fr" : {
@@ -49968,7 +49968,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Per registrare gli interventi, consenti l'accesso al microfono in Impostazioni."
+            "value" : "Per registrare gli interventi, consenti l’accesso al microfono in Impostazioni."
           }
         },
         "pt-BR" : {
@@ -50105,7 +50105,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistrez ce qui a été dit sur chaque diapositive, en texte."
+            "value" : "Enregistrez et transcrivez ce qui a été dit sur chaque diapositive."
           }
         },
         "it" : {
@@ -50123,7 +50123,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "อัดเสียงสิ่งที่พูดในแต่ละสไลด์และถอดเป็นข้อความ"
+            "value" : "บันทึกเสียงสิ่งที่พูดในแต่ละสไลด์และถอดเป็นข้อความ"
           }
         },
         "vi" : {
@@ -50153,7 +50153,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nauhoita jokaisen kalvon puhe ja saa se tekstiksi."
+            "value" : "Äänitä jokaisen kalvon puhe ja saa se tekstiksi."
           }
         },
         "id" : {
@@ -50241,7 +50241,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schalte oben in der Kameraansicht „Aufnahme“ ein, um den Vortrag mitzuschneiden, während du Folien aufnimmst."
+            "value" : "Schalte oben in der Kameraansicht „Tonaufnahme“ ein, um den Vortrag mitzuschneiden, während du Folien aufnimmst."
           }
         },
         "fr" : {
@@ -50253,13 +50253,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attiva «Registra» in alto nella schermata della fotocamera per registrare l'intervento mentre catturi le diapositive."
+            "value" : "Attiva «Registra» in alto nella schermata della fotocamera per registrare l’intervento mentre catturi le diapositive."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ative «Gravar» no alto da câmera para gravar a palestra enquanto captura os slides."
+            "value" : "Ative “Gravar” no alto da câmera para gravar a palestra enquanto captura os slides."
           }
         },
         "th" : {
@@ -50550,7 +50550,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "การอัดเสียงจะทำงานต่อเนื่องขณะที่หน้ากล้องเปิดอยู่ หากสลับไปแอปอื่นหรือล็อกหน้าจอจะหยุดชั่วคราว และอัดต่อเมื่อกลับมา"
+            "value" : "การบันทึกเสียงจะทำงานต่อเนื่องขณะที่หน้ากล้องเปิดอยู่ หากสลับไปแอปอื่นหรือล็อคหน้าจอจะหยุดชั่วคราว และบันทึกต่อเมื่อกลับมา"
           }
         },
         "vi" : {
@@ -50562,7 +50562,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nahrávání běží, dokud je na obrazovce fotoaparát. Když přepnete do jiné aplikace nebo zamknete obrazovku, pozastaví se a po návratu pokračuje."
+            "value" : "Nahrávání běží, dokud je na obrazovce fotoaparát. Když přepneš do jiné aplikace nebo zamkneš obrazovku, pozastaví se a po návratu pokračuje."
           }
         },
         "da" : {
@@ -50574,13 +50574,13 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η εγγραφή συνεχίζεται όσο η κάμερα είναι στην οθόνη. Διακόπτεται αν αλλάξετε εφαρμογή ή κλειδώσετε την οθόνη και συνεχίζει όταν επιστρέψετε."
+            "value" : "Η ηχογράφηση συνεχίζεται όσο η κάμερα είναι στην οθόνη. Διακόπτεται αν αλλάξετε εφαρμογή ή κλειδώσετε την οθόνη και συνεχίζει όταν επιστρέψετε."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Äänitys jatkuu niin kauan kuin kamera on näytöllä. Se keskeytyy, jos vaihdat appia tai lukitset näytön, ja jatkuu, kun palaat."
+            "value" : "Äänitys jatkuu niin kauan kuin kamera on näytöllä. Se keskeytyy, jos vaihdat sovellusta tai lukitset näytön, ja jatkuu, kun palaat."
           }
         },
         "id" : {
@@ -50902,7 +50902,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Görüntüler"
+            "value" : "Görseller"
           }
         }
       }
@@ -51056,19 +51056,19 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Najděte ho podle slova"
+            "value" : "Najdi ho podle slova"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Find det med et ord"
+            "value" : "Find den med et ord"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finde sie per Wort"
+            "value" : "Suche nach einem Wort"
           }
         },
         "el" : {
@@ -51122,7 +51122,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文字で探してみよう"
+            "value" : "文字で探してみましょう"
           }
         },
         "nb" : {
@@ -51134,7 +51134,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoek hem op een woord"
+            "value" : "Zoek op een woord"
           }
         },
         "pl" : {
@@ -51170,7 +51170,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kelimeyle bul"
+            "value" : "Kelimeyle bulun"
           }
         },
         "vi" : {
@@ -51342,7 +51342,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tržby: výhled"
+            "value" : "Výhled tržeb"
           }
         },
         "da" : {
@@ -51360,7 +51360,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Έσοδα: πρόβλεψη"
+            "value" : "Πρόβλεψη εσόδων"
           }
         },
         "en" : {
@@ -51426,7 +51426,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przychody: prognoza"
+            "value" : "Prognoza przychodów"
           }
         },
         "pt-BR" : {
@@ -51438,7 +51438,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выручка: прогноз"
+            "value" : "Прогноз выручки"
           }
         },
         "sv" : {
@@ -51485,19 +51485,19 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Teď ho narovnejte"
+            "value" : "Teď ho narovnej"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ret det op"
+            "value" : "Ret den ud"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jetzt gerade rücken"
+            "value" : "Jetzt begradigen"
           }
         },
         "el" : {
@@ -51551,7 +51551,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "まっすぐにしてみよう"
+            "value" : "まっすぐにしてみましょう"
           }
         },
         "nb" : {
@@ -51599,25 +51599,25 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Şimdi düzelt"
+            "value" : "Şimdi düzeltin"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giờ kéo thẳng nó"
+            "value" : "Giờ hãy nắn thẳng"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "把它摆正"
+            "value" : "把它校正一下"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "把它擺正"
+            "value" : "把它校正一下"
           }
         }
       }
@@ -51634,13 +51634,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ret op"
+            "value" : "Ret ud"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gerade rücken"
+            "value" : "Begradigen"
           }
         },
         "el" : {
@@ -51694,7 +51694,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "まっすぐ整える"
+            "value" : "まっすぐに補正"
           }
         },
         "nb" : {
@@ -51748,19 +51748,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kéo thẳng"
+            "value" : "Nắn thẳng"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "摆正"
+            "value" : "校正"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "擺正"
+            "value" : "校正"
           }
         }
       }
@@ -51771,19 +51771,19 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Narovnaný snímek"
+            "value" : "Narovnaný slajd"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rettet dias"
+            "value" : "Udrettet slide"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gerade gerückte Folie"
+            "value" : "Begradigte Folie"
           }
         },
         "el" : {
@@ -51813,7 +51813,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suoristettu dia"
+            "value" : "Suoristettu kalvo"
           }
         },
         "fr" : {
@@ -51831,13 +51831,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slide raddrizzata"
+            "value" : "Diapositiva raddrizzata"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "まっすぐ整ったスライド"
+            "value" : "まっすぐに補正したスライド"
           }
         },
         "nb" : {
@@ -51873,7 +51873,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upprätad bild"
+            "value" : "Upprätad slide"
           }
         },
         "th" : {
@@ -51891,19 +51891,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trang chiếu đã được kéo thẳng"
+            "value" : "Slide đã được nắn thẳng"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已摆正的幻灯片"
+            "value" : "校正后的幻灯片"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已擺正的投影片"
+            "value" : "校正後的投影片"
           }
         }
       }
@@ -51914,13 +51914,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snímek vyfocený šikmo"
+            "value" : "Slajd vyfocený šikmo"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dias taget skævt"
+            "value" : "Slide taget skævt"
           }
         },
         "de" : {
@@ -51956,7 +51956,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vinosta kuvattu dia"
+            "value" : "Vinosta kuvattu kalvo"
           }
         },
         "fr" : {
@@ -51968,13 +51968,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slide yang difoto miring"
+            "value" : "Slide yang dipotret miring"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slide fotografata di sbieco"
+            "value" : "Diapositiva fotografata di sbieco"
           }
         },
         "ja" : {
@@ -52016,7 +52016,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bild fotad snett"
+            "value" : "Snett fotad slide"
           }
         },
         "th" : {
@@ -52034,7 +52034,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trang chiếu bị chụp nghiêng"
+            "value" : "Slide bị chụp nghiêng"
           }
         },
         "zh-Hans" : {
@@ -52200,13 +52200,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyfoťte snímek"
+            "value" : "Vyfoť slajd"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tag et billede af et dias"
+            "value" : "Tag et billede af en slide"
           }
         },
         "de" : {
@@ -52242,7 +52242,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kuvaa dia"
+            "value" : "Kuvaa kalvo"
           }
         },
         "fr" : {
@@ -52254,19 +52254,19 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Coba foto sebuah slide"
+            "value" : "Coba potret satu slide"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scatta una slide"
+            "value" : "Scatta una diapositiva"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "スライドを撮ってみよう"
+            "value" : "スライドを撮ってみましょう"
           }
         },
         "nb" : {
@@ -52302,7 +52302,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fota en bild"
+            "value" : "Fota en slide"
           }
         },
         "th" : {
@@ -52314,13 +52314,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir slayt çek"
+            "value" : "Bir slayt çekin"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thử chụp một trang chiếu"
+            "value" : "Thử chụp một slide"
           }
         },
         "zh-Hans" : {
@@ -52385,13 +52385,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inlandsumsatz Wachstum"
+            "value" : "Umsatzwachstum Inland"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Croissance des ventes France"
+            "value" : "Croissance des ventes nationales"
           }
         },
         "it" : {
@@ -52504,7 +52504,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "海外占比"
+            "value" : "海外佔比"
           }
         },
         "ja" : {
@@ -52635,7 +52635,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A slide is showing on the lecture hall screen"
+            "value" : "A slide is showing on the lecture theatre screen"
           }
         },
         "zh-Hans" : {
@@ -52683,7 +52683,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sullo schermo dell’aula c’è una slide"
+            "value" : "Sullo schermo dell’aula c’è una diapositiva"
           }
         },
         "pt-BR" : {
@@ -52701,19 +52701,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Màn hình lớp học đang chiếu một trang chiếu"
+            "value" : "Màn hình lớp học đang chiếu một slide"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na plátně v posluchárně je snímek"
+            "value" : "Na plátně v posluchárně je slajd"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Et dias vises på lærredet i salen"
+            "value" : "En slide vises på lærredet i salen"
           }
         },
         "el" : {
@@ -52725,7 +52725,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luentosalin näytöllä näkyy dia"
+            "value" : "Luentosalin näytöllä näkyy kalvo"
           }
         },
         "id" : {
@@ -52755,7 +52755,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En bild visas på duken i salen"
+            "value" : "En slide visas på duken i salen"
           }
         },
         "tr" : {
@@ -52979,7 +52979,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "字幕を書き出す (.srt)"
+            "value" : "字幕を書き出す（.srt）"
           }
         },
         "nb" : {
@@ -53039,13 +53039,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "导出字幕 (.srt)"
+            "value" : "导出字幕（.srt）"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "匯出字幕 (.srt)"
+            "value" : "匯出字幕（.srt）"
           }
         }
       }
@@ -53121,7 +53121,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "字幕を読み込む (.srt)"
+            "value" : "字幕を読み込む（.srt）"
           }
         },
         "nb" : {
@@ -53181,13 +53181,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "导入字幕 (.srt)"
+            "value" : "导入字幕（.srt）"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "匯入字幕 (.srt)"
+            "value" : "匯入字幕（.srt）"
           }
         }
       }
@@ -53703,7 +53703,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyfoťte slajdy z přednášky nebo importujte už pořízené fotky."
+            "value" : "Vyfoť slajdy z přednášky nebo importuj už pořízené fotky."
           }
         },
         "da" : {
@@ -53727,7 +53727,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foto slide kuliah, atau impor foto yang sudah Anda ambil."
+            "value" : "Potret slide kuliah, atau impor foto yang sudah Anda ambil."
           }
         },
         "nb" : {
@@ -53936,7 +53936,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "サンプルの発表"
+            "value" : "サンプルのプレゼン"
           }
         },
         "ru" : {
@@ -54080,7 +54080,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ロック画面の下に CatchSlide のボタンがあります"
+            "value" : "ロック画面の下にCatchSlideのボタンがあります"
           }
         },
         "ru" : {
@@ -54223,7 +54223,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ロック画面やコントロールセンター、ホーム画面のウィジェットに CatchSlide を置いておきましょう。講義が始まっても、アプリを探さずに済みます。"
+            "value" : "ロック画面やコントロールセンター、ホーム画面のウィジェットにCatchSlideを置いておきましょう。講義が始まっても、アプリを探さずに済みます。"
           }
         },
         "ru" : {
@@ -54277,7 +54277,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přidejte si CatchSlide na zamčenou obrazovku, do Ovládacího centra nebo jako widget na plochu. Až začne přednáška, nebudete muset aplikaci hledat."
+            "value" : "Přidej si CatchSlide na zamčenou obrazovku, do Ovládacího centra nebo jako widget na plochu. Až začne přednáška, nebudeš muset aplikaci hledat."
           }
         },
         "da" : {
@@ -54295,13 +54295,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lisää CatchSlide lukittuun näyttöön, Ohjauskeskukseen tai widgetiksi Koti-valikkoon. Kun luento alkaa, appia ei tarvitse etsiä."
+            "value" : "Lisää CatchSlide lukittuun näyttöön, Ohjauskeskukseen tai widgetiksi Koti-valikkoon. Kun luento alkaa, sovellusta ei tarvitse etsiä."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taruh CatchSlide di Layar Terkunci, Pusat Kontrol, atau widget Layar Utama. Saat kuliah dimulai, Anda tidak perlu mencari aplikasinya."
+            "value" : "Taruh CatchSlide di Layar Terkunci, Pusat Kontrol, atau widget Layar Utama. Saat kuliah dimulai, Anda tidak perlu mencari app-nya."
           }
         },
         "nb" : {
@@ -54444,7 +54444,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Foto sekarang"
+            "value" : "Potret sekarang"
           }
         },
         "nb" : {
@@ -54827,7 +54827,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessuna slide duplicata"
+            "value" : "Nessuna diapositiva duplicata"
           }
         },
         "pt-BR" : {
@@ -54899,7 +54899,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Žádné duplicitní snímky"
+            "value" : "Žádné duplicitní slajdy"
           }
         },
         "el" : {
@@ -55113,7 +55113,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Di ogni gruppo resta la slide più nitida. Tocca un'altra slide per tenere quella."
+            "value" : "Di ogni gruppo resta la diapositiva più nitida. Tocca un’altra diapositiva per tenere quella."
           }
         },
         "pt-BR" : {
@@ -55161,7 +55161,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Den skarpaste bilden i varje grupp behålls. Tryck på en annan för att behålla den i stället."
+            "value" : "Den skarpaste sliden i varje grupp behålls. Tryck på en annan för att behålla den i stället."
           }
         },
         "da" : {
@@ -55173,19 +55173,19 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Den skarpeste sliden i hver gruppe beholdes. Trykk på en annen for å beholde den i stedet."
+            "value" : "Det skarpeste lysbildet i hver gruppe beholdes. Trykk på et annet for å beholde det i stedet."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jokaisesta ryhmästä säilytetään terävin dia. Napauta toista diaa, jos haluat säilyttää sen."
+            "value" : "Jokaisesta ryhmästä säilytetään terävin kalvo. Napauta toista kalvoa, jos haluat säilyttää sen."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V každé skupině zůstane nejostřejší snímek. Klepnutím vyberte jiný, který chcete ponechat."
+            "value" : "V každé skupině zůstane nejostřejší slajd. Klepnutím vyber jiný, který chceš ponechat."
           }
         },
         "el" : {
@@ -55627,7 +55627,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Máte Plus doživotně, takže Pro doživotně stojí jen rozdíl: %@. Jednorázová platba."
+            "value" : "Máš Plus navždy, takže Pro navždy stojí jen rozdíl: %@. Jednorázová platba."
           }
         },
         "da" : {
@@ -55639,7 +55639,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast Plus lebenslang – Pro lebenslang kostet nur die Differenz: %@. Einmalzahlung."
+            "value" : "Du hast Plus Lifetime – Pro Lifetime kostet nur die Differenz: %@. Einmalzahlung."
           }
         },
         "el" : {
@@ -55657,7 +55657,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You own Plus Lifetime, so Pro Lifetime is just the difference: %@. One-time payment."
+            "value" : "You own Plus Lifetime, so Pro Lifetime is just the difference: %@. One-off payment."
           }
         },
         "es" : {
@@ -55693,7 +55693,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plus 買い切りをお持ちなので、Pro 買い切りは差額 %@ だけです。1回限りのお支払いです。"
+            "value" : "Plus買い切りをお持ちなので、Pro買い切りは差額%@だけです。1回限りのお支払いです。"
           }
         },
         "nb" : {
@@ -55769,13 +55769,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Co zaznělo na přednášce, hned u každého snímku"
+            "value" : "Co zaznělo na přednášce, hned u každého slajdu"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det, der blev sagt, ved siden af hvert dias"
+            "value" : "Det, der blev sagt, ved siden af hver slide"
           }
         },
         "de" : {
@@ -55811,7 +55811,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puhuttu sana jokaisen dian viereen"
+            "value" : "Puhuttu sana jokaisen kalvon viereen"
           }
         },
         "fr" : {
@@ -55829,7 +55829,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quello che è stato detto, accanto a ogni slide"
+            "value" : "Quello che è stato detto, accanto a ogni diapositiva"
           }
         },
         "ja" : {
@@ -55871,7 +55871,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det som sades, bredvid varje bild"
+            "value" : "Det som sades, bredvid varje slide"
           }
         },
         "th" : {
@@ -55889,7 +55889,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lời giảng ngay bên cạnh từng trang chiếu"
+            "value" : "Lời giảng ngay bên cạnh từng slide"
           }
         },
         "zh-Hans" : {
@@ -55911,25 +55911,25 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro nahrává při focení, přepíše řeč ke každému snímku a shrne ji přímo v zařízení. S Plus doživotně doplatíte jen rozdíl: %@."
+            "value" : "Pro nahrává při focení, přepíše řeč ke každému slajdu a shrne ji přímo v zařízení. S Plus navždy doplatíš jen rozdíl: %@."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro optager, mens du fotograferer, skriver det ud ved hvert dias og opsummerer på enheden. Med Plus livstid betaler du kun forskellen: %@."
+            "value" : "Pro optager, mens du fotograferer, transskriberer det ved hver slide og opsummerer på enheden. Med Plus livstid betaler du kun forskellen: %@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro nimmt beim Fotografieren auf, schreibt es zu jeder Folie mit und fasst auf dem Gerät zusammen. Mit Plus lebenslang zahlst du nur die Differenz: %@."
+            "value" : "Pro nimmt beim Fotografieren den Ton auf, transkribiert ihn zu jeder Folie und fasst auf dem Gerät zusammen. Mit Plus Lifetime zahlst du nur die Differenz: %@."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Pro ηχογραφεί καθώς φωτογραφίζετε, το μεταγράφει σε κάθε διαφάνεια και κάνει περίληψη στη συσκευή. Με το Plus εφ' όρου ζωής πληρώνετε μόνο τη διαφορά: %@."
+            "value" : "Το Pro ηχογραφεί καθώς φωτογραφίζετε, το μεταγράφει σε κάθε διαφάνεια και κάνει σύνοψη στη συσκευή. Με το Plus εφ' όρου ζωής πληρώνετε μόνο τη διαφορά: %@."
           }
         },
         "en" : {
@@ -55953,31 +55953,31 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro nauhoittaa kuvatessasi, litteroi jokaisen dian viereen ja tiivistää laitteella. Elinikäisellä Plussalla maksat vain erotuksen: %@."
+            "value" : "Pro äänittää kuvatessasi, litteroi jokaisen kalvon viereen ja tiivistää laitteella. Elinikäisellä Plussalla maksat vain erotuksen: %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro enregistre pendant la capture, transcrit sur chaque diapo et résume sur l'appareil. Avec Plus à vie, vous ne payez que la différence : %@."
+            "value" : "Pro enregistre pendant la capture, transcrit sur chaque diapo et résume sur l’appareil. Avec Plus à vie, vous ne payez que la différence : %@."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro merekam saat Anda memotret, menuliskannya di setiap slide, dan merangkum di perangkat. Dengan Plus seumur hidup, cukup bayar selisihnya: %@."
+            "value" : "Pro merekam saat Anda memotret, mentranskripsikannya ke setiap slide, dan merangkum di perangkat. Dengan Plus seumur hidup, cukup bayar selisihnya: %@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro registra mentre scatti, trascrive su ogni slide e riassume sul dispositivo. Con Plus a vita paghi solo la differenza: %@."
+            "value" : "Pro registra mentre scatti, trascrive su ogni diapositiva e riassume sul dispositivo. Con Plus a vita paghi solo la differenza: %@."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro なら撮りながら録音し、文字起こしを各スライドに付け、端末上で要約まで行います。Plus 買い切りをお持ちなので差額 %@ だけです。"
+            "value" : "Proなら撮りながら録音し、文字起こしを各スライドに付け、デバイス上で要約まで行います。Plus買い切りをお持ちなので差額%@だけです。"
           }
         },
         "nb" : {
@@ -55995,25 +55995,25 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro nagrywa podczas robienia zdjęć, transkrybuje do każdego slajdu i streszcza na urządzeniu. Z Plus dożywotnio dopłacasz tylko %@."
+            "value" : "Pro nagrywa podczas robienia zdjęć, transkrybuje do każdego slajdu i podsumowuje na urządzeniu. Z Plus dożywotnio dopłacasz tylko %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pro grava enquanto você fotografa, transcreve em cada slide e resume no aparelho. Com o Plus vitalício, você paga só a diferença: %@."
+            "value" : "O Pro grava enquanto você fotografa, transcreve em cada slide e resume no dispositivo. Com o Plus vitalício, você paga só a diferença: %@."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro записывает звук во время съёмки, расшифровывает его к каждому слайду и делает краткое содержание прямо на устройстве. С Plus навсегда — доплата всего %@."
+            "value" : "Pro записывает звук во время съёмки, расшифровывает его к каждому слайду и составляет сводку прямо на устройстве. С Plus навсегда — доплата всего %@."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro spelar in medan du fotograferar, transkriberar till varje bild och sammanfattar på enheten. Med Plus för alltid betalar du bara mellanskillnaden: %@."
+            "value" : "Pro spelar in medan du fotograferar, transkriberar till varje slide och sammanfattar på enheten. Med Plus för alltid betalar du bara mellanskillnaden: %@."
           }
         },
         "th" : {
@@ -56025,13 +56025,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro çekerken kayıt yapar, her slayda yazıya döker ve cihazda özetler. Ömür boyu Plus'ınız olduğu için yalnızca farkı ödersiniz: %@."
+            "value" : "Pro çekerken kayıt yapar, her slayta yazıya döker ve cihazda özetler. Ömür boyu Plus'ınız olduğu için yalnızca farkı ödersiniz: %@."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro ghi âm khi bạn chụp, chép lời vào từng trang chiếu và tóm tắt ngay trên máy. Có Plus trọn đời, bạn chỉ trả phần chênh lệch %@."
+            "value" : "Pro ghi âm khi bạn chụp, chép lời vào từng slide và tóm tắt ngay trên thiết bị. Có Plus trọn đời, bạn chỉ trả phần chênh lệch %@."
           }
         },
         "zh-Hans" : {
@@ -56095,7 +56095,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Katso Pro"
+            "value" : "Tutustu Prohon"
           }
         },
         "fr" : {
@@ -56119,7 +56119,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro を見る"
+            "value" : "Proを見る"
           }
         },
         "nb" : {
@@ -56214,7 +56214,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μελέτη · υπόλοιπο: %lld"
+            "value" : "Μελέτη · απομένουν %lld"
           }
         },
         "en" : {
@@ -56357,7 +56357,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πατήστε για να δείτε τη σημείωση και το κείμενο της διαφάνειας"
+            "value" : "Αγγίξτε για να δείτε τη σημείωση και το κείμενο της διαφάνειας"
           }
         },
         "en" : {
@@ -56447,7 +56447,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แตะเพื่อดูบันทึกและข้อความในสไลด์"
+            "value" : "แตะเพื่อดูโน้ตและข้อความในสไลด์"
           }
         },
         "tr" : {
@@ -57066,13 +57066,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新标签"
+            "value" : "新建标签"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新標籤"
+            "value" : "新增標籤"
           }
         },
         "ja" : {
@@ -57430,7 +57430,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σε μια παρουσίαση, πατήστε μια ετικέτα για να δείτε μόνο τις διαφάνειες που την έχουν."
+            "value" : "Σε μια παρουσίαση, αγγίξτε μια ετικέτα για να δείτε μόνο τις διαφάνειες που την έχουν."
           }
         },
         "fi" : {
@@ -57519,7 +57519,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Etiquetas para filtrar"
+            "value" : "Filtrar por etiqueta"
           }
         },
         "de" : {
@@ -57531,19 +57531,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tags pour filtrer"
+            "value" : "Filtrer par tag"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tag per filtrare"
+            "value" : "Filtra per tag"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Etiquetas para filtrar"
+            "value" : "Filtrar por etiqueta"
           }
         },
         "th" : {
@@ -57740,7 +57740,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geef dia's die op het tentamen komen een tag en bekijk alleen die."
+            "value" : "Geef dia's die op het examen komen een tag en bekijk alleen die."
           }
         },
         "pl" : {
@@ -58383,7 +58383,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Getaggte Folien lernen"
+            "value" : "Nur Folien mit Tag lernen"
           }
         },
         "fr" : {
@@ -58586,7 +58586,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pelajari hanya slide dengan tag yang kamu pilih."
+            "value" : "Pelajari hanya slide dengan tag yang Anda pilih."
           }
         },
         "nb" : {
@@ -59144,7 +59144,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zatím jste nevyfotili žádný slajd."
+            "value" : "Zatím nemáš vyfocený žádný slajd."
           }
         },
         "da" : {
@@ -59162,7 +59162,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν έχεις τραβήξει ακόμα καμία διαφάνεια."
+            "value" : "Δεν έχετε τραβήξει ακόμη καμία διαφάνεια."
           }
         },
         "en" : {
@@ -59198,7 +59198,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kamu belum memotret slide apa pun."
+            "value" : "Anda belum memotret slide apa pun."
           }
         },
         "it" : {
@@ -59258,7 +59258,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Henüz hiç slayt çekmedin."
+            "value" : "Henüz hiç slayt çekmediniz."
           }
         },
         "vi" : {
@@ -59428,7 +59428,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotky se nepodařilo uložit. Zkuste to znovu."
+            "value" : "Fotky se nepodařilo uložit. Zkus to znovu."
           }
         },
         "da" : {
@@ -59440,13 +59440,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Fotos konnten nicht gesichert werden. Versuch es noch einmal."
+            "value" : "Die Fotos konnten nicht gesichert werden. Bitte versuche es erneut."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν ήταν δυνατή η αποθήκευση των φωτογραφιών. Δοκίμασε ξανά."
+            "value" : "Δεν ήταν δυνατή η αποθήκευση των φωτογραφιών. Δοκιμάστε ξανά."
           }
         },
         "en" : {
@@ -59542,7 +59542,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotoğraflar kaydedilemedi. Lütfen tekrar dene."
+            "value" : "Fotoğraflar kaydedilemedi. Lütfen tekrar deneyin."
           }
         },
         "vi" : {
@@ -59712,7 +59712,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Získá text ze slajdů prezentace i vaše poznámky. Když nic nevyberete, použije se nejnovější prezentace."
+            "value" : "Získá text ze slajdů prezentace i tvoje poznámky. Když nic nevybereš, použije se nejnovější prezentace."
           }
         },
         "da" : {
@@ -59730,7 +59730,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Λαμβάνει το κείμενο των διαφανειών μιας παρουσίασης μαζί με τις σημειώσεις σου. Αν δεν επιλέξεις, χρησιμοποιείται η πιο πρόσφατη."
+            "value" : "Λαμβάνει το κείμενο των διαφανειών μιας παρουσίασης μαζί με τις σημειώσεις σας. Αν δεν επιλέξετε, χρησιμοποιείται η πιο πρόσφατη."
           }
         },
         "en" : {
@@ -59766,7 +59766,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mengambil teks pada slide presentasi beserta catatanmu. Jika tidak dipilih, presentasi terbaru yang dipakai."
+            "value" : "Mengambil teks pada slide presentasi beserta catatan Anda. Jika tidak dipilih, presentasi terbaru yang dipakai."
           }
         },
         "it" : {
@@ -59826,7 +59826,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir sunumun slaytlarındaki metni notlarınla birlikte alır. Seçim yapmazsan en son sunum kullanılır."
+            "value" : "Bir sunumun slaytlarındaki metni notlarınızla birlikte alır. Seçim yapmazsanız en son sunum kullanılır."
           }
         },
         "vi" : {
@@ -59854,7 +59854,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nechte prázdné pro nejnovější prezentaci"
+            "value" : "Nech prázdné pro nejnovější prezentaci"
           }
         },
         "da" : {
@@ -59872,7 +59872,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Άφησέ το κενό για την πιο πρόσφατη"
+            "value" : "Αφήστε το κενό για την πιο πρόσφατη"
           }
         },
         "en" : {
@@ -59938,7 +59938,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zostaw puste, aby użyć najnowszej"
+            "value" : "Zostaw puste, aby użyć najnowszej prezentacji"
           }
         },
         "pt-BR" : {
@@ -59968,7 +59968,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En son sunum için boş bırak"
+            "value" : "En son sunum için boş bırakın"
           }
         },
         "vi" : {
@@ -60198,7 +60198,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ecco il testo di “%1$@”."
+            "value" : "Ecco il testo di «%1$@»."
           }
         },
         "ja" : {
@@ -60358,7 +60358,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF van presentatie maken"
+            "value" : "Pdf van presentatie maken"
           }
         },
         "pl" : {
@@ -60422,7 +60422,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vytvoří PDF s jedním slajdem na stránku. Když nic nevyberete, použije se nejnovější prezentace."
+            "value" : "Vytvoří PDF s jedním slajdem na stránku. Když nic nevybereš, použije se nejnovější prezentace."
           }
         },
         "da" : {
@@ -60440,7 +60440,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δημιουργεί PDF με μία διαφάνεια ανά σελίδα. Αν δεν επιλέξεις, χρησιμοποιείται η πιο πρόσφατη."
+            "value" : "Δημιουργεί PDF με μία διαφάνεια ανά σελίδα. Αν δεν επιλέξετε, χρησιμοποιείται η πιο πρόσφατη."
           }
         },
         "en" : {
@@ -60536,7 +60536,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Her sayfada bir slayt olan bir PDF oluşturur. Seçim yapmazsan en son sunum kullanılır."
+            "value" : "Her sayfada bir slayt olan bir PDF oluşturur. Seçim yapmazsanız en son sunum kullanılır."
           }
         },
         "vi" : {
@@ -60642,7 +60642,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF van ${presentation} maken"
+            "value" : "Pdf van ${presentation} maken"
           }
         },
         "pl" : {
@@ -60766,7 +60766,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il PDF di “%@” è pronto."
+            "value" : "Il PDF di «%@» è pronto."
           }
         },
         "ja" : {
@@ -60996,7 +60996,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retter dine billeder op og samler dem i én præsentation."
+            "value" : "Retter dine billeder ud og samler dem i én præsentation."
           }
         },
         "de" : {
@@ -61008,7 +61008,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ισιώνει τις φωτογραφίες σου και τις συγκεντρώνει σε μία παρουσίαση."
+            "value" : "Ισιώνει τις φωτογραφίες σας και τις συγκεντρώνει σε μία παρουσίαση."
           }
         },
         "en" : {
@@ -61032,7 +61032,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oikaisee kuvat ja kokoaa ne yhdeksi esitykseksi."
+            "value" : "Suoristaa kuvat ja kokoaa ne yhdeksi esitykseksi."
           }
         },
         "fr" : {
@@ -61044,7 +61044,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meluruskan fotomu dan menyatukannya menjadi satu presentasi."
+            "value" : "Meluruskan foto Anda dan menyatukannya menjadi satu presentasi."
           }
         },
         "it" : {
@@ -61104,25 +61104,25 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotoğraflarını düzeltir ve tek bir sunumda toplar."
+            "value" : "Fotoğraflarınızı düzeltir ve tek bir sunumda toplar."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Làm thẳng ảnh và gom thành một bài thuyết trình."
+            "value" : "Nắn thẳng ảnh và gom thành một bài thuyết trình."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "把照片拉正，整理成一个演示。"
+            "value" : "把照片校正后整理成一个演示。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "把照片拉正，整理成一份簡報。"
+            "value" : "把照片校正後整理成一份簡報。"
           }
         }
       }
@@ -61416,7 +61416,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nechte prázdné a pojmenuje se podle data pořízení"
+            "value" : "Nech prázdné a pojmenuje se podle data pořízení"
           }
         },
         "da" : {
@@ -61434,7 +61434,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Άφησέ το κενό για όνομα με την ημερομηνία λήψης"
+            "value" : "Αφήστε το κενό για όνομα με την ημερομηνία λήψης"
           }
         },
         "en" : {
@@ -61530,7 +61530,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Çekim tarihini kullanmak için boş bırak"
+            "value" : "Çekim tarihini kullanmak için boş bırakın"
           }
         },
         "vi" : {
@@ -61706,7 +61706,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Billederne er modtaget. Jeg retter dem op og laver en præsentation."
+            "value" : "Billederne er modtaget. Jeg retter dem ud og laver en præsentation."
           }
         },
         "de" : {
@@ -61742,7 +61742,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kuvat vastaanotettu. Oikaisen ne ja teen niistä esityksen."
+            "value" : "Kuvat vastaanotettu. Suoristan ne ja teen niistä esityksen."
           }
         },
         "fr" : {
@@ -61820,19 +61820,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đã nhận %lld ảnh. Mình sẽ làm thẳng và gom thành bài thuyết trình."
+            "value" : "Đã nhận %lld ảnh. Ảnh sẽ được nắn thẳng và gom thành bài thuyết trình."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已收到 %lld 张照片，会把它们拉正并整理成演示。"
+            "value" : "已收到 %lld 张照片，会把它们校正并整理成演示。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已收到 %lld 張照片，會把它們拉正並整理成簡報。"
+            "value" : "已收到 %lld 張照片，會把它們校正並整理成簡報。"
           }
         }
       }
@@ -61908,7 +61908,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "スライドの文字"
+            "value" : "スライドの文字を取り出す"
           }
         },
         "ko" : {
@@ -61920,7 +61920,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tekst fra lysbilder"
+            "value" : "Hent lysbildetekst"
           }
         },
         "nl" : {
@@ -61932,7 +61932,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tekst slajdów"
+            "value" : "Pobierz tekst slajdów"
           }
         },
         "pt-BR" : {
@@ -61956,7 +61956,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ข้อความในสไลด์"
+            "value" : "ดึงข้อความในสไลด์"
           }
         },
         "tr" : {
@@ -62074,7 +62074,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF maken"
+            "value" : "Pdf maken"
           }
         },
         "pl" : {
@@ -62150,13 +62150,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tohle je snímek, který jste právě vyfotili. S Plus vypadá takhle ostře."
+            "value" : "Tohle je právě vyfocený slajd. S Plus vypadá takhle ostře."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det er det dias, du lige har taget. Med Plus ser det så skarpt ud."
+            "value" : "Det er den slide, du lige har taget. Med Plus ser den så skarp ud."
           }
         },
         "de" : {
@@ -62168,19 +62168,19 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αυτή είναι η διαφάνεια που μόλις τράβηξες. Με το Plus φαίνεται τόσο καθαρή."
+            "value" : "Αυτή είναι η διαφάνεια που μόλις τραβήξατε. Με το Plus φαίνεται τόσο καθαρή."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta es la diapositiva que acabas de tomar. Con Plus se ve así de nítida."
+            "value" : "Esta es la diapositiva que acabas de capturar. Con Plus se ve así de nítida."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tämä on juuri ottamasi dia. Plussalla se näyttää näin terävältä."
+            "value" : "Tämä on juuri kuvaamasi kalvo. Plussalla se näyttää näin terävältä."
           }
         },
         "fr" : {
@@ -62192,19 +62192,19 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ini slide yang baru kamu foto. Dengan Plus, hasilnya setajam ini."
+            "value" : "Ini slide yang baru Anda potret. Dengan Plus, hasilnya setajam ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questa è la slide che hai appena scattato. Con Plus diventa così nitida."
+            "value" : "Questa è la diapositiva che hai appena scattato. Con Plus diventa così nitida."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "いま撮ったスライドです。Plus なら、ここまでくっきり見られます。"
+            "value" : "いま撮ったスライドです。Plusなら、ここまでくっきり見られます。"
           }
         },
         "nb" : {
@@ -62222,13 +62222,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To slajd, który właśnie zrobiłeś. Z Plus wygląda tak wyraźnie."
+            "value" : "To slajd, który właśnie sfotografowałeś. Z Plus wygląda tak wyraźnie."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este é o slide que você acabou de tirar. Com o Plus, ele fica nítido assim."
+            "value" : "Este é o slide que você acabou de capturar. Com o Plus, ele fica nítido assim."
           }
         },
         "ru" : {
@@ -62240,7 +62240,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det här är bilden du just tog. Med Plus blir den så här skarp."
+            "value" : "Det här är sliden du just tog. Med Plus blir den så här skarp."
           }
         },
         "th" : {
@@ -62252,13 +62252,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az önce çektiğin slayt bu. Plus ile bu kadar net görünür."
+            "value" : "Az önce çektiğiniz slayt bu. Plus ile bu kadar net görünür."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đây là trang chiếu bạn vừa chụp. Với Plus, nó rõ nét như thế này."
+            "value" : "Đây là slide bạn vừa chụp. Với Plus, slide rõ nét như thế này."
           }
         },
         "zh-Hans" : {
@@ -62422,13 +62422,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Postavte telefon a každý nový snímek se zachytí sám"
+            "value" : "Postav telefon a každý nový slajd se vyfotí sám"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stil telefonen op, så tages hvert nyt slide automatisk"
+            "value" : "Stil telefonen op, så tages hver ny slide automatisk"
           }
         },
         "de" : {
@@ -62464,7 +62464,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aseta puhelin pystyyn, niin jokainen uusi dia tallentuu itsestään"
+            "value" : "Aseta puhelin pystyyn, niin jokainen uusi kalvo tallentuu itsestään"
           }
         },
         "fr" : {
@@ -62482,7 +62482,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appoggia il telefono: ogni nuova slide viene catturata da sola"
+            "value" : "Appoggia il telefono: ogni nuova diapositiva viene catturata da sola"
           }
         },
         "ja" : {
@@ -62524,7 +62524,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ställ upp mobilen så fångas varje ny bild automatiskt"
+            "value" : "Ställ upp mobilen så fotas varje ny slide automatiskt"
           }
         },
         "th" : {
@@ -62690,13 +62690,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "支架模式进行中"
+            "value" : "支架模式已开启"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "支架模式進行中"
+            "value" : "支架模式已開啟"
           }
         }
       }
@@ -62706,13 +62706,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snímek není vidět"
+            "value" : "Slajd není vidět"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kan ikke se noget slide"
+            "value" : "Kan ikke se nogen slide"
           }
         },
         "de" : {
@@ -62748,7 +62748,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diaa ei näy"
+            "value" : "Kalvoa ei näy"
           }
         },
         "fr" : {
@@ -62766,7 +62766,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slide non visibile"
+            "value" : "Diapositiva non visibile"
           }
         },
         "ja" : {
@@ -62808,7 +62808,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ser ingen bild"
+            "value" : "Ser ingen slide"
           }
         },
         "th" : {
@@ -62848,7 +62848,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Klepnutím na obrazovku se vrátíte"
+            "value" : "Klepnutím na obrazovku se vrátíš"
           }
         },
         "da" : {
@@ -63086,7 +63086,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Уборка после режима подставки"
+            "value" : "Порядок после режима подставки"
           }
         },
         "sv" : {
@@ -63132,7 +63132,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odstraní duplicitní snímky a doplní název"
+            "value" : "Odstraní duplicitní slajdy a doplní název"
           }
         },
         "da" : {
@@ -63150,7 +63150,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αφαιρεί τις διπλές διαφάνειες και προσθέτει τίτλο"
+            "value" : "Αφαιρεί τις διπλότυπες διαφάνειες και προσθέτει τίτλο"
           }
         },
         "en" : {
@@ -63174,7 +63174,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poistaa päällekkäiset diat ja lisää otsikon"
+            "value" : "Poistaa päällekkäiset kalvot ja lisää otsikon"
           }
         },
         "fr" : {
@@ -63192,7 +63192,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rimuove le slide doppie e aggiunge un titolo"
+            "value" : "Rimuove le diapositive doppie e aggiunge un titolo"
           }
         },
         "ja" : {
@@ -63274,19 +63274,19 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listujte jako kartičkami a vybavujte si"
+            "value" : "Listuj jako kartičkami a vybavuj si"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bladr som kort og genkald"
+            "value" : "Bladr som kort, og prøv at huske"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wie Karteikarten durchblättern und abrufen"
+            "value" : "Wie Karteikarten durchblättern und dich selbst abfragen"
           }
         },
         "el" : {
@@ -63322,7 +63322,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feuilletez comme des fiches et remémorez-vous"
+            "value" : "Feuilletez comme des fiches pour vous remémorer"
           }
         },
         "id" : {
@@ -63334,7 +63334,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sfoglia come schede e richiama a memoria"
+            "value" : "Sfoglia come schede e richiama alla memoria"
           }
         },
         "ja" : {
@@ -63352,7 +63352,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blader als kaarten en haal het terug"
+            "value" : "Doorblader ze als flashcards en test jezelf"
           }
         },
         "pl" : {
@@ -63394,7 +63394,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lật như thẻ và tự nhớ lại"
+            "value" : "Lật như thẻ ghi nhớ và tự nhớ lại"
           }
         },
         "zh-Hans" : {
@@ -63428,13 +63428,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zusammenfassung, Aufnahme, Mitschrift"
+            "value" : "Zusammenfassung, Aufnahme, Transkript"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σύνοψη, ηχογράφηση, απομαγνητοφώνηση"
+            "value" : "Σύνοψη, ηχογράφηση, μεταγραφή"
           }
         },
         "en" : {
@@ -63458,7 +63458,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yhteenveto, äänite, litterointi"
+            "value" : "Tiivistelmä, äänite, litteraatti"
           }
         },
         "fr" : {
@@ -63494,7 +63494,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samenvatting, opname, transcript"
+            "value" : "Samenvatting, opname, transcriptie"
           }
         },
         "pl" : {
@@ -63512,7 +63512,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конспект, запись, расшифровка"
+            "value" : "Сводка, запись, расшифровка"
           }
         },
         "sv" : {
@@ -63642,7 +63642,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ulubione"
+            "value" : "Dodaj do ulubionych"
           }
         },
         "pt-BR" : {
@@ -64652,13 +64652,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ciche zdjęcia mają niższą jakość. Możesz zrobić ostre zdjęcie ponownie, ale migawka wyda dźwięk."
+            "value" : "Zdjęcia bez dźwięku mają niższą jakość. Możesz zrobić ostrzejsze zdjęcie, ale z dźwiękiem migawki."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiché snímky mají nižší kvalitu. Můžete ho znovu pořídit jako ostrou fotku, ale závěrka zazní."
+            "value" : "Tiché snímky mají nižší kvalitu. Slajd můžeš vyfotit znovu ostře, ale ozve se zvuk závěrky."
           }
         },
         "tr" : {
@@ -64676,7 +64676,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "การถ่ายแบบไม่มีเสียงมีคุณภาพต่ำกว่า ถ่ายใหม่เป็นภาพคมชัดได้ แต่จะมีเสียงชัตเตอร์"
+            "value" : "การถ่ายแบบเงียบมีคุณภาพต่ำกว่า ถ่ายใหม่เป็นภาพคมชัดได้ แต่จะมีเสียงชัตเตอร์"
           }
         },
         "vi" : {
@@ -64735,7 +64735,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reprendre en net"
+            "value" : "Reprendre en plus net"
           }
         },
         "de" : {
@@ -64765,7 +64765,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scherp opnieuw"
+            "value" : "Scherp opnieuw maken"
           }
         },
         "sv" : {
@@ -64795,13 +64795,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zrób ponownie ostro"
+            "value" : "Zrób ostrzejsze zdjęcie"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pořídit znovu ostře"
+            "value" : "Vyfotit znovu ostře"
           }
         },
         "tr" : {
@@ -64813,7 +64813,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επανάληψη καθαρά"
+            "value" : "Νέα καθαρή λήψη"
           }
         },
         "th" : {
@@ -65051,7 +65051,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stil blijven"
+            "value" : "Geluidloos blijven"
           }
         },
         "sv" : {
@@ -65081,7 +65081,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zostań przy cichym"
+            "value" : "Dalej bez dźwięku"
           }
         },
         "cs" : {
@@ -65099,7 +65099,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Παραμονή αθόρυβα"
+            "value" : "Συνέχεια αθόρυβα"
           }
         },
         "th" : {
@@ -65176,7 +65176,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non la rilevo · Tocca la slide una volta"
+            "value" : "Non la rilevo · Tocca la diapositiva una volta"
           }
         },
         "pt-BR" : {
@@ -65200,7 +65200,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hittar den inte · Tryck en gång på bilden"
+            "value" : "Hittar den inte · Tryck en gång på sliden"
           }
         },
         "da" : {
@@ -65218,7 +65218,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ei tunnistu · Napauta diaa kerran"
+            "value" : "Ei tunnistu · Napauta kalvoa kerran"
           }
         },
         "pl" : {
@@ -65230,7 +65230,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nedaří se zachytit · Klepněte jednou na snímek"
+            "value" : "Nedaří se zachytit · Klepni jednou na slajd"
           }
         },
         "tr" : {
@@ -65242,19 +65242,19 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν εντοπίζεται · Πατήστε μία φορά τη διαφάνεια"
+            "value" : "Δεν εντοπίζεται · Αγγίξτε μία φορά τη διαφάνεια"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "จับภาพไม่ได้ · แตะสไลด์หนึ่งครั้ง"
+            "value" : "จับสไลด์ไม่ได้ · แตะสไลด์หนึ่งครั้ง"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chưa nhận ra · Chạm vào trang chiếu một lần"
+            "value" : "Chưa nhận ra · Chạm vào slide một lần"
           }
         },
         "id" : {
@@ -65330,7 +65330,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qual è la slide?"
+            "value" : "Qual è la diapositiva?"
           }
         },
         "ja" : {
@@ -65412,7 +65412,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Klepnutím vyberte rámeček, pak doladte rohy tažením"
+            "value" : "Klepnutím vyber rámeček, pak tažením dolaď rohy"
           }
         },
         "da" : {
@@ -65430,7 +65430,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πατήστε ένα πλαίσιο και σύρετε τις γωνίες για να ταιριάξει"
+            "value" : "Αγγίξτε ένα πλαίσιο και σύρετε τις γωνίες για να ταιριάξει"
           }
         },
         "en" : {
@@ -65898,7 +65898,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Area della slide"
+            "value" : "Area della diapositiva"
           }
         },
         "ja" : {
@@ -66122,7 +66122,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nedaří se zachytit · Klepněte a označte slajd"
+            "value" : "Nedaří se zachytit · Klepni a označ slajd"
           }
         },
         "da" : {
@@ -66140,7 +66140,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν εντοπίζεται · Πατήστε εδώ για να σημειώσετε τη διαφάνεια"
+            "value" : "Δεν εντοπίζεται · Αγγίξτε εδώ για να σημειώσετε τη διαφάνεια"
           }
         },
         "en" : {
@@ -66182,7 +66182,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non la rilevo · Tocca qui per indicare la slide"
+            "value" : "Non la rilevo · Tocca qui per indicare la diapositiva"
           }
         },
         "ja" : {
@@ -66224,13 +66224,13 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hittar den inte · Tryck här för att markera bilden"
+            "value" : "Hittar den inte · Tryck här för att markera sliden"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "จับภาพไม่ได้ · แตะที่นี่เพื่อกำหนดสไลด์"
+            "value" : "จับสไลด์ไม่ได้ · แตะที่นี่เพื่อกำหนดบริเวณสไลด์"
           }
         },
         "tr" : {
@@ -66264,7 +66264,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slajd je moc malý · Přibližte nebo se přesuňte blíž"
+            "value" : "Slajd je moc malý · Přibliž nebo jdi blíž"
           }
         },
         "da" : {
@@ -66324,7 +66324,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slide troppo piccola · Ingrandisci o avvicinati"
+            "value" : "Diapositiva troppo piccola · Ingrandisci o avvicinati"
           }
         },
         "ja" : {
@@ -66366,7 +66366,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bilden är för liten · Zooma in eller gå närmare"
+            "value" : "Sliden är för liten · Zooma in eller gå närmare"
           }
         },
         "th" : {
@@ -66466,7 +66466,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fissa l'area della slide"
+            "value" : "Fissa l’area della diapositiva"
           }
         },
         "ja" : {
@@ -66508,7 +66508,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lås bildområdet"
+            "value" : "Lås slideområdet"
           }
         },
         "th" : {
@@ -66548,13 +66548,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jednou vyberte, který obdélník je slajd, a aplikace ho bude sledovat a zachycovat"
+            "value" : "Jednou vyber, který obdélník je slajd, a aplikace ho bude sledovat a zachycovat"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vælg én gang, hvilken firkant der er sliden, så følger appen den, mens den optager"
+            "value" : "Vælg én gang, hvilken firkant der er sliden, så følger appen den, mens den tager billeder"
           }
         },
         "de" : {
@@ -66566,7 +66566,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Διαλέξτε μία φορά ποιο ορθογώνιο είναι η διαφάνεια και η εφαρμογή το ακολουθεί καθώς καταγράφει"
+            "value" : "Διαλέξτε μία φορά ποιο ορθογώνιο είναι η διαφάνεια και η εφαρμογή ακολουθεί αυτό το σημείο σε κάθε λήψη"
           }
         },
         "en" : {
@@ -66596,7 +66596,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez une fois le rectangle de la diapositive, l'app le suit ensuite à chaque capture"
+            "value" : "Choisissez une fois le rectangle de la diapositive, l’app le suit ensuite à chaque capture"
           }
         },
         "id" : {
@@ -66608,7 +66608,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegli una volta quale rettangolo è la slide e l'app lo segue mentre scatta"
+            "value" : "Scegli una volta quale rettangolo è la diapositiva e l’app lo segue mentre scatta"
           }
         },
         "ja" : {
@@ -66650,7 +66650,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Välj en gång vilken rektangel som är bilden, så följer appen den medan den fotograferar"
+            "value" : "Välj en gång vilken rektangel som är sliden, så följer appen den medan den fotograferar"
           }
         },
         "th" : {
@@ -66691,7 +66691,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oznámení jsou vypnutá. Zapněte je v Nastavení."
+            "value" : "Oznámení jsou vypnutá. Zapni je v Nastavení."
           }
         },
         "da" : {
@@ -66733,7 +66733,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ilmoitukset ovat pois päältä. Laita ne päälle Asetuksista."
+            "value" : "Ilmoitukset ovat pois päältä. Ota ne käyttöön Asetuksissa."
           }
         },
         "fr" : {
@@ -66882,7 +66882,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kokeen päivä"
+            "value" : "Tenttipäivä"
           }
         },
         "fr" : {
@@ -66948,7 +66948,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Provdatum"
+            "value" : "Tentadatum"
           }
         },
         "th" : {
@@ -66989,7 +66989,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Večer před zkouškou ve 20:00 vám připomeneme, abyste si tyto snímky zopakovali."
+            "value" : "Večer před zkouškou ve 20:00 ti připomeneme opakování těchto slajdů."
           }
         },
         "da" : {
@@ -67031,7 +67031,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muistutamme edellisenä iltana klo 20 kertaamaan nämä diat."
+            "value" : "Muistutamme edellisenä iltana klo 20 kertaamaan nämä kalvot."
           }
         },
         "fr" : {
@@ -67043,13 +67043,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kami akan mengingatkanmu pukul 20.00 malam sebelumnya untuk mengulas slide ini."
+            "value" : "Kami akan mengingatkan Anda pukul 20.00 malam sebelumnya untuk mengulas slide ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La sera prima alle 20 ti ricorderemo di ripassare queste slide."
+            "value" : "La sera prima alle 20 ti ricorderemo di ripassare queste diapositive."
           }
         },
         "ja" : {
@@ -67079,7 +67079,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wieczorem dzień przed egzaminem o 20:00 przypomnimy ci o powtórce tych slajdów."
+            "value" : "W przeddzień egzaminu o 20:00 przypomnimy Ci o powtórce tych slajdów."
           }
         },
         "pt-BR" : {
@@ -67097,7 +67097,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kl. 20 kvällen innan påminner vi dig om att repetera de här bilderna."
+            "value" : "Kl. 20 kvällen innan påminner vi dig om att repetera de här slidesen."
           }
         },
         "th" : {
@@ -67109,7 +67109,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sınavdan önceki akşam saat 20.00’de bu slaytları tekrar etmeni hatırlatırız."
+            "value" : "Sınavdan önceki akşam saat 20.00’de bu slaytları tekrar etmenizi hatırlatırız."
           }
         },
         "vi" : {
@@ -67180,7 +67180,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poista kokeen päivä"
+            "value" : "Poista tenttipäivä"
           }
         },
         "fr" : {
@@ -67246,7 +67246,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta bort provdatum"
+            "value" : "Ta bort tentadatum"
           }
         },
         "th" : {
@@ -67329,7 +67329,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koe on huomenna"
+            "value" : "Tentti on huomenna"
           }
         },
         "fr" : {
@@ -67395,7 +67395,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Provet är i morgon"
+            "value" : "Tentan är i morgon"
           }
         },
         "th" : {
@@ -67436,7 +67436,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Projděte si ještě jednou snímky, které jste vyfotili na „%@“."
+            "value" : "Projdi si ještě jednou slajdy vyfocené na „%@“."
           }
         },
         "da" : {
@@ -67478,7 +67478,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vilkaise vielä kerran dioja, jotka kuvasit kohteesta ”%@”."
+            "value" : "Vilkaise vielä kerran kalvoja, jotka kuvasit esityksessä ”%@”."
           }
         },
         "fr" : {
@@ -67490,13 +67490,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lihat sekali lagi slide yang kamu foto di “%@”."
+            "value" : "Lihat sekali lagi slide yang Anda potret di “%@”."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dai un’altra occhiata alle slide che hai fotografato in «%@»."
+            "value" : "Dai un’altra occhiata alle diapositive che hai fotografato in «%@»."
           }
         },
         "ja" : {
@@ -67526,7 +67526,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przejrzyj jeszcze raz slajdy sfotografowane na „%@”."
+            "value" : "Przejrzyj jeszcze raz slajdy z prezentacji „%@”."
           }
         },
         "pt-BR" : {
@@ -67544,7 +67544,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titta en gång till på bilderna du fotade under ”%@”."
+            "value" : "Titta en gång till på slidesen du fotade under ”%@”."
           }
         },
         "th" : {
@@ -67556,7 +67556,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” dersinde çektiğin slaytlara bir kez daha göz at."
+            "value" : "“%@” dersinde çektiğiniz slaytlara bir kez daha göz atın."
           }
         },
         "vi" : {
