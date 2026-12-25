@@ -556,7 +556,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stuknij, aby od razu otworzyć aparat CatchSlide. Działa na ekranie początkowym i ekranie blokady."
+            "value" : "Stuknij, aby od razu otworzyć aparat CatchSlide. Działa na ekranie głównym i ekranie blokady."
           }
         },
         "sv" : {

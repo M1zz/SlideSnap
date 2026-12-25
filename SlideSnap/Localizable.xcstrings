@@ -54331,7 +54331,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dodaj CatchSlide do ekranu blokady, centrum sterowania lub jako widżet na ekranie początkowym. Gdy zacznie się wykład, nie trzeba szukać aplikacji."
+            "value" : "Dodaj CatchSlide do ekranu blokady, centrum sterowania lub jako widżet na ekranie głównym. Gdy zacznie się wykład, nie trzeba szukać aplikacji."
           }
         },
         "sv" : {
