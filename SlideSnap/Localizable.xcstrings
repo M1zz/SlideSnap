@@ -29498,13 +29498,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogranicz ruch"
+            "value" : "Redukuj ruch"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Minska rörelser"
+            "value" : "Minska rörelse"
           }
         },
         "tr" : {
@@ -29641,13 +29641,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Włącz „Ogranicz ruch”, aby efekty na ekranie były spokojniejsze."
+            "value" : "Włącz „Redukuj ruch”, aby efekty na ekranie były spokojniejsze."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slå på Minska rörelser för lugnare skärmeffekter."
+            "value" : "Slå på Minska rörelse för lugnare skärmeffekter."
           }
         },
         "tr" : {
