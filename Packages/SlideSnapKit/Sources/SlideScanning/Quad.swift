@@ -2,7 +2,7 @@ import CoreGraphics
 
 /// 이미지 안에서 슬라이드 영역을 나타내는 사각형.
 /// 모든 좌표는 0...1 로 정규화되어 있고, 원점은 왼쪽 위(UIKit 좌표계)입니다.
-public struct Quad: Codable, Equatable {
+public struct Quad: Codable, Equatable, Sendable {
     public init(topLeft: CGPoint, topRight: CGPoint, bottomRight: CGPoint, bottomLeft: CGPoint) {
         self.topLeft = topLeft
         self.topRight = topRight

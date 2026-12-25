@@ -48,7 +48,7 @@ enum SyncRecordID: Hashable {
 @MainActor
 final class CloudSync: ObservableObject {
 
-    static let containerID = "iCloud.com.leeo.slidesnap"
+    nonisolated static let containerID = "iCloud.com.leeo.slidesnap"
     nonisolated static let zoneID = CKRecordZone.ID(zoneName: "SlideSnap", ownerName: CKCurrentUserDefaultName)
     private static let enabledKey = "sync.enabled"
 
