@@ -40407,6 +40407,12 @@
             "value" : "Current plan"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 쓰는 요금제"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
