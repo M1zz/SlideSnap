@@ -43,7 +43,7 @@ extension SlideSnapSpec {
         .init(id: "a11y.keyboard", status: .planned,
               title: String(localized: "키보드로 조작하기", comment: "Roadmap item: keyboard control"),
               detail: String(localized: "아이패드에서 키보드만으로 주요 기능을 쓸 수 있어요.", comment: "Roadmap item detail: keyboard control")),
-        .init(id: "lang.more", status: .planned,
+        .init(id: "lang.more", status: .shipped("1.0.7"),
               title: String(localized: "더 많은 언어", comment: "Roadmap item: more languages"),
               detail: String(localized: "더 많은 나라 말로 앱을 쓸 수 있게 해요.", comment: "Roadmap item detail: more languages")),
         .init(id: "onboarding", status: .shipped("1.0.14"),
