@@ -402,6 +402,7 @@ struct SlideSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: CaptureSlidesIntent(),
             phrases: [
+                "Take photos of the slides with \(.applicationName)",
                 "Capture slides with \(.applicationName)",
                 "Scan a slide with \(.applicationName)",
                 "Open \(.applicationName) camera"
@@ -412,6 +413,7 @@ struct SlideSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: FindSlidesIntent(),
             phrases: [
+                "Look for a slide in \(.applicationName)",
                 "Find a slide in \(.applicationName)",
                 "Search slides in \(.applicationName)"
             ],
@@ -421,6 +423,7 @@ struct SlideSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: GetPresentationTextIntent(),
             phrases: [
+                "Copy the text from my slides in \(.applicationName)",
                 "Get the text of \(\.$presentation) in \(.applicationName)",
                 "Get slide text from \(.applicationName)",
                 "Get the text from my latest slides in \(.applicationName)"
@@ -431,6 +434,7 @@ struct SlideSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: MakePresentationPDFIntent(),
             phrases: [
+                "Turn my slides into a PDF with \(.applicationName)",
                 "Make a PDF of \(\.$presentation) in \(.applicationName)",
                 "Make a PDF of my slides in \(.applicationName)",
                 "Export my slides as PDF with \(.applicationName)"
