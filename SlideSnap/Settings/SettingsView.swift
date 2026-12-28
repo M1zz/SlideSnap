@@ -2,8 +2,8 @@
 //  SettingsView.swift
 //  SlideSnap
 //
-//  설정 — 요금제와 응원 · 촬영 · 발표 동기화 · 데이터와 도움말 · 의견 보내기 (클립키보드와 같은 차례).
-//  피드백 회신용 이름 · 이메일은 피드백 화면이 직접 받고 기억한다(LeeoKit).
+//  설정 — 요금제와 응원 · 촬영 · 발표 동기화 · 지원 · 정보.
+//  요금제와 응원 · 지원 · 정보 칸은 LeeoKit(`LeeoSettingsList`)이 모든 앱에서 같은 순서로 그린다. 여기는 이 앱만의 설정이다.
 //
 
 import SwiftUI
@@ -13,30 +13,24 @@ import LeeoKit
 struct SettingsView: View {
     @EnvironmentObject private var cloudSync: CloudSync
     @ObservedObject private var purchases = PurchaseManager.shared
-    @State private var paywallFeature: ProFeature?
     @State private var showingManageSubscription = false
     /// 구독 중인 사람이 평생으로 옮겨 가는 시트 (→ LeeoGraduation).
     @State private var showingGraduation = false
-    /// 구매 복원을 눌렀는데 찾지 못했을 때 그 까닭.
-    @State private var restoreMessage: String?
     @State private var enablingSync = false
-    @State private var showingFeedback = false
     @AppStorage(LaunchCamera.key) private var launchCamera: LaunchCamera = .always
     @AppStorage(CalendarNaming.key) private var calendarNaming = false
     @AppStorage(CalendarNaming.calendarsKey) private var chosenCalendars = ""
     @State private var showCalendarDenied = false
     @Environment(\.dismiss) private var dismiss
 
-    /// 마스터(개발자) 모드 — 버전 행 7번 탭으로 토글. 피드백 수신함 진입점 노출.
+    /// LeeoKit 과 같은 키. 정보 칸의 버전 줄을 7번 누르면 켜진다.
     @AppStorage("dev.masterMode") private var masterModeEnabled = false
-    @State private var versionTapCount = 0
-    @State private var showMasterModeAlert = false
 
     var body: some View {
         NavigationStack {
-            Form {
+            LeeoSettingsList(SlideSnapSpec.self) {
                 planSection
-
+            } content: {
                 if Capture.isAvailable { captureSection }
 
                 Section {
@@ -49,7 +43,7 @@ struct SettingsView: View {
                             Task { await cloudSync.syncNow() }
                         } label: {
                             HStack {
-                                Text("지금 동기화")
+                                LeeoRowLabel("지금 동기화", systemImage: "arrow.clockwise")
                                 Spacer()
                                 if cloudSync.isSyncing || enablingSync { ProgressView() }
                             }
@@ -62,25 +56,8 @@ struct SettingsView: View {
                     syncFooter
                 }
 
-                Section("데이터와 도움말") {
-                    // 내가 만든 것은 이 기기와 내 iCloud 에만 — 개발자의 부탁 스위치도 여기 (LeeoKit).
-                    LeeoDataPromiseLink<SlideSnapSpec>()
-                    NavigationLink { LeeoVaultView(appName: SlideSnapSpec.displayName) } label: {
-                        Label(LeeoVaultText.entry, systemImage: "externaldrive.badge.timemachine")
-                    }
-                    LeeoShareAppLink<SlideSnapSpec>()
-                }
-
-                // 사용자가 보는 설정의 맨 끝. 버전은 이 칸 아래에 늘 보인다(클립키보드와 같다).
-                feedbackSection
-
                 if masterModeEnabled {
-                    Section("개발자") {
-                        NavigationLink {
-                            FeedbackInboxView()
-                        } label: {
-                            Label("접수된 피드백", systemImage: "tray.full")
-                        }
+                    Section {
                         NavigationLink {
                             LeeoUsageStatsView<SlideSnapSpec>()
                         } label: {
@@ -90,8 +67,6 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("설정")
-            .paywall(for: $paywallFeature)
-            .sheet(isPresented: $showingFeedback) { FeedbackView() }
             .manageSubscriptionsSheet(isPresented: $showingManageSubscription)
             .sheet(isPresented: $showingGraduation) {
                 LeeoGraduationOfferView(graduate: purchases.product(ProProduct.graduate)) {
@@ -103,16 +78,6 @@ struct SettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("닫기", systemImage: "xmark") { dismiss() }
-                }
-            }
-            .alert(
-                masterModeEnabled ? String(localized: "개발자 모드가 켜졌어요") : String(localized: "개발자 모드가 꺼졌어요"),
-                isPresented: $showMasterModeAlert
-            ) {
-                Button("확인", role: .cancel) {}
-            } message: {
-                if masterModeEnabled {
-                    Text("아래에 '접수된 피드백' 메뉴가 나타납니다.")
                 }
             }
         }
@@ -136,77 +101,34 @@ struct SettingsView: View {
         )
     }
 
-    /// 요금제와 응원 — 돈 이야기는 여기 한 칸에 모은다(두번알림 · 클립키보드와 같다).
-    /// 요금제 → (구독 관리 · 평생으로 바꾸기) → 내 회원 카드 → 응원 → 선물하기 → 구매 복원.
+    @ViewBuilder
     private var planSection: some View {
-        Section {
-            // 산 사람은 여기서 내 회원 카드로 들어간다. Pro 면 이 줄 하나로 끝난다.
-            LeeoMemberCardRow<SlideSnapSpec>(purchases.tier.plan) { PaywallView() }
-            if purchases.tier < .pro {
-                // 설정의 다른 줄처럼 화면으로 넘어간다.
-                NavigationLink {
-                    PaywallView(embedded: true)
-                } label: {
-                    LabeledContent {
-                        if purchases.isKnown {
-                            // Plus 평생인 사람은 Pro 를 차액만 내고 얻는다 — Pro 기능을 누르지 않아도 여기서 보이게 한다.
-                            if purchases.tier == .plus, purchases.ownsPlusLifetime,
-                               let upgrade = purchases.product(ProProduct.id(.pro, .lifetime, ownsPlusLifetime: true)) {
-                                Text(verbatim: "Plus · Pro +\(upgrade.displayPrice)")
-                            } else {
-                                Text(purchases.tier.title)
-                            }
-                        }
-                    } label: {
-                        Label("장표스냅 Plus · Pro", systemImage: "sparkles")
-                    }
-                }
-            }
+        LeeoPlanSection<SlideSnapSpec>(tiers: ["Plus", "Pro"], plan: purchases.tier.plan,
+                                       tipJar: purchases.tipJar, gifts: giftsForSale) {
+            PaywallView()
+        } manage: {
             if purchases.subscription != nil {
-                Button { showingManageSubscription = true } label: {
-                    Label(LeeoLadderText.manageSubscription, systemImage: "calendar.badge.clock")
-                }
+                Button(LeeoLadderText.manageSubscription) { showingManageSubscription = true }
                 // 구독 중인 사람이 언제든 평생으로 옮겨 갈 수 있는 길. 졸업가 상품을 못 불러왔으면 세우지 않는다.
                 if purchases.product(ProProduct.graduate) != nil {
-                    Button { showingGraduation = true } label: {
-                        Label(LeeoLadderText.switchToLifetimeEntry, systemImage: "infinity")
-                    }
+                    Button(LeeoLadderText.switchToLifetimeEntry) { showingGraduation = true }
                 }
-            }
-            // 응원 — 낸 사람에게는 후원 단계 배지(LeeoSupporterBadge)가 선다. 팁 상품이 App Store 에서 와야 줄이 선다.
-            LeeoTipJarLink<SlideSnapSpec>(tipJar: SlideSnapTip.tipJar)
-            if SettingsGiftView.hasContent(purchases) {
-                NavigationLink {
-                    SettingsGiftView()
-                } label: {
-                    Label("선물하기", systemImage: "gift.fill")
-                }
-            }
-            // 유료 앱일 때 산 사람은 되돌릴 구매가 없다. 나머지는 칸 끝에 복원을 둔다.
-            if !purchases.isGrandfathered {
-                Button {
-                    Task {
-                        await purchases.restore()
-                        restoreMessage = purchases.tier == .free ? purchases.failureMessage : nil
-                    }
-                } label: {
-                    HStack {
-                        Label("구매 복원", systemImage: "arrow.clockwise")
-                        Spacer()
-                        if purchases.isWorking { ProgressView() }
-                    }
-                }
-                .disabled(purchases.isWorking)
-            }
-        } header: {
-            Text(LeeoTipText.planSection)
-        } footer: {
-            if purchases.isGrandfathered {
-                Text("유료 앱일 때 장표스냅을 사 주셔서 Pro를 평생 그대로 써요. 고맙습니다.")
-            } else if let restoreMessage {
-                Text(restoreMessage)
             }
         }
+        if purchases.isGrandfathered {
+            Section {
+                Text("유료 앱일 때 장표스냅을 사 주셔서 Pro를 평생 그대로 써요. 고맙습니다.")
+            }
+        }
+    }
+
+    /// 파는 선물, 싼 것부터: Plus 1개월 · 1년 · 평생, 그다음 Pro 1개월 · 1년 · 평생. 처음 고른 줄은 맨 끝(Pro 평생)이다.
+    private var giftsForSale: [LeeoGiftStore] {
+        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        func rank(_ gift: LeeoGiftStore) -> Int {
+            (gift.config.tierName == "Plus" ? 0 : 10) + (terms.firstIndex(of: gift.config.term) ?? 0)
+        }
+        return purchases.gifts.sorted { rank($0) < rank($1) }
     }
 
     /// 촬영 — 앱을 열면 무엇부터, 새 발표 이름은 무엇으로 (→ LaunchCamera.swift).
@@ -264,54 +186,6 @@ struct SettingsView: View {
         })
     }
 
-    /// 의견 보내기 — 설정 첫 화면의 맨 아래. 아래에 버전(빌드 번호까지)을 적고, 7번 누르면 개발자 모드.
-    private var feedbackSection: some View {
-        Section {
-            // 피드백 화면은 자기 NavigationStack 을 갖고 있어 시트로 띄운다.
-            Button { showingFeedback = true } label: {
-                Label("피드백 보내기", systemImage: "envelope.badge")
-            }
-            // 보낸 적이 있을 때만 보인다. 답장이 오면 숫자가 붙는다.
-            LeeoSentFeedbackRow<SlideSnapSpec>()
-            if let id = SlideSnapSpec.appStoreID,
-               let url = URL(string: "https://apps.apple.com/app/id\(id)?action=write-review") {
-                Link(destination: url) {
-                    Label("리뷰 남기기", systemImage: "star")
-                }
-            }
-            // Siri와 단축어 — 무엇을 말하면 되는지 (LeeoKit, 문구 원본은 SlideIntents.swift)
-            NavigationLink { LeeoShortcutsView(appName: SlideSnapSpec.displayName) } label: {
-                Label(LeeoShortcutsText.entry, systemImage: "square.2.layers.3d")
-            }
-            // 사진 앱 공유 창에서 장표스냅을 맨 앞에 두는 법 (LeeoKit, 아이폰 · 아이패드에만 있다)
-            #if os(iOS)
-            LeeoShareFavoriteRow()
-            #endif
-            // 베타 테스터 되기 — 조건이 맞는 사람에게만 보인다 (LeeoKit)
-            LeeoBetaRow<SlideSnapSpec>()
-            // 앞으로 만들 기능 — 원본은 SlideSnapRoadmap.swift
-            NavigationLink { RoadmapScreen() } label: {
-                Label(LeeoRoadmapText.entry, systemImage: "calendar")
-            }
-            // 함께 쓰는 앱 - 같은 사람이 만든 다른 앱 (LeeoKit)
-            LeeoFamilySettingsRow<SlideSnapSpec>()
-        } footer: {
-            Text("\(String(localized: "버전")) \(Self.versionText)")
-                .frame(maxWidth: .infinity)
-                .padding(.top, 12)
-                .contentShape(Rectangle())
-                .onTapGesture { handleVersionTap() }
-        }
-    }
-
-    /// "1.0.11 (12)" — 문의할 때 빌드 번호까지 말할 수 있게.
-    private static var versionText: String {
-        let info = Bundle.main.infoDictionary
-        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
-        guard let build = info?["CFBundleVersion"] as? String else { return version }
-        return "\(version) (\(build))"
-    }
-
     @ViewBuilder
     private var syncFooter: some View {
         if let error = cloudSync.lastError {
@@ -321,58 +195,6 @@ struct SettingsView: View {
         } else {
             Text("같은 Apple ID로 로그인한 iPhone·iPad·Mac에서 발표·장표·녹음을 함께 봐요. 사진과 녹음이 iCloud 저장 공간을 사용해요.")
         }
-    }
-
-    /// 버전 행 7번 탭 → 마스터(개발자) 모드 토글.
-    private func handleVersionTap() {
-        versionTapCount += 1
-        guard versionTapCount >= 7 else { return }
-        versionTapCount = 0
-        masterModeEnabled.toggle()
-        #if !os(visionOS)
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        #endif
-        showMasterModeAlert = true
-    }
-
-}
-
-/// 설정 ▸ 선물하기. 누르면 바로 칸(Plus · Pro)을 고르고 선물하는 한 화면이다(LeeoKit `LeeoGiftPickerView`).
-/// 선물을 사면 App Store 오퍼 코드 링크가 나오고, 받은 사람은 App Store 에서 "사용" 한 번으로 열린다 —
-/// 여는 것은 우리 코드가 아니라 App Store 다(지침 3.1.1).
-/// ⚠️ 문구는 LeeoKit 카탈로그에 있다(`LeeoGiftText`) — 앱 카탈로그에 다시 적지 않는다.
-struct SettingsGiftView: View {
-    @ObservedObject private var purchases = PurchaseManager.shared
-    /// 선물이 안 될 때의 문의 창(결제 번호 · 코드가 붙는다).
-    @State private var showSupport = false
-
-    /// 보낼 수 있는 선물, 싼 것부터: Plus 1개월 · 1년 · 평생, 그다음 Pro 1개월 · 1년 · 평생.
-    /// 상품이 App Store 에서 왔거나 이미 보낸 · 준비 중인 결제가 있으면 선다. 처음 고른 줄은 맨 끝(Pro 평생)이다.
-    private static func senders(_ purchases: PurchaseManager) -> [LeeoGiftStore] {
-        let termOrder: [LeeoGiftTerm] = [.month, .year, .lifetime]
-        func rank(_ gift: LeeoGiftStore) -> Int {
-            (gift.config.tierName == "Plus" ? 0 : 10) + (termOrder.firstIndex(of: gift.config.term) ?? 0)
-        }
-        return purchases.gifts
-            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
-            .sorted { rank($0) < rank($1) }
-    }
-
-    /// 설정에 선물 줄을 세울지. 상품이 App Store 에 서기 전에 이 빌드가 나가도 빈 줄은 보이지 않는다.
-    static func hasContent(_ purchases: PurchaseManager) -> Bool {
-        !senders(purchases).isEmpty
-    }
-
-    var body: some View {
-        // 받기 링크는 아직 Pro 가 아닌 사람에게만 — 링크 없이 코드만 받은 사람을 위한 자리다.
-        LeeoGiftPickerView<SlideSnapSpec>(gifts: Self.senders(purchases),
-                                          showsRedeemLink: purchases.tier < .pro,
-                                          onContactSupport: { showSupport = true })
-            .sheet(isPresented: $showSupport) {
-                LeeoFeedbackView<SlideSnapSpec>(initialType: .bug,
-                                                extraInfo: purchases.gifts.flatMap(\.supportLines),
-                                                initialCategory: .purchase)
-            }
     }
 }
 

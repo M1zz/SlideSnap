@@ -26,9 +26,3 @@ struct FeedbackView: View {
         )
     }
 }
-
-struct FeedbackInboxView: View {
-    var body: some View {
-        LeeoFeedbackInboxView<SlideSnapSpec>()
-    }
-}

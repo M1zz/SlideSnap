@@ -84,18 +84,3 @@ extension SlideSnapSpec {
               detail: String(localized: "장표를 찍다가 앱이 꺼져도 찍던 내용이 남아 있어요.", comment: "Roadmap item detail: keep slides captured so far")),
     ]}
 }
-
-// MARK: - 화면
-
-/// 설정 ▸ 앞으로 만들 기능. "이런 기능이 있으면 좋겠어요" 는 기능 제안으로 시작하는 피드백 창을 연다.
-struct RoadmapScreen: View {
-    @State private var showFeedback = false
-
-    var body: some View {
-        LeeoRoadmapView<SlideSnapSpec>(onSuggest: { showFeedback = true })
-            .sheet(isPresented: $showFeedback) {
-                // 앱의 피드백 래퍼 — 이름·이메일을 설정에서 채운다(LeeoFeedbackView 가 NavigationStack 을 갖고 있다).
-                FeedbackView(initialType: .feature)
-            }
-    }
-}

@@ -173,7 +173,9 @@ final class GiftAndTipProductTests: XCTestCase {
     }
 
     func test_선물_상품은_판매_상품과_겹치지_않는다() {
-        XCTAssertEqual(config.gifts.map(\.productID), ["com.leeo.slidesnap.gift.pro", "com.leeo.slidesnap.gift.plus"])
+        XCTAssertEqual(config.gifts.map(\.productID), ["com.leeo.slidesnap.gift.pro", "com.leeo.slidesnap.gift.plus",
+                                                        "com.leeo.slidesnap.gift.plus.monthly", "com.leeo.slidesnap.gift.plus.yearly",
+                                                        "com.leeo.slidesnap.gift.pro.monthly", "com.leeo.slidesnap.gift.pro.yearly"])
         XCTAssertTrue(sold.isDisjoint(with: config.gifts.map(\.productID)))
     }
 
