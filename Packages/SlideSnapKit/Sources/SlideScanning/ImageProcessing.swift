@@ -26,30 +26,37 @@ public enum ImageProcessor {
     /// 한국어·영어만 두면 일본어·중국어·러시아어·태국어 장표는 글자를 못 읽어 검색이 안 된다.
     /// Vision 이 지원하지 않는 언어(예: 그리스어)는 건너뛴다.
     public static let ocrLanguages: [String] = {
+        var result: [String] = []
+        for code in Locale.preferredLanguages + ["en-US", "ko-KR"] {
+            if let match = recognitionLanguage(for: code), !result.contains(match) { result.append(match) }
+        }
+        return result
+    }()
+
+    /// 사용자의 첫 언어를 읽을 수 있는가. 못 읽는 언어의 장표는 인식 텍스트가 엉뚱한 글자로 나온다.
+    public static let readsPrimaryLanguage = Locale.preferredLanguages.first.map { recognitionLanguage(for: $0) != nil } ?? true
+
+    /// 언어 코드에 맞는 Vision 인식 언어. 지원하지 않으면 nil.
+    public static func recognitionLanguage(for code: String) -> String? {
+        let supported = supportedLanguages
+        let lower = code.lowercased()
+        let base = String(lower.split(separator: "-").first ?? "")
+        if base == "zh" {
+            // 번체: zh-Hant · zh-TW · zh-HK · zh-MO, 그 밖은 간체
+            let hant = lower.contains("hant") || lower.hasSuffix("-tw") || lower.hasSuffix("-hk") || lower.hasSuffix("-mo")
+            return supported.first { $0 == (hant ? "zh-Hant" : "zh-Hans") }
+        }
+        if base == "no" || base == "nb" {
+            return supported.first { $0.lowercased().hasPrefix("nb") } ?? supported.first { $0.lowercased().hasPrefix("no") }
+        }
+        return supported.first { $0.lowercased() == lower }
+            ?? supported.first { $0.lowercased().split(separator: "-").first.map(String.init) == base }
+    }
+
+    private static let supportedLanguages: [String] = {
         let probe = VNRecognizeTextRequest()
         probe.recognitionLevel = .accurate
-        let supported = (try? probe.supportedRecognitionLanguages()) ?? ["en-US", "ko-KR"]
-        var result: [String] = []
-        func add(_ code: String) {
-            let lower = code.lowercased()
-            let base = String(lower.split(separator: "-").first ?? "")
-            let match: String?
-            if base == "zh" {
-                // 번체: zh-Hant · zh-TW · zh-HK · zh-MO, 그 밖은 간체
-                let hant = lower.contains("hant") || lower.hasSuffix("-tw") || lower.hasSuffix("-hk") || lower.hasSuffix("-mo")
-                match = supported.first { $0 == (hant ? "zh-Hant" : "zh-Hans") }
-            } else if base == "no" || base == "nb" {
-                match = supported.first { $0.lowercased().hasPrefix("nb") } ?? supported.first { $0.lowercased().hasPrefix("no") }
-            } else {
-                match = supported.first { $0.lowercased() == lower }
-                    ?? supported.first { $0.lowercased().split(separator: "-").first.map(String.init) == base }
-            }
-            if let match, !result.contains(match) { result.append(match) }
-        }
-        Locale.preferredLanguages.forEach(add)
-        add("en-US")
-        add("ko-KR")
-        return result
+        return (try? probe.supportedRecognitionLanguages()) ?? ["en-US", "ko-KR"]
     }()
 
     /// 장표 이미지에서 텍스트를 인식합니다(온디바이스 Vision, 기기 언어 + 영어·한국어).

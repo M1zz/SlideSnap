@@ -1069,10 +1069,13 @@ struct PresentationListView: View {
                 Text("\(result.presentationTitle) · \(result.slideNumber)번")
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(1)
-                Text(result.snippet.isEmpty ? String(localized: "(텍스트 없음)") : result.snippet)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                // 글자를 읽지 못하는 언어에서는 "텍스트 없음" 도 틀린 말이라 줄째로 뺀다
+                if !result.snippet.isEmpty || ImageProcessor.readsPrimaryLanguage {
+                    Text(result.snippet.isEmpty ? String(localized: "(텍스트 없음)") : result.snippet)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                }
             }
         }
         .padding(.vertical, 2)
