@@ -108,7 +108,7 @@ COPY = {
            ("CatchSlide", "Tag billede, ret op, søg")],
     "el": ["Λοξή λήψη; Ισιώνει μόνη της.",
            "Κάθε διάλεξη στη θέση της",
-           "Αναζήτηση στο κείμενο των διαφανειών",
+           "Αναζήτηση στις σημειώσεις σας",   # 글자 인식이 그리스어를 못 읽어 메모로 찾는다
            ("CatchSlide", "Λήψη, ίσιωμα και αναζήτηση")],
     "fi": ["Vino kuva? Nyt suorana.",
            "Jokainen luento omassa kansiossaan",

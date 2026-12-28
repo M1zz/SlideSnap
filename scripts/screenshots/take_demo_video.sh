@@ -36,6 +36,14 @@ for lang in "$@"; do
   echo "── $lang"
   locale=$(locale_for $lang)
   query=$(python3 -c "import sys; sys.path.insert(0, 'scripts/screenshots'); from slides import SEARCH; print(SEARCH['$lang'])")
+  # 그리스어는 글자 인식(Vision)이 읽지 못한다. 첫 발표에 데모 메모를 달고 메모 단어로 찾는다(make_screenshots.sh 의 메모 소개와 같다)
+  MEMO_ARGS=()
+  if [[ $lang == el ]]; then
+    query=$(python3 -c "import sys; sys.path.insert(0, 'scripts/screenshots'); from slides import MEMO_SEARCH; print(MEMO_SEARCH['$lang'])")
+    MEMO_ARGS=("${(@f)$(python3 -c "
+import sys; sys.path.insert(0, 'scripts/screenshots'); from slides import MEMOS
+for i, m in MEMOS['$lang'].items(): print(f'-SSDemoMemo{i}'); print(m)")}")
+  fi
   python3 scripts/screenshots/make_demo_photos.py $lang "$WORK/demo-$lang"
   # 새로 깐다: 지난 언어의 발표 · 한 번짜리 창(축하 · 할인 · 권유)이 섞이지 않게
   xcrun simctl uninstall $D $BUNDLE 2>/dev/null || true
@@ -75,7 +83,7 @@ while 'Recording started' not in open('$OUT/$lang.log').read(): time.sleep(0.02)
 print(time.time())")
   sleep 1.5
   xcrun simctl launch $D $BUNDLE -AppleLanguages "($lang)" -AppleLocale $locale -LeeoSaleOff YES \
-    -SSDemoScreen demo -SSDemoSearch "$query" >/dev/null
+    -SSDemoScreen demo -SSDemoSearch "$query" "${MEMO_ARGS[@]}" >/dev/null
   # 앱이 뜨는 데 2~4초, 한 바퀴가 15초쯤이다. 마지막 장면을 조금 더 담는다
   sleep 22
   kill -INT $R
