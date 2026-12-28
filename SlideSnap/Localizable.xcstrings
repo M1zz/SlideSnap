@@ -67596,6 +67596,304 @@
           }
         }
       }
+    },
+    "다 본 발표를 지우거나 둘을 하나로 합치면 새 발표를 만들 수 있어요." : {
+      "comment" : "Paywall reason, shown when the free limit of presentations is reached: deleting one or merging two frees a slot, so the person can keep going without paying",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebo smaž prezentaci, kterou už nepotřebuješ, či dvě slouč do jedné a můžeš vytvořit novou."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller slet en, du er færdig med, eller flet to sammen, så er der plads til en ny."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oder lösch eine, die du nicht mehr brauchst, oder führ zwei zusammen, dann ist Platz für eine neue."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ή διαγράψτε μία που δεν χρειάζεστε πια, ή συγχωνεύστε δύο σε μία, για να δημιουργήσετε νέα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or delete one you’re done with, or merge two into one, to make room for a new one."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or delete one you’re done with, or merge two into one, to make room for a new one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O borra una que ya no necesites, o combina dos en una, y podrás crear otra."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tai poista esitys, jota et enää tarvitse, tai yhdistä kaksi yhdeksi, niin voit luoda uuden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou supprimez-en une dont vous n’avez plus besoin, ou fusionnez-en deux, pour en créer une nouvelle."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atau hapus presentasi yang sudah selesai, atau gabungkan dua menjadi satu, untuk membuat yang baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppure eliminane una che non ti serve più, o uniscine due, e potrai crearne una nuova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見終わったプレゼンを削除するか、2つを1つに結合すれば、新しく作れます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다 본 발표를 지우거나 둘을 하나로 합치면 새 발표를 만들 수 있어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller slett en du er ferdig med, eller slå sammen to, så blir det plass til en ny."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Of verwijder er een die je niet meer nodig hebt, of voeg er twee samen, dan kun je een nieuwe maken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Albo usuń tę, której już nie potrzebujesz, lub połącz dwie w jedną, a utworzysz nową."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou apague uma que você já não usa, ou junte duas em uma, para criar outra."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Или удалите ненужную презентацию либо объедините две в одну, чтобы создать новую."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller ta bort en du är klar med, eller slå ihop två, så finns det plats för en ny."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หรือลบงานนำเสนอที่ดูจบแล้ว หรือรวมสองรายการเป็นหนึ่ง ก็สร้างรายการใหม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya da işiniz biten bir sunumu silin veya iki sunumu birleştirin; yenisini oluşturabilirsiniz."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoặc xóa một bài đã xem xong, hay gộp hai bài thành một, để tạo bài mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除看完的演示，或把两个合并成一个，就能再新建。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除看完的簡報，或把兩個合併成一個，就能再新增。"
+          }
+        }
+      }
+    },
+    "처음 한 번은 무료로 요약해 볼 수 있어요." : {
+      "comment" : "Footer under the AI summary button for free users who have not used their one free summary yet",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "První shrnutí si můžeš vyzkoušet zdarma."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det første resumé kan du prøve gratis."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die erste Zusammenfassung kannst du kostenlos ausprobieren."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Την πρώτη σύνοψη μπορείτε να τη δοκιμάσετε δωρεάν."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first summary is free to try."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first summary is free to try."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El primer resumen puedes probarlo gratis."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensimmäistä tiivistelmää voit kokeilla ilmaiseksi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le premier résumé est offert pour essayer."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ringkasan pertama bisa Anda coba gratis."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il primo riepilogo puoi provarlo gratis."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初の1回は無料で要約を試せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "처음 한 번은 무료로 요약해 볼 수 있어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det første sammendraget kan du prøve gratis."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De eerste samenvatting kun je gratis proberen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pierwsze podsumowanie możesz wypróbować za darmo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O primeiro resumo é grátis para você experimentar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Первое резюме можно попробовать бесплатно."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den första sammanfattningen kan du prova gratis."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ครั้งแรกลองสรุปได้ฟรี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İlk özeti ücretsiz deneyebilirsiniz."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lần tóm tắt đầu tiên được dùng thử miễn phí."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第一次可以免费试用摘要。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第一次可以免費試用摘要。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

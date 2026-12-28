@@ -70,7 +70,7 @@ struct PaywallView: View {
             }
         }
         .task {
-            LeeoAnalyticsCenter.track(.paywallShown(reason: ownSlide != nil ? "firstCapture" : highlight?.rawValue ?? "profile"))
+            LeeoAnalyticsCenter.track(.paywallShown(reason: ownSlide != nil ? "firstCapture" : savedToRecent ? "savedToRecent" : highlight?.rawValue ?? "profile"))
             await loadPlans()
         }
         .task {
@@ -162,7 +162,9 @@ struct PaywallView: View {
             return String(localized: "방금 찍은 장표는 가장 최근 발표에 담았어요. 새 발표로 따로 묶으려면 Plus가 필요해요.")
         }
         if highlight == .unlimitedPresentations {
+            // 한도는 지금 가진 발표 수만 본다(→ PurchaseManager.canAddPresentation). 지우거나 합치면 돈을 내지 않고도 이어 쓴다.
             return String(localized: "무료로는 발표를 \(FreeLimit.presentations)개까지 만들어요. 이미 담은 발표는 그대로 보고 내보낼 수 있어요.")
+                + " " + String(localized: "다 본 발표를 지우거나 둘을 하나로 합치면 새 발표를 만들 수 있어요.")
         }
         // Plus 평생을 가진 사람에게는 구독보다 차액이 먼저다. 행사로 Plus 를 받은 사람이 가장 많다.
         if upgradesFromPlusLifetime, let upgrade = product(.pro, .lifetime) {
