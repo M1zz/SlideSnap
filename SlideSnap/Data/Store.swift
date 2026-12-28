@@ -769,7 +769,7 @@ final class Store: ObservableObject {
                     if matches(spoken) {
                         text = spoken
                     } else if titleMatches {
-                        text = spoken.isEmpty ? ocr : spoken
+                        text = spoken.isEmpty ? Self.titleMatchText(ocr: ocr) : spoken
                     }
                 }
                 guard let text else { continue }
@@ -798,6 +798,11 @@ final class Store: ObservableObject {
     /// 대소문자·악센트를 가리지 않는다(“etude” 로 “Étude” 를, “uber” 로 “Über” 를 찾는다).
     private static func matches(_ s: String, _ query: String) -> Bool {
         s.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil
+    }
+
+    /// 제목만 맞은 장표에 미리 보여 줄 글. 사용자 언어를 읽지 못하면(예: 그리스어) 인식 텍스트가 깨진 글자라 비운다.
+    static func titleMatchText(ocr: String, readable: Bool = ImageProcessor.readsPrimaryLanguage) -> String {
+        readable ? ocr : ""
     }
 
     /// 인식 텍스트에서 검색어 주변을 잘라 미리보기 문구를 만듭니다.
