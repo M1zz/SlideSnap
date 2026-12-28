@@ -17,6 +17,8 @@ struct PresentationNotesView: View {
     @State private var paywallFeature: ProFeature?
 
     @State private var summarizing = false
+    /// 무료 칸 사람도 평생 한 번은 자기 장표로 요약을 받아 본다. 그 한 번을 썼는가(이 기기에서).
+    @AppStorage("summary.freeTasteUsed") private var summaryTasteUsed = false
     @State private var summaryProgress: Double = 0
     @State private var transcribingID: UUID?
     @State private var transcribeProgress: Double?
@@ -131,7 +133,7 @@ struct PresentationNotesView: View {
                 Button {
                     summarize(presentation)
                 } label: {
-                    Label("다시 요약하기", systemImage: ProFeature.summary.icon("arrow.clockwise"))
+                    Label("다시 요약하기", systemImage: summaryOpen ? "arrow.clockwise" : "lock.fill")
                 }
             } else {
                 let status = Summarizer.status
@@ -139,7 +141,7 @@ struct PresentationNotesView: View {
                     Button {
                         summarize(presentation)
                     } label: {
-                        Label("AI로 요약하기", systemImage: ProFeature.summary.icon("sparkles"))
+                        Label("AI로 요약하기", systemImage: summaryOpen ? "sparkles" : "lock.fill")
                     }
                 } else {
                     Label(status.message, systemImage: "sparkles")
@@ -151,16 +153,23 @@ struct PresentationNotesView: View {
             Text("AI 요약")
         } footer: {
             if presentation.summary == nil && !summarizing {
-                Text("장표 글자와 받아쓴 발표 내용으로 핵심만 정리해요. 기기 안에서 처리되어 밖으로 나가지 않아요.")
+                Text(String(localized: "장표 글자와 받아쓴 발표 내용으로 핵심만 정리해요. 기기 안에서 처리되어 밖으로 나가지 않아요.")
+                     + (hasFreeSummaryTaste ? " " + String(localized: "처음 한 번은 무료로 요약해 볼 수 있어요.") : ""))
             }
         }
     }
 
+    /// 무료로 받아 볼 한 번이 남았는가.
+    private var hasFreeSummaryTaste: Bool { !purchases.allows(.summary) && !summaryTasteUsed }
+    /// 지금 요약을 눌러도 되는가: Pro 이거나 무료 한 번이 남았다.
+    private var summaryOpen: Bool { purchases.allows(.summary) || !summaryTasteUsed }
+
     private func summarize(_ presentation: Presentation) {
-        guard purchases.allows(.summary) else {
+        guard summaryOpen else {
             paywallFeature = .summary
             return
         }
+        let isTaste = hasFreeSummaryTaste
         summarizing = true
         summaryProgress = 0
         Task {
@@ -169,6 +178,8 @@ struct PresentationNotesView: View {
                     summaryProgress = progress
                 }
                 store.setSummary(summary, presentationID: presentationID)
+                // 요약이 실제로 나온 뒤에만 무료 한 번을 쓴 것으로 친다.
+                if isTaste { summaryTasteUsed = true }
             } catch {
                 errorMessage = error.localizedDescription
             }

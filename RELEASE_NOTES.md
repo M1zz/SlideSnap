@@ -3,6 +3,128 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+AI 요약을 처음 한 번 무료로 써 볼 수 있어요
+발표가 꽉 차면 이어 쓰는 방법을 알려 드려요
+
+### App Store (en)
+
+Try your first AI summary for free
+List full? See how to keep going
+
+### App Store (en-GB)
+
+Try your first AI summary for free
+List full? See how to keep going
+
+### App Store (zh-Hans)
+
+AI 摘要第一次可以免费试用
+演示存满时，会提示如何继续
+
+### App Store (zh-Hant)
+
+AI 摘要第一次可以免費試用
+簡報存滿時，會提示如何繼續
+
+### App Store (ja)
+
+AI要約を最初の1回、無料で試せます
+プレゼンがいっぱいのとき、続け方をお知らせします
+
+### App Store (Russian)
+
+Первое ИИ-резюме можно попробовать даром
+Список полон? Подскажем, как продолжить
+
+### App Store (Spanish)
+
+Prueba gratis tu primer resumen con IA
+Con la lista llena, verás cómo seguir
+
+### App Store (German)
+
+Erste KI-Zusammenfassung gratis testen
+Liste voll? Du siehst, wie es weitergeht
+
+### App Store (French)
+
+Premier résumé IA offert pour essayer
+Liste pleine ? Voyez comment continuer
+
+### App Store (Italian)
+
+Prova gratis il tuo primo riepilogo IA
+Lista piena? Ti diciamo come continuare
+
+### App Store (pt-BR)
+
+Teste grátis o primeiro resumo de IA
+Lista cheia? Veja como continuar
+
+### App Store (Thai)
+
+ลองสรุปด้วย AI ครั้งแรกได้ฟรี
+รายการเต็มแล้ว เราบอกวิธีใช้ต่อ
+
+### App Store (Vietnamese)
+
+Tóm tắt AI lần đầu được dùng miễn phí
+Danh sách đầy? Xem cách dùng tiếp
+
+### App Store (Czech)
+
+První shrnutí s AI vyzkoušíš zdarma
+Plný seznam? Ukážeme, jak pokračovat
+
+### App Store (Danish)
+
+Prøv dit første AI-resumé gratis
+Fuld liste? Se, hvordan du kommer videre
+
+### App Store (Greek)
+
+Δοκιμάστε δωρεάν την πρώτη σύνοψη AI
+Γεμάτη λίστα; Δείτε πώς συνεχίζετε
+
+### App Store (Finnish)
+
+Kokeile ensimmäistä tekoälytiivistelmää
+Lista täynnä? Näet, miten jatkaa
+
+### App Store (Indonesian)
+
+Coba ringkasan AI pertama Anda gratis
+Daftar penuh? Lihat cara melanjutkan
+
+### App Store (Norwegian Bokmål)
+
+Prøv ditt første AI-sammendrag gratis
+Full liste? Se hvordan du går videre
+
+### App Store (Dutch)
+
+Probeer je eerste AI-samenvatting gratis
+Lijst vol? Je ziet hoe je verdergaat
+
+### App Store (Polish)
+
+Pierwsze podsumowanie AI za darmo
+Pełna lista? Podpowiemy, jak dalej
+
+### App Store (Swedish)
+
+Prova första AI-sammanfattningen gratis
+Full lista? Se hur du går vidare
+
+### App Store (Turkish)
+
+İlk yapay zekâ özetini ücretsiz deneyin
+Liste dolunca nasıl devam edilir, görün
+
 ## 2026.52.2
 
 ### 앱스토어 (한국어)
