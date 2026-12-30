@@ -292,7 +292,7 @@ struct PresentationDetailView: View {
                     ProgressView(value: Double(importProgress.done), total: Double(max(importProgress.total, 1)))
                         .progressViewStyle(.circular)
                     Text("사진 가져오는 중 \(importProgress.done)/\(importProgress.total)")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .leeoRolling(importProgress.done)
                 }
                 .padding(24)
@@ -720,7 +720,7 @@ struct PresentationDetailView: View {
         let ink: Color = newDesign ? Contact.paper : .primary
         return Button(action: action) {
             (title + Text(verbatim: " \(count)") + Text(verbatim: left.map { " · \($0)" } ?? ""))
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(selected ? onFill : ink)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
@@ -805,7 +805,7 @@ struct PresentationDetailView: View {
             (Text(verbatim: Contact.date(presentation.createdAt, time: false) + " · ")
              + Text("\(presentation.slides.count)장")
              + (known > 0 ? Text(verbatim: " · ") + Text("알았어요 \(known)장") : Text(verbatim: "")))
-                .font(Contact.mono(.caption))
+                .font(Contact.mono(.body))
                 .foregroundStyle(Contact.film)
                 .leeoRolling([presentation.slides.count, known])
         }

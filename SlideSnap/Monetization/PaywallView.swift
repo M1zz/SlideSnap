@@ -544,7 +544,7 @@ struct PlanComparisonTable: View {
             case .yes:
                 Image(systemName: "checkmark").foregroundStyle(Color.accentColor)
             case .no:
-                Text(verbatim: "–").foregroundStyle(.tertiary)
+                Text(verbatim: "-").foregroundStyle(.tertiary)
             case .unlimited:
                 Image(systemName: "infinity").foregroundStyle(Color.accentColor)
             case .count(let n):

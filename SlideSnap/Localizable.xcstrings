@@ -1105,7 +1105,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slajdy – %@"
+            "value" : "Slajdy: %@"
           }
         },
         "da" : {
@@ -1147,7 +1147,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slajdy – %@"
+            "value" : "Slajdy: %@"
           }
         },
         "sv" : {
@@ -11787,7 +11787,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если вы недавно снимали или сейчас идёт событие из календаря, откроется камера, иначе — список презентаций."
+            "value" : "Если вы недавно снимали или сейчас идёт событие из календаря, откроется камера, иначе список презентаций."
           }
         },
         "es" : {
@@ -13217,7 +13217,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Целый семестр лекций или все секции конференции — без ограничений."
+            "value" : "Целый семестр лекций или все секции конференции без ограничений."
           }
         },
         "es" : {
@@ -13229,7 +13229,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein ganzes Semester oder jede Konferenz-Session – ohne Limit."
+            "value" : "Ein ganzes Semester oder jede Konferenz-Session, ganz ohne Limit."
           }
         },
         "fr" : {
@@ -13271,7 +13271,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Et helt semester eller hver konferencesession – uden grænse."
+            "value" : "Et helt semester eller hver konferencesession, uden grænse."
           }
         },
         "el" : {
@@ -13295,7 +13295,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Et helt semester eller hver konferansesesjon – uten grense."
+            "value" : "Et helt semester eller hver konferansesesjon, uten grense."
           }
         },
         "nl" : {
@@ -13360,7 +13360,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Убирает тени и тусклый контраст — текст читается чётко."
+            "value" : "Убирает тени и тусклый контраст, и текст читается чётко."
           }
         },
         "es" : {
@@ -13503,7 +13503,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Несколько слайдов на странице — меньше бумаги при печати."
+            "value" : "Несколько слайдов на странице: меньше бумаги при печати."
           }
         },
         "es" : {
@@ -29277,7 +29277,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alles bleibt lesbar – auch mit erhöhtem Kontrast oder bei Farbsehschwäche."
+            "value" : "Alles bleibt lesbar, auch mit erhöhtem Kontrast oder bei Farbsehschwäche."
           }
         },
         "fr" : {
@@ -40286,7 +40286,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Целый семестр или конференция, а текст — чётче."
+            "value" : "Целый семестр или конференция, а текст ещё чётче."
           }
         },
         "es" : {
@@ -40340,7 +40340,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Et helt semester eller en hel konference – med skarpere tekst."
+            "value" : "Et helt semester eller en hel konference, med skarpere tekst."
           }
         },
         "el" : {
@@ -40364,7 +40364,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Et helt semester eller en hel konferanse – med skarpere tekst."
+            "value" : "Et helt semester eller en hel konferanse, med skarpere tekst."
           }
         },
         "nl" : {
@@ -41996,7 +41996,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подписка продлевается автоматически по той же цене, если не отменить её минимум за 24 часа до конца периода. Оплата списывается с Аккаунта Apple. Управлять подпиской и отменить её можно в настройках учётной записи App Store. Покупка навсегда — разовый платёж, а не подписка."
+            "value" : "Подписка продлевается автоматически по той же цене, если не отменить её минимум за 24 часа до конца периода. Оплата списывается с Аккаунта Apple. Управлять подпиской и отменить её можно в настройках учётной записи App Store. Покупка навсегда оплачивается один раз, это не подписка."
           }
         },
         "es" : {
@@ -43996,7 +43996,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast CatchSlide gekauft, als die App noch kostenpflichtig war – deshalb behältst du Pro für immer. Danke!"
+            "value" : "Du hast CatchSlide gekauft, als die App noch kostenpflichtig war, deshalb behältst du Pro für immer. Danke!"
           }
         },
         "fr" : {
@@ -45232,13 +45232,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shrň přednášky a ke každému slajdu získej otázku – vše přímo v zařízení"
+            "value" : "Shrň přednášky a ke každému slajdu získej otázku, vše přímo v zařízení"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resumér forelæsninger og få et repetitionsspørgsmål til hver slide – direkte på enheden"
+            "value" : "Resumér forelæsninger og få et repetitionsspørgsmål til hver slide, direkte på enheden"
           }
         },
         "de" : {
@@ -45304,7 +45304,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oppsummer forelesninger og få et øvingsspørsmål til hvert lysbilde – rett på enheten"
+            "value" : "Oppsummer forelesninger og få et øvingsspørsmål til hvert lysbilde, rett på enheten"
           }
         },
         "nl" : {
@@ -45316,7 +45316,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podsumowuj wykłady i dostawaj pytanie do każdego slajdu – wszystko na urządzeniu"
+            "value" : "Podsumowuj wykłady i dostawaj pytanie do każdego slajdu, wszystko na urządzeniu"
           }
         },
         "pt-BR" : {
@@ -45334,7 +45334,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sammanfatta föreläsningar och få en övningsfråga till varje slide – direkt på enheten"
+            "value" : "Sammanfatta föreläsningar och få en övningsfråga till varje slide, direkt på enheten"
           }
         },
         "th" : {
@@ -49252,7 +49252,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Всё сказанное — рядом с каждым слайдом, а сводку устройство составит само."
+            "value" : "Всё сказанное хранится рядом с каждым слайдом, а сводку устройство составит само."
           }
         },
         "es" : {
@@ -49306,7 +49306,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det, der blev sagt, lige ved hver slide – og resuméet laver enheden selv."
+            "value" : "Det, der blev sagt, lige ved hver slide, og resuméet laver enheden selv."
           }
         },
         "el" : {
@@ -49330,7 +49330,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det som ble sagt, rett ved hvert lysbilde – og enheten lager sammendraget selv."
+            "value" : "Det som ble sagt, rett ved hvert lysbilde, og enheten lager sammendraget selv."
           }
         },
         "nl" : {
@@ -55657,7 +55657,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast Plus Lifetime – Pro Lifetime kostet nur die Differenz: %@. Einmalzahlung."
+            "value" : "Du hast Plus Lifetime, deshalb kostet Pro Lifetime nur die Differenz: %@. Einmalzahlung."
           }
         },
         "el" : {
@@ -55741,7 +55741,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У вас есть Plus навсегда, поэтому Pro навсегда — только доплата %@. Разовый платёж."
+            "value" : "У вас есть Plus навсегда, поэтому за Pro навсегда нужно только доплатить %@. Разовый платёж."
           }
         },
         "sv" : {
@@ -55883,7 +55883,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сказанное на лекции — рядом с каждым слайдом"
+            "value" : "Сказанное на лекции рядом с каждым слайдом"
           }
         },
         "sv" : {
@@ -56025,7 +56025,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro записывает звук во время съёмки, расшифровывает его к каждому слайду и составляет сводку прямо на устройстве. С Plus навсегда — доплата всего %@."
+            "value" : "Pro записывает звук во время съёмки, расшифровывает его к каждому слайду и составляет сводку прямо на устройстве. С Plus навсегда доплата всего %@."
           }
         },
         "sv" : {
@@ -58246,7 +58246,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Слайды с одним тегом из всех презентаций — в одном месте."
+            "value" : "Слайды с одним тегом из всех презентаций в одном месте."
           }
         },
         "es" : {
@@ -61530,7 +61530,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Оставьте пустым — назовём по дате съёмки"
+            "value" : "Оставьте пустым, и назовём по дате съёмки"
           }
         },
         "sv" : {
@@ -62452,7 +62452,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Handy aufstellen – jede neue Folie wird automatisch aufgenommen"
+            "value" : "Handy aufstellen, und jede neue Folie wird automatisch aufgenommen"
           }
         },
         "el" : {
@@ -62536,7 +62536,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поставьте телефон — каждый новый слайд сохранится сам"
+            "value" : "Поставьте телефон, и каждый новый слайд сохранится сам"
           }
         },
         "sv" : {
@@ -66578,7 +66578,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle einmal, welches Rechteck die Folie ist – die App folgt dieser Stelle beim Aufnehmen"
+            "value" : "Wähle einmal, welches Rechteck die Folie ist. Die App folgt dieser Stelle beim Aufnehmen"
           }
         },
         "el" : {
@@ -66662,7 +66662,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Один раз выберите, какой прямоугольник — слайд, и приложение будет следить за ним при съёмке"
+            "value" : "Один раз выберите, какой прямоугольник является слайдом, и приложение будет следить за ним при съёмке"
           }
         },
         "sv" : {

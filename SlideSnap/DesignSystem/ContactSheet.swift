@@ -134,11 +134,11 @@ struct ContactLectureRow: View {
                         .foregroundStyle(Contact.paper)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     Text("\(presentation.slides.count)장")
-                        .font(Contact.mono(.caption))
+                        .font(Contact.mono(.body))
                         .foregroundStyle(Contact.film)
                 }
                 Text(verbatim: Contact.date(presentation.createdAt, time: true))
-                    .font(Contact.mono(.caption2))
+                    .font(Contact.mono(.body))
                     .foregroundStyle(Contact.film)
                 if !presentation.slides.isEmpty {
                     HStack(alignment: .top, spacing: 6) {
@@ -179,7 +179,7 @@ struct ContactShutter: View {
                     Circle().fill(Contact.paper).frame(width: 49, height: 49)
                 }
                 Text("장표 찍기")
-                    .font(.footnote.weight(.bold))
+                    .font(.body.weight(.bold))
                     .foregroundStyle(Contact.paper)
             }
             .contentShape(Rectangle())

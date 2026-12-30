@@ -153,7 +153,7 @@ struct StudyView: View {
         return ScrollView {
             VStack(spacing: 20) {
                 Text(verbatim: "\(index + 1) / \(deck.count)")
-                    .font(.footnote.monospacedDigit())
+                    .font(.body.monospacedDigit())
                     .foregroundStyle(.secondary)
                     .leeoRolling(index)
 
@@ -177,7 +177,7 @@ struct StudyView: View {
                         .frame(maxWidth: 640)
                 } else if !revealed {
                     Text("이 장표에서 배운 것을 떠올려 본 뒤 답을 보세요.")
-                        .font(.callout)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
@@ -208,7 +208,7 @@ struct StudyView: View {
             }
             if quiz == nil, slide.memo == nil, (slide.recognizedText ?? "").isEmpty {
                 Text("이 장표에는 글자나 메모가 없어요. 떠올린 내용이 맞았는지 스스로 골라 주세요.")
-                    .font(.callout)
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
         }
@@ -220,10 +220,10 @@ struct StudyView: View {
     private func backSection(_ title: LocalizedStringKey, text: String, emphasized: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(.secondary)
             Text(text)
-                .font(emphasized ? .body.weight(.medium) : .callout)
+                .font(emphasized ? .body.weight(.medium) : .body)
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -292,7 +292,7 @@ struct StudyView: View {
                 .accessibilityLabel("장표")
 
                 Text("먼저 떠올려 보세요")
-                    .font(Contact.mono(.caption))
+                    .font(Contact.mono(.body))
                     .foregroundStyle(Contact.film)
                     .padding(.top, 24)
                 Text(quiz?.question ?? String(localized: "이 장표에서 배운 것을 떠올려 본 뒤 답을 보세요."))
@@ -345,7 +345,7 @@ struct StudyView: View {
             }
             if quiz == nil, slide.memo == nil, (slide.recognizedText ?? "").isEmpty {
                 Text("이 장표에는 글자나 메모가 없어요. 떠올린 내용이 맞았는지 스스로 골라 주세요.")
-                    .font(.callout)
+                    .font(.body)
                     .foregroundStyle(Contact.film)
             }
         }
@@ -355,7 +355,7 @@ struct StudyView: View {
     private func contactBackSection(_ title: LocalizedStringKey, text: String) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(title)
-                .font(Contact.mono(.caption))
+                .font(Contact.mono(.body))
                 .foregroundStyle(Contact.film)
             Text(text)
                 .font(.body)
@@ -397,7 +397,7 @@ struct StudyView: View {
                     .font(.title2.weight(.bold))
                     .foregroundStyle(Contact.paper)
                 Text("알았어요 \(known)장 · 다시 볼래요 \(round.count - known)장")
-                    .font(Contact.mono(.footnote))
+                    .font(Contact.mono(.body))
                     .foregroundStyle(Contact.film)
                     .multilineTextAlignment(.center)
             }
@@ -477,7 +477,7 @@ struct StudyView: View {
         if newDesign, !finished, !deck.isEmpty {
             ToolbarItem(placement: .principal) {
                 Text(verbatim: "\(Contact.number(index + 1)) / \(Contact.number(deck.count))")
-                    .font(Contact.mono(.subheadline))
+                    .font(Contact.mono(.body))
                     .foregroundStyle(Contact.film)
                     .leeoRolling(index)
             }

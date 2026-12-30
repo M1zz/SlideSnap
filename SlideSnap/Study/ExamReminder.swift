@@ -102,7 +102,7 @@ struct ExamDateSheet: View {
                     Button("알림이 꺼져 있어요. 설정에서 켜 주세요.") {
                         if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                     }
-                    .font(.footnote)
+                    .font(.body)
                 }
                 if hasDate {
                     Button("시험 날짜 지우기", role: .destructive) {

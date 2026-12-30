@@ -257,7 +257,7 @@ struct ShareView: View {
                         Text("사진 불러오는 중")
                     }
                 }
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 

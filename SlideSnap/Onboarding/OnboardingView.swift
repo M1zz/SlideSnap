@@ -92,7 +92,7 @@ struct OnboardingView: View {
                 .controlSize(.large)
 
                 Button("찍어 둔 사진 가져오기") { finish(.photos) }
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
             } else {
                 Button(action: next) {
                     Text("다음")
@@ -529,7 +529,7 @@ private struct SearchStep: View {
     private func chip(_ word: OnboardingTrial.Word) -> some View {
         Button { search(word) } label: {
             Text(word.text)
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .lineLimit(1)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
@@ -601,7 +601,7 @@ private struct QuickStartStep: View {
             VStack(spacing: 22) {
                 lockScreen
                 Text("잠금 화면이나 제어 센터, 홈 화면 위젯에 장표스냅을 두세요. 강의가 시작되면 앱을 찾지 않아도 돼요.")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)

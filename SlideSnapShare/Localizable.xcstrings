@@ -85,7 +85,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slajdy – %@"
+            "value" : "Slajdy: %@"
           }
         },
         "da" : {
@@ -127,7 +127,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slajdy – %@"
+            "value" : "Slajdy: %@"
           }
         },
         "sv" : {

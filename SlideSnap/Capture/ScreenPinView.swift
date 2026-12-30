@@ -78,7 +78,7 @@ struct ScreenPinView: View {
             Text("어느 게 장표인가요?")
                 .font(.headline)
             Text("네모를 눌러 고르고, 모서리를 끌어 맞추세요")
-                .font(.subheadline)
+                .font(.body)
         }
         .multilineTextAlignment(.center)
         .foregroundStyle(.white)
