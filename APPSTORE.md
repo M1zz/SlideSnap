@@ -1,4 +1,4 @@
-# 장표스냅 (CatchSlide) — App Store 페이지
+# 장표스냅 (CatchSlide): App Store 페이지
 
 DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 채운다.
 적지 않은 칸은 건드리지 않는다. 확인은 `DeployBar --storemeta 장표스냅`.
@@ -8,7 +8,7 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 
 ### 이름
 
-장표스냅 - 강의 슬라이드 스캐너
+장표스냅: 강의 슬라이드 스캐너
 
 ### 부제
 
@@ -469,7 +469,7 @@ CatchSlide: сканер слайдов
 
 ### 설명
 
-Слайды, снятые с последнего ряда, всегда выходят кривыми и теряются в галерее среди селфи и чеков. CatchSlide — камера только для слайдов презентаций: снимает их, выпрямляет и хранит вместе. А ещё по тексту слайдов можно искать и получать краткий пересказ от Apple Intelligence прямо на устройстве.
+Слайды, снятые с последнего ряда, всегда выходят кривыми и теряются в галерее среди селфи и чеков. CatchSlide создан как камера только для слайдов презентаций: снимает их, выпрямляет и хранит вместе. А ещё по тексту слайдов можно искать и получать краткий пересказ от Apple Intelligence прямо на устройстве.
 
 Снимайте и учите
 Листайте слайды как карточки: сначала вспомните, потом посмотрите ответ и отметьте «Знаю» или «Повторить». Пройдите ещё круг только по забытым слайдам, а Apple Intelligence составит вопрос к каждому слайду.
@@ -505,12 +505,12 @@ CatchSlide распознаёт текст на каждом слайде, та�
 Нажмите виджет, и камера сразу откроется. Работает и на экране блокировки.
 
 Начните бесплатно
-Приложение бесплатное: до 10 презентаций можно снимать, выравнивать, искать и экспортировать. CatchSlide Plus снимает ограничение на число презентаций, добавляет улучшение читаемости и PDF по два и по четыре слайда на странице. Pro добавляет итоги с ИИ и экспорт в Markdown и PowerPoint. Синхронизация iCloud бесплатна для всех. Выберите подписку на месяц или год — или один платёж навсегда. Если вы купили CatchSlide, когда оно было платным, Pro остаётся у вас.
+Приложение бесплатное: до 10 презентаций можно снимать, выравнивать, искать и экспортировать. CatchSlide Plus снимает ограничение на число презентаций, добавляет улучшение читаемости и PDF по два и по четыре слайда на странице. Pro добавляет итоги с ИИ и экспорт в Markdown и PowerPoint. Синхронизация iCloud бесплатна для всех. Выберите подписку на месяц или год либо один платёж навсегда. Если вы купили CatchSlide, когда оно было платным, Pro остаётся у вас.
 
 Ваши слайды остаются на вашем устройстве. Аккаунт и вход не нужны.
 
 Подписки
-CatchSlide Plus и Pro — подписки с автопродлением. Оплата списывается с вашего аккаунта Apple, и подписка продлевается, если не отменить её минимум за 24 часа до конца периода. Управлять подпиской и отменить её можно в Настройках.
+CatchSlide Plus и Pro оформляются как подписки с автопродлением. Оплата списывается с вашего аккаунта Apple, и подписка продлевается, если не отменить её минимум за 24 часа до конца периода. Управлять подпиской и отменить её можно в Настройках.
 Условия использования (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Политика конфиденциальности: https://m1zz.github.io/SlideSnap/ru/privacy.html
 
@@ -1582,7 +1582,7 @@ Fotografuj iPhone’em, ucz się na Macu, iPadzie i Vision Pro
 Na iPadzie fotografujesz i uczysz się na dużym ekranie. Na Macu i Apple Vision Pro powtarzasz slajdy z wykładów, które docierają przez synchronizację iCloud. Twoje postępy są na każdym urządzeniu.
 
 Prosto za każdym razem
-Aparat wykrywa cztery rogi slajdu już podczas celowania. Fotografuj z dowolnego miejsca – CatchSlide wyprostuje slajd tak, jakbyś patrzył na niego na wprost, i przytnie otoczenie. Zielona ramka pokazuje, że slajd jest złapany, a automatyczne robienie zdjęć może zrobić je za Ciebie.
+Aparat wykrywa cztery rogi slajdu już podczas celowania. Fotografuj z dowolnego miejsca, a CatchSlide wyprostuje slajd tak, jakbyś patrzył na niego na wprost, i przytnie otoczenie. Zielona ramka pokazuje, że slajd jest złapany, a automatyczne robienie zdjęć może zrobić je za Ciebie.
 
 Bez dźwięku
 Aparat nie wydaje dźwięku migawki, więc możesz fotografować slajdy w trakcie wykładu lub prezentacji, nikomu nie przeszkadzając. Nieostre zdjęcia są pomijane automatycznie.

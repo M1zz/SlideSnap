@@ -104,7 +104,7 @@ struct PresentationNotesView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     ProgressView(value: summaryProgress)
                     Text("장표와 발표 내용을 읽고 요약하는 중…")
-                        .font(.footnote)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
                 .padding(.vertical, 4)
@@ -121,7 +121,7 @@ struct PresentationNotesView: View {
                                     .foregroundStyle(.tint)
                                     .accessibilityHidden(true)
                                 Text(point)
-                                    .font(.subheadline)
+                                    .font(.body)
                             }
                         }
                     }
@@ -158,7 +158,7 @@ struct PresentationNotesView: View {
                     }
                 } else {
                     Label(status.message, systemImage: "sparkles")
-                        .font(.footnote)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -261,7 +261,7 @@ struct PresentationNotesView: View {
                     Text(recording.startedAt.formatted(date: .omitted, time: .shortened))
                         .font(.headline)
                     Text(recording.duration.clockText)
-                        .font(.subheadline.monospacedDigit())
+                        .font(.body.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -326,7 +326,7 @@ struct PresentationNotesView: View {
     private func transcriptBadge(_ recording: Recording) -> some View {
         if transcribingID == recording.id {
             Text("받아쓰는 중…")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(.secondary)
         } else if recording.transcript != nil {
             Menu {
@@ -337,14 +337,14 @@ struct PresentationNotesView: View {
                 }
             } label: {
                 Label("받아씀", systemImage: "text.bubble.fill")
-                    .font(.caption.weight(.semibold))
+                    .font(.body.weight(.semibold))
             }
         } else {
             Button {
                 transcribe(recording)
             } label: {
                 Label("받아쓰기", systemImage: "text.bubble")
-                    .font(.caption.weight(.semibold))
+                    .font(.body.weight(.semibold))
             }
             .buttonStyle(.bordered)
             .disabled(transcribingID != nil)
@@ -444,7 +444,7 @@ private struct KeywordFlow: View {
         FlowLayout(spacing: 6) {
             ForEach(keywords, id: \.self) { keyword in
                 Text(keyword)
-                    .font(.caption.weight(.medium))
+                    .font(.body.weight(.medium))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(Color.accentColor.opacity(0.12), in: Capsule())

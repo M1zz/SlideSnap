@@ -46,7 +46,7 @@ struct SlideTagsView: View {
                                     Spacer()
                                     if let due, let left = SlideTag.dueLabel(due) {
                                         Text(verbatim: left)
-                                            .font(.subheadline)
+                                            .font(.body)
                                             .foregroundStyle(.secondary)
                                     }
                                     if on {

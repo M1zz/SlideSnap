@@ -103,9 +103,9 @@ private struct StandOverlay: View {
                 Text(lost ? "장표가 안 보여요" : "세워 두는 중")
                     .font(.headline)
                 Text("\(count)장")
-                    .font(.subheadline.monospacedDigit())
+                    .font(.body.monospacedDigit())
                 Text("화면을 누르면 돌아와요")
-                    .font(.footnote)
+                    .font(.body)
             }
             .foregroundStyle(lost ? Color.orange : Color.white.opacity(0.4))
             .multilineTextAlignment(.center)
@@ -172,7 +172,7 @@ private struct DetectionStatusLabel: View {
                 HStack(spacing: 6) {
                     Image(systemName: "plus.magnifyingglass")
                     Text("장표가 너무 작아요 · 확대하거나 가까이 가 주세요")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                 }
                 .foregroundStyle(.black)
                 .padding(.horizontal, 14)
@@ -190,7 +190,7 @@ private struct DetectionStatusLabel: View {
                 HStack(spacing: 6) {
                     Image(systemName: locked ? "checkmark.circle.fill" : "viewfinder")
                     Text(locked ? lockedText : String(localized: "장표를 화면에 맞춰 주세요"))
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                 }
                 .foregroundStyle(.white)
                 .padding(.horizontal, 14)
@@ -563,7 +563,7 @@ struct CameraCaptureView: View {
         if let target = activeRetake {
             HStack(spacing: 0) {
                 Label(String(localized: "장표 \(target.number) 다시 찍기"), systemImage: "arrow.triangle.2.circlepath.camera")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .padding(.leading, 14)
                     .padding(.trailing, retake == nil ? 0 : 14)
                     .padding(.vertical, 10)
@@ -591,7 +591,7 @@ struct CameraCaptureView: View {
                     onContinue?(candidate.id)
                 } label: {
                     Label(String(localized: "‘\(candidate.title)’에 이어 찍기"), systemImage: "arrow.uturn.forward")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .lineLimit(1)
                         .padding(.leading, 14)
                         .padding(.vertical, 10)
@@ -619,7 +619,7 @@ struct CameraCaptureView: View {
             HStack(spacing: 6) {
                 Image(systemName: "wind")
                 Text("흔들린 컷은 건너뛰었어요")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 14)
@@ -726,7 +726,7 @@ struct CameraCaptureView: View {
     private var zoomIndicator: some View {
         if camera.zoomFactor > 1.05 {
             Text(String(format: "%.1f×", camera.zoomFactor))
-                .font(.subheadline.weight(.bold).monospacedDigit())
+                .font(.body.weight(.bold).monospacedDigit())
                 .foregroundStyle(.white)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
@@ -908,7 +908,7 @@ struct CameraCaptureView: View {
                 setStandMode(true)
             } label: {
                 Label("세워 두기", systemImage: ProFeature.standMode.icon("iphone"))
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 8)

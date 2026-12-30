@@ -341,7 +341,7 @@ struct SlideDetailView: View {
                 .lineLimit(1...4)
                 .focused($memoFocused)
         }
-        .font(.subheadline)
+        .font(.body)
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .background(Color(.secondarySystemBackground))
@@ -401,7 +401,7 @@ struct SlideDetailView: View {
                     Text(playback.recordingID == recording.id
                          ? "\(playback.currentTime.clockText) / \(recording.duration.clockText)"
                          : "\(range.lowerBound.clockText) / \(recording.duration.clockText)")
-                        .font(.subheadline.monospacedDigit())
+                        .font(.body.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
                 .font(.title3)
@@ -425,7 +425,7 @@ struct SlideDetailView: View {
                     } label: {
                         HStack(spacing: 4) {
                             Text("이 장표에서 한 말")
-                                .font(.footnote.weight(.semibold))
+                                .font(.body.weight(.semibold))
                             Image(systemName: showTranscript ? "chevron.up" : "chevron.down")
                                 .font(.caption2.weight(.semibold))
                         }
@@ -452,7 +452,7 @@ struct SlideDetailView: View {
 
     private func transcriptText(_ spoken: String) -> some View {
         Text(spoken)
-            .font(.subheadline)
+            .font(.body)
             .frame(maxWidth: .infinity, alignment: .leading)
             .textSelection(.enabled)
     }

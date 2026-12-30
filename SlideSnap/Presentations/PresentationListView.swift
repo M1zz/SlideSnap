@@ -686,7 +686,7 @@ struct PresentationListView: View {
                     Button("취소") { exitSelection() }
                     Spacer(minLength: 8)
                     Text("\(selectedIDs.count)개 선택")
-                        .font(Contact.mono(.subheadline))
+                        .font(Contact.mono(.body))
                         .foregroundStyle(Contact.film)
                         .leeoRolling(selectedIDs.count)
                     Spacer(minLength: 8)
@@ -900,11 +900,11 @@ struct PresentationListView: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(presentation.title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
                 Text(Self.dateString(presentation.createdAt))
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
                 tagLineLabel(presentation)
@@ -1071,12 +1071,12 @@ struct PresentationListView: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text("\(result.presentationTitle) · \(result.slideNumber)번")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .lineLimit(1)
                 // 글자를 읽지 못하는 언어에서는 "텍스트 없음" 도 틀린 말이라 줄째로 뺀다
                 if !result.snippet.isEmpty || ImageProcessor.readsPrimaryLanguage {
                     Text(result.snippet.isEmpty ? String(localized: "(텍스트 없음)") : result.snippet)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
                 }
@@ -1096,7 +1096,7 @@ struct PresentationListView: View {
                     ProgressView(value: Double(importProgress.done), total: Double(max(importProgress.total, 1)))
                         .progressViewStyle(.circular)
                     Text("사진 가져오는 중 \(importProgress.done)/\(importProgress.total)")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .leeoRolling(importProgress.done)
                 }
                 .padding(24)
@@ -1360,7 +1360,7 @@ struct PresentationListView: View {
                         .font(.headline)
                 }
                 Text("\(Self.dateString(presentation.createdAt)) · 장표 \(presentation.slides.count)장")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                 tagLineLabel(presentation)
             }
@@ -1413,7 +1413,7 @@ struct PresentationListView: View {
             } icon: {
                 Image(systemName: "tag.fill")
             }
-            .font(.caption)
+            .font(.body)
             .foregroundStyle(Color.accentColor)
             .lineLimit(1)
         }
