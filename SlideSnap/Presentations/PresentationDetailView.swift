@@ -287,12 +287,13 @@ struct PresentationDetailView: View {
     private var importOverlay: some View {
         if let importProgress {
             ZStack {
-                Color.black.opacity(0.35).ignoresSafeArea()
+                LeeoScrim()
                 VStack(spacing: 14) {
                     ProgressView(value: Double(importProgress.done), total: Double(max(importProgress.total, 1)))
                         .progressViewStyle(.circular)
                     Text("사진 가져오는 중 \(importProgress.done)/\(importProgress.total)")
                         .font(.subheadline.weight(.semibold))
+                        .leeoRolling(importProgress.done)
                 }
                 .padding(24)
                 .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
@@ -357,11 +358,7 @@ struct PresentationDetailView: View {
                     }
                     moreMenuItems
                 } label: {
-                    if isExporting {
-                        ProgressView()
-                    } else {
-                        Image(systemName: "ellipsis")
-                    }
+                    LeeoPhaseIcon(isExporting ? .loading : .idle, idle: "ellipsis")
                 }
                 .disabled(isExporting)
                 .accessibilityLabel("더 보기")
@@ -401,11 +398,7 @@ struct PresentationDetailView: View {
                     }
                     moreMenuItems
                 } label: {
-                    if isExporting {
-                        ProgressView()
-                    } else {
-                        Image(systemName: "ellipsis.circle")
-                    }
+                    LeeoPhaseIcon(isExporting ? .loading : .idle, idle: "ellipsis.circle")
                 }
                 .disabled(isExporting)
                 .accessibilityLabel("더 보기")
@@ -814,6 +807,7 @@ struct PresentationDetailView: View {
              + (known > 0 ? Text(verbatim: " · ") + Text("알았어요 \(known)장") : Text(verbatim: "")))
                 .font(Contact.mono(.caption))
                 .foregroundStyle(Contact.film)
+                .leeoRolling([presentation.slides.count, known])
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal)

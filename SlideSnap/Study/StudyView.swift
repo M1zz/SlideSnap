@@ -8,6 +8,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import SlideSnapModels
 
 struct StudyView: View {
@@ -154,6 +155,7 @@ struct StudyView: View {
                 Text(verbatim: "\(index + 1) / \(deck.count)")
                     .font(.footnote.monospacedDigit())
                     .foregroundStyle(.secondary)
+                    .leeoRolling(index)
 
                 // 공부할 때는 장표 전체가 보여야 한다 — 칸을 채우지 않고 맞춰 그린다.
                 Group {
@@ -477,6 +479,7 @@ struct StudyView: View {
                 Text(verbatim: "\(Contact.number(index + 1)) / \(Contact.number(deck.count))")
                     .font(Contact.mono(.subheadline))
                     .foregroundStyle(Contact.film)
+                    .leeoRolling(index)
             }
         }
         ToolbarItem(placement: .primaryAction) {

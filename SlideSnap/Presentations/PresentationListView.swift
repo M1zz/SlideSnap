@@ -81,6 +81,8 @@ struct PresentationListView: View {
 
     /// 무료 발표를 다 채워 막힌 자리의 페이월.
     @State private var paywallFeature: ProFeature?
+    /// 즐겨찾기에 넣을 때마다 하나씩 올라 그 발표의 표지 위에서 별이 터진다.
+    @State private var favoriteBursts: [UUID: Int] = [:]
     /// 찍은(공유받은) 장표를 가장 최근 발표에 담은 뒤 띄우는 페이월.
     @State private var showingSavedToRecentPaywall = false
     /// 첫 발표를 찍은 직후 한 번 띄우는 페이월 — 그때 찍은 장표 한 장. 무료 칸 사람에게 평생 한 번뿐이다.
@@ -686,6 +688,7 @@ struct PresentationListView: View {
                     Text("\(selectedIDs.count)개 선택")
                         .font(Contact.mono(.subheadline))
                         .foregroundStyle(Contact.film)
+                        .leeoRolling(selectedIDs.count)
                     Spacer(minLength: 8)
                     Button {
                         showingMergeConfirm = true
@@ -893,6 +896,7 @@ struct PresentationListView: View {
             .overlay(alignment: .topTrailing) {
                 if presentation.isFavorite { StarBadge(size: 13).padding(3) }
             }
+            .leeoBurst(trigger: favoriteBursts[presentation.id, default: 0], symbol: "star.fill", color: .yellow)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(presentation.title)
@@ -1087,12 +1091,13 @@ struct PresentationListView: View {
     private var importOverlay: some View {
         if let importProgress {
             ZStack {
-                Color.black.opacity(0.35).ignoresSafeArea()
+                LeeoScrim()
                 VStack(spacing: 14) {
                     ProgressView(value: Double(importProgress.done), total: Double(max(importProgress.total, 1)))
                         .progressViewStyle(.circular)
                     Text("사진 가져오는 중 \(importProgress.done)/\(importProgress.total)")
                         .font(.subheadline.weight(.semibold))
+                        .leeoRolling(importProgress.done)
                 }
                 .padding(24)
                 .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
@@ -1341,6 +1346,7 @@ struct PresentationListView: View {
             .frame(width: 64, height: 64)
             .clipShape(RoundedRectangle(cornerRadius: 8))
             .accessibilityHidden(true)
+            .leeoBurst(trigger: favoriteBursts[presentation.id, default: 0], symbol: "star.fill", color: .yellow)
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 5) {
@@ -1368,6 +1374,7 @@ struct PresentationListView: View {
         return Button {
             if on || purchases.allows(.tags) {
                 store.setTag(SlideTag.star, on: !on, presentationID: presentation.id)
+                if !on { favoriteBursts[presentation.id, default: 0] += 1 }
             } else {
                 paywallFeature = .tags
             }

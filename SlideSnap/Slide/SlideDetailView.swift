@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 import SlideSnapModels
 
 /// 한 발표의 장표들을 좌우로 넘겨 가며 보는 페이지 뷰어.
@@ -22,6 +23,8 @@ struct SlideDetailView: View {
     @State private var isEnhancing = false
     @State private var isRotating = false
     @State private var showingTags = false
+    /// 별표를 달 때마다 하나씩 올라 장표 위에서 별이 터진다.
+    @State private var starBursts = 0
     /// 잘못 찍은 장표를 그 자리에서 다시 찍는다.
     @State private var retakeTarget: RetakeTarget?
 
@@ -63,6 +66,7 @@ struct SlideDetailView: View {
             Button {
                 if on || purchases.allows(.tags) {
                     store.setTag(SlideTag.star, on: !on, slideID: slide.id, presentationID: presentationID)
+                    if !on { starBursts += 1 }
                 } else {
                     paywallFeature = .tags
                 }
@@ -102,17 +106,18 @@ struct SlideDetailView: View {
                 .background(Color(.systemBackground))
             }
         }
+        .leeoBurst(trigger: starBursts, symbol: "star.fill", color: .yellow)
         .overlay {
             if isEnhancing {
                 ZStack {
-                    Color.black.opacity(0.25).ignoresSafeArea()
+                    LeeoScrim(dim: 0.25)
                     ProgressView("가독성 보정 중…")
                         .padding(20)
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
                 }
             } else if isRotating {
                 ZStack {
-                    Color.black.opacity(0.25).ignoresSafeArea()
+                    LeeoScrim(dim: 0.25)
                     ProgressView()
                         .padding(20)
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))

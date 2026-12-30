@@ -13,6 +13,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import SlideSnapModels
 
 // MARK: - 판정
@@ -145,7 +146,9 @@ struct DuplicateSlidesView: View {
                         list(groups)
                     }
                 } else {
-                    ProgressView()
+                    LeeoSkeletonRows()
+                        .padding()
+                        .frame(maxHeight: .infinity, alignment: .top)
                 }
             }
             .navigationTitle("겹친 장표 정리")
