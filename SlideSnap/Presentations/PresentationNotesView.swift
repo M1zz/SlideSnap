@@ -141,7 +141,20 @@ struct PresentationNotesView: View {
                     Button {
                         summarize(presentation)
                     } label: {
-                        Label("AI로 요약하기", systemImage: summaryOpen ? "sparkles" : "lock.fill")
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("AI로 요약하기")
+                                // 무료로 한 번 해 볼 수 있다는 말은 단추 안에서 보이게 한다(회색 설명글 끝에 두면 묻힌다).
+                                if hasFreeSummaryTaste {
+                                    Text("처음 한 번은 무료로 요약해 볼 수 있어요.")
+                                        .font(.body)
+                                        .foregroundStyle(Color.primary)
+                                        .multilineTextAlignment(.leading)
+                                }
+                            }
+                        } icon: {
+                            Image(systemName: summaryOpen ? "sparkles" : "lock.fill")
+                        }
                     }
                 } else {
                     Label(status.message, systemImage: "sparkles")
@@ -153,8 +166,7 @@ struct PresentationNotesView: View {
             Text("AI 요약")
         } footer: {
             if presentation.summary == nil && !summarizing {
-                Text(String(localized: "장표 글자와 받아쓴 발표 내용으로 핵심만 정리해요. 기기 안에서 처리되어 밖으로 나가지 않아요.")
-                     + (hasFreeSummaryTaste ? " " + String(localized: "처음 한 번은 무료로 요약해 볼 수 있어요.") : ""))
+                Text("장표 글자와 받아쓴 발표 내용으로 핵심만 정리해요. 기기 안에서 처리되어 밖으로 나가지 않아요.")
             }
         }
     }
