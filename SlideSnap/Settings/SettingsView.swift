@@ -66,6 +66,7 @@ struct SettingsView: View {
                     }
                 }
             }
+            .leeoDepth(showingGraduation)
             .navigationTitle("설정")
             .manageSubscriptionsSheet(isPresented: $showingManageSubscription)
             .sheet(isPresented: $showingGraduation) {
