@@ -57,6 +57,8 @@ struct StudyView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(newDesign ? Contact.ink : Color(.systemGroupedBackground))
+            // 조명 변화: 한 바퀴를 끝냈고 다시 볼 장표가 하나도 남지 않았을 때만 따뜻한 빛이 든다.
+            .leeoWarmth(finished && slides(.review).isEmpty)
             .navigationTitle(newDesign ? "" : presentation?.title ?? "")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarContent }

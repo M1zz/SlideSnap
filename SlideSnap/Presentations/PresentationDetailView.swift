@@ -170,6 +170,8 @@ struct PresentationDetailView: View {
                 Color.clear
             }
         }
+        // 피사계 심도: 태그 · 날짜 · 겹친 장표 · 발표 노트 · 시험 날짜 시트가 뜬 동안 장표 격자가 뒤로 물러난다.
+        .leeoDepth(showingOwnTags || datingTag != nil || showingDuplicates || showingNotes || showingExamDate)
         .overlay { importOverlay }
         .navigationTitle(navTitle)
         .navigationBarTitleDisplayMode(.inline)

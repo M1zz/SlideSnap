@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 import SlideSnapModels
 
 /// 장표 한 장, 또는 발표 자체에 태그를 달고 떼는 화면. 지금까지 쓴 태그를 한 번 눌러 달고, 맨 아래에서 새 태그를 만든다.
@@ -90,6 +91,7 @@ struct SlideTagsView: View {
                     }
                 }
             }
+            .leeoDepth(datingTag != nil)
             .navigationTitle("태그")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

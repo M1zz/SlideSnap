@@ -197,9 +197,13 @@ struct PresentationListView: View {
         #endif
     }
 
+    /// 피드백 · 설정 · 태그 시트가 떠 있는 동안 목록이 뒤로 물러난다(피사계 심도).
+    private var sheetIsUp: Bool { showingFeedback || showingSettings || taggingID != nil }
+
     /// 내용 · 제목 · 검색 · 다음 화면으로 가는 길 · 툴바.
     private var routed: some View {
         chrome(content
+            .leeoDepth(sheetIsUp)
             .navigationTitle(isSelecting ? String(localized: "\(selectedIDs.count)개 선택") : "")
             .navigationBarTitleDisplayMode(.inline))
         .navigationDestination(for: UUID.self) { id in
