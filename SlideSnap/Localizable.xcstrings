@@ -870,6 +870,12 @@
               }
             }
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 장표 %lld장"
+          }
         }
       }
     },
@@ -1749,6 +1755,12 @@
                 }
               }
             }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld장"
           }
         }
       }
@@ -4183,6 +4195,12 @@
                 }
               }
             }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF로 내보내기 (%lld장)"
           }
         }
       }
@@ -15909,6 +15927,12 @@
               }
             }
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진 %lld장"
+          }
         }
       }
     },
@@ -18496,6 +18520,12 @@
                 }
               }
             }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 %lld장을 삭제할까요?"
           }
         }
       }
@@ -21362,6 +21392,12 @@
                 }
               }
             }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지로 공유 (%lld장)"
           }
         }
       }
@@ -24517,6 +24553,12 @@
                 }
               }
             }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "장표스냅을 열면 %lld장이\n'%@' 발표로 정리돼 있어요."
           }
         }
       }
@@ -58991,6 +59033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "スライド%lld枚"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "장표 %lld장"
           }
         },
         "nb" : {
