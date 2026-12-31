@@ -1445,6 +1445,12 @@
               }
             }
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진 %lld장"
+          }
         }
       }
     },
@@ -3317,6 +3323,12 @@
                 }
               }
             }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "장표스냅을 열면 %lld장이\n'%@' 발표로 정리돼 있어요."
           }
         }
       }
