@@ -3,6 +3,152 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.53.2
+
+### 앱스토어 (한국어)
+
+결제 전에 지금 낼 값과 다음 결제일을 알려 드려요
+알림을 눌렀을 때 앱이 꺼지던 문제를 고쳤어요
+작던 글자를 키워 더 읽기 편해졌어요
+
+### App Store (en)
+
+See today's price and next billing date
+Fixed a crash when tapping notifications
+Small text is now larger and easier to read
+
+### App Store (en-GB)
+
+See today's price and next billing date
+Fixed a crash when tapping notifications
+Small text is now larger and easier to read
+
+### App Store (zh-Hans)
+
+付款前会显示本次金额和下次扣款日
+修复了点按通知时闪退的问题
+放大了小号文字，阅读更轻松
+
+### App Store (zh-Hant)
+
+付款前會顯示本次金額和下次扣款日
+修正了點按通知時閃退的問題
+放大了較小的文字，閱讀更輕鬆
+
+### App Store (ja)
+
+お支払い前に今回の金額と次回の日付を表示します
+通知をタップすると終了する問題を直しました
+小さかった文字を大きく読みやすくしました
+
+### App Store (Russian)
+
+Перед оплатой видны сумма и дата платежа
+Нажатие на уведомление не закрывает приложение
+Мелкий текст стал крупнее
+
+### App Store (Spanish)
+
+Ve cuánto pagas hoy y cuándo es el próximo
+Corregido el cierre al tocar un aviso
+El texto pequeño ahora es más grande
+
+### App Store (German)
+
+Betrag und nächste Zahlung vorab sehen
+Absturz beim Tippen auf Mitteilungen behoben
+Kleine Texte sind jetzt größer
+
+### App Store (French)
+
+Montant et prochaine échéance avant l’achat
+Plus de fermeture en touchant une notification
+Les petits textes sont plus lisibles
+
+### App Store (Italian)
+
+Vedi importo e prossimo addebito in anticipo
+Risolta la chiusura toccando una notifica
+I testi piccoli ora sono più grandi
+
+### App Store (pt-BR)
+
+Veja o valor de hoje e a próxima cobrança
+Corrigido o fechamento ao tocar em um aviso
+Os textos pequenos ficaram maiores
+
+### App Store (Thai)
+
+ดูยอดที่จ่ายและวันเรียกเก็บครั้งถัดไปก่อนซื้อ
+แก้ปัญหาแอปปิดเมื่อแตะการแจ้งเตือน
+ขยายตัวอักษรเล็กให้อ่านง่ายขึ้น
+
+### App Store (Vietnamese)
+
+Xem số tiền và ngày thanh toán tiếp theo
+Sửa lỗi ứng dụng tắt khi chạm thông báo
+Chữ nhỏ nay lớn hơn và dễ đọc hơn
+
+### App Store (Czech)
+
+Před platbou uvidíš částku i další datum
+Opraven pád po klepnutí na oznámení
+Drobný text je větší a čitelnější
+
+### App Store (Danish)
+
+Se beløb og næste betaling, før du køber
+Appen lukker ikke længere ved tryk på notifikationer
+Lille tekst er blevet større
+
+### App Store (Greek)
+
+Δείτε ποσό και επόμενη χρέωση πριν πληρώσετε
+Διορθώθηκε το κλείσιμο με πάτημα ειδοποίησης
+Τα μικρά γράμματα έγιναν μεγαλύτερα
+
+### App Store (Finnish)
+
+Näet summan ja seuraavan maksupäivän ennalta
+Ilmoituksen napautus ei enää sulje appia
+Pieni teksti on nyt suurempaa
+
+### App Store (Indonesian)
+
+Lihat biaya dan tanggal tagihan berikutnya
+Aplikasi tak lagi tertutup saat notifikasi diketuk
+Teks kecil kini lebih besar
+
+### App Store (Norwegian Bokmål)
+
+Se beløp og neste betaling før du kjøper
+Appen lukkes ikke lenger når du trykker på et varsel
+Liten tekst er blitt større
+
+### App Store (Dutch)
+
+Zie vooraf het bedrag en de volgende betaling
+App sluit niet meer als je op een melding tikt
+Kleine tekst is nu groter
+
+### App Store (Polish)
+
+Zobacz kwotę i datę następnej płatności
+Naprawiono zamykanie po stuknięciu powiadomienia
+Drobny tekst jest teraz większy
+
+### App Store (Swedish)
+
+Se belopp och nästa betalning före köp
+Appen stängs inte längre när du trycker på en notis
+Liten text är nu större
+
+### App Store (Turkish)
+
+Ödemeden önce tutarı ve sonraki tarihi görün
+Bildirime dokununca kapanma sorunu giderildi
+Küçük yazılar artık daha büyük
+
 ## 2026.53.1
 
 ### 앱스토어 (한국어)
