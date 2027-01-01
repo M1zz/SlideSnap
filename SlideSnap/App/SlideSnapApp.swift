@@ -20,6 +20,8 @@ struct SlideSnapApp: App {
         // 진단(MetricKit)은 이 줄 전까지 한 번도 구독된 적이 없어 허브에 기록이 0건이었다.
         // 사용 스냅샷은 발표 수 · 장표 수를 함께 담아 아래 onAppear 에서 보낸다.
         LeeoKit.bootstrap(SlideSnapSpec.self, usageReporting: false)
+        // 3D 장면 셋: 팁 감사 · 등급 승급 · 베타 초대 (LeeoKit 4.8). 나머지 순간은 예전 화면 그대로다.
+        LeeoStageSwitch.scenes = [.tipThanks, .gradeUp, .betaWelcome]
         // 시험 전날 복습 알림을 누르면 그 장표를 연다 (→ ExamReminder.swift).
         UNUserNotificationCenter.current().delegate = ExamReminderDelegate.shared
     }
