@@ -134,6 +134,11 @@ enum ProProduct {
         ids.compactMap { tierByProduct[$0] }.max() ?? .free
     }
 
+    /// 통계에 남길 짧은 이름 — `pro.yearly`.
+    static func shortName(_ id: String) -> String {
+        id.hasPrefix(prefix + ".") ? String(id.dropFirst(prefix.count + 1)) : id
+    }
+
     /// 칸마다 고르는 길 — 연이 기본, 평생, 그리고 펼쳐 보이는 월.
     enum Term: CaseIterable {
         case yearly, lifetime, monthly

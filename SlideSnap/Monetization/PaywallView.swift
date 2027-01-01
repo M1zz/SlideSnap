@@ -114,7 +114,12 @@ struct PaywallView: View {
                 freeCard
             }
         } button: {
-            if let tier = selectedTier { buyButton(tier) }
+            if let tier = selectedTier {
+                VStack(spacing: 8) {
+                    if let product = selectedProduct(tier) { BillingNote(product: product) }
+                    buyButton(tier)
+                }
+            }
         } details: {
             VStack(alignment: .leading, spacing: 20) {
                 // 요금제를 못 불러온 것은 `plansStatus` 가 직접 말한다. 여기는 사다가 막힌 이유만.

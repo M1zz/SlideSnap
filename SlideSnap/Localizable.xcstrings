@@ -67942,6 +67942,290 @@
           }
         }
       }
+    },
+    "지금 %@, 다음 결제는 %@에 %@. 언제든 해지할 수 있어요." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teď zaplatíš %1$@, další platba %2$@: %3$@. Zrušit můžeš kdykoli."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betal %1$@ nu, næste betaling er %3$@ den %2$@. Opsig når som helst."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt %1$@, nächste Zahlung am %2$@: %3$@. Jederzeit kündbar."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πληρώνετε %1$@ τώρα, επόμενη χρέωση στις %2$@: %3$@. Ακυρώνετε όποτε θέλετε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay %1$@ now, then %3$@ on %2$@. Cancel anytime."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay %1$@ now, then %3$@ on %2$@. Cancel anytime."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagas %1$@ ahora y %3$@ el %2$@. Cancela cuando quieras."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maksat nyt %1$@, seuraava maksu %2$@: %3$@. Voit perua milloin vain."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ aujourd’hui, puis %3$@ le %2$@. Résiliable à tout moment."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bayar %1$@ sekarang, lalu %3$@ pada %2$@. Batalkan kapan saja."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paghi %1$@ adesso, poi %3$@ il %2$@. Puoi disdire quando vuoi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今回のお支払いは%1$@、次回は%2$@に%3$@です。いつでも解約できます。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betal %1$@ nå, neste betaling er %3$@ den %2$@. Si opp når som helst."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betaal nu %1$@, daarna %3$@ op %2$@. Altijd opzegbaar."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teraz %1$@, następna płatność %2$@: %3$@. Anulujesz w każdej chwili."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você paga %1$@ agora e %3$@ em %2$@. Cancele quando quiser."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас %1$@, следующий платёж %2$@: %3$@. Отменить можно в любой момент."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betala %1$@ nu, nästa betalning är %3$@ den %2$@. Säg upp när du vill."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ชำระ %1$@ ตอนนี้ ครั้งถัดไป %3$@ ในวันที่ %2$@ ยกเลิกได้ทุกเมื่อ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi %1$@, sonraki ödeme %2$@ tarihinde %3$@. İstediğiniz zaman iptal edin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trả %1$@ bây giờ, lần tiếp theo %3$@ vào %2$@. Hủy bất cứ lúc nào."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在支付 %1$@，下次扣款为 %2$@，金额 %3$@。可随时取消。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在支付 %1$@，下次扣款日為 %2$@，金額 %3$@。可隨時取消。"
+          }
+        }
+      }
+    },
+    "지금 %@ 한 번만 내요. 다음 결제는 없어요." : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaplatíš %@ jen jednou. Nic dalšího už neplatíš."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betal %@ én gang. Ingen flere betalinger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmalig %@ zahlen. Keine weiteren Kosten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πληρώνετε %@ μία φορά. Καμία άλλη χρέωση."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay %@ once. No further charges."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay %@ once. No further charges."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagas %@ una sola vez. No habrá más cobros."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maksat %@ vain kerran. Ei muita veloituksia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous payez %@ une seule fois. Aucun autre prélèvement."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bayar %@ sekali saja. Tidak ada tagihan lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paghi %@ una volta sola. Nessun altro addebito."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お支払いは%@の1回だけです。次回の請求はありません。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betal %@ én gang. Ingen flere betalinger."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betaal eenmalig %@. Daarna geen kosten meer."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Płacisz %@ tylko raz. Żadnych kolejnych opłat."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você paga %@ uma única vez. Sem outras cobranças."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы платите %@ один раз. Других списаний не будет."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betala %@ en gång. Inga fler betalningar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ชำระ %@ ครั้งเดียว ไม่มีการเรียกเก็บเพิ่ม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tutarını bir kez ödersiniz. Başka ücret alınmaz."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trả %@ một lần. Không có khoản phí nào nữa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只需支付一次 %@，之后不再扣款。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只需支付一次 %@，之後不再扣款。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

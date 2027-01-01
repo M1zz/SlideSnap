@@ -12,6 +12,7 @@
 //
 
 import XCTest
+import StoreKit
 import LeeoKit
 @testable import SlideSnap
 
@@ -225,5 +226,52 @@ final class GiftAndTipProductTests: XCTestCase {
         var latch = PlanLatch()
         latch.raise(owned: Set([ProProduct.giftPro, ProProduct.giftPlus] + ProProduct.tips), grandfathered: false)
         XCTAssertEqual(latch.tier(), .free)
+    }
+}
+
+// MARK: - 결제 단추 위 한 줄
+
+final class BillingNoteTests: XCTestCase {
+
+    func test_첫_해_할인이면_지금_낼_값과_다음_값을_모두_말한다() {
+        let next = Date(timeIntervalSince1970: 1_800_000_000)
+        let text = BillingNote.renewing(now: "$5.99", next: next, regular: "$11.99")
+        let now = text.range(of: "$5.99"), later = text.range(of: "$11.99")
+        XCTAssertNotNil(now)
+        XCTAssertNotNil(later)
+        XCTAssertTrue(text.contains(next.formatted(date: .long, time: .omitted)))
+    }
+
+    func test_평생은_값_하나만_말한다() {
+        XCTAssertTrue(BillingNote.once("$24.99").contains("$24.99"))
+    }
+
+    func test_다음_결제일은_구독_기간만큼_뒤다() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let day = calendar.date(from: DateComponents(year: 2027, month: 1, day: 31))!
+        let parts = { calendar.dateComponents([.year, .month, .day], from: $0) }
+        XCTAssertEqual(parts(BillingNote.nextPayment(after: day, unit: .year, value: 1, calendar: calendar)),
+                       DateComponents(year: 2028, month: 1, day: 31))
+        XCTAssertEqual(parts(BillingNote.nextPayment(after: day, unit: .month, value: 1, calendar: calendar)),
+                       DateComponents(year: 2027, month: 2, day: 28))
+    }
+
+    func test_모든_언어의_문구가_값과_날짜를_다_싣는다() throws {
+        for code in Bundle.main.localizations where code != "Base" {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: code, ofType: "lproj"))
+            let bundle = try XCTUnwrap(Bundle(path: path))
+            let renewing = bundle.localizedString(forKey: "지금 %@, 다음 결제는 %@에 %@. 언제든 해지할 수 있어요.", value: nil, table: nil)
+            let text = String(format: renewing, "NOW", "DAY", "REGULAR")
+            for part in ["NOW", "DAY", "REGULAR"] { XCTAssertTrue(text.contains(part), "\(code): \(part) 가 빠졌다") }
+            let once = bundle.localizedString(forKey: "지금 %@ 한 번만 내요. 다음 결제는 없어요.", value: nil, table: nil)
+            XCTAssertTrue(String(format: once, "NOW").contains("NOW"), code)
+            if code != "ko" { XCTAssertFalse(renewing.contains("지금") || once.contains("지금"), "\(code): 번역이 없다") }
+        }
+    }
+
+    func test_통계에는_짧은_요금제_이름이_남는다() {
+        XCTAssertEqual(ProProduct.shortName(ProProduct.proYearly), "pro.yearly")
+        XCTAssertEqual(ProProduct.shortName(ProProduct.plusLifetime), "plus")
     }
 }

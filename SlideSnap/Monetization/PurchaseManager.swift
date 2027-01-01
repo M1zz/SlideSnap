@@ -138,6 +138,8 @@ final class PurchaseManager: ObservableObject {
 
     /// ⚠️ `action` 은 화면의 `@Environment(\.purchase)`. 아이패드에서 결제 시트가 엉뚱한 창에 뜨지 않게.
     func purchase(_ product: Product, using action: PurchaseAction) async {
+        // 어느 요금제에서 결제 창을 열었나. `purchase_started` 는 통계에 이름만 남아 요금제를 가를 수 없다.
+        LeeoAnalyticsCenter.track(.custom(name: "checkout:" + ProProduct.shortName(product.id), parameters: [:]))
         _ = await store.purchase(product) { try await action($0) }
         isKnown = true
         await readSubscription()
