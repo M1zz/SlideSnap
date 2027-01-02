@@ -3,6 +3,104 @@
 App Store "이 버전의 새로운 기능"에 그대로 올라가는 원본입니다.
 `## 버전` 아래 `### ... 앱스토어` 절만 스토어로 나갑니다.
 
+## 2026.53.3
+
+### 앱스토어 (한국어)
+
+앱을 더 쉽게 찾을 수 있게 스토어 소개를 다듬었어요
+
+### App Store (en)
+
+Updated our App Store page so it's easier to find
+
+### App Store (en-GB)
+
+Updated our App Store page so it's easier to find
+
+### App Store (zh-Hans)
+
+优化了商店介绍，让你更容易找到我们
+
+### App Store (zh-Hant)
+
+調整了商店介紹，讓你更容易找到我們
+
+### App Store (ja)
+
+見つけやすいようにストアの紹介を見直しました
+
+### App Store (Russian)
+
+Обновили страницу, чтобы нас легче найти
+
+### App Store (Spanish)
+
+Mejoramos la ficha para que nos encuentres
+
+### App Store (German)
+
+Store-Seite überarbeitet, leichter zu finden
+
+### App Store (French)
+
+Fiche App Store revue pour mieux nous trouver
+
+### App Store (Italian)
+
+Scheda dello store più facile da trovare
+
+### App Store (pt-BR)
+
+Página da loja mais fácil de encontrar
+
+### App Store (Thai)
+
+ปรับหน้าร้านค้าให้ค้นหาแอปเจอง่ายขึ้น
+
+### App Store (Vietnamese)
+
+Cập nhật trang App Store để dễ tìm hơn
+
+### App Store (Czech)
+
+Upravili jsme stránku, ať nás snáz najdete
+
+### App Store (Danish)
+
+Opdateret butiksside, så vi er nemmere at finde
+
+### App Store (Greek)
+
+Νέα σελίδα στο App Store, πιο εύκολη εύρεση
+
+### App Store (Finnish)
+
+Päivitimme kauppasivun, löydät meidät helpommin
+
+### App Store (Indonesian)
+
+Halaman App Store kini lebih mudah ditemukan
+
+### App Store (Norwegian Bokmål)
+
+Oppdatert butikkside, så vi er lettere å finne
+
+### App Store (Dutch)
+
+Storepagina vernieuwd, makkelijker te vinden
+
+### App Store (Polish)
+
+Nowy opis w sklepie, łatwiej nas znaleźć
+
+### App Store (Swedish)
+
+Uppdaterad butikssida, så vi är lättare att hitta
+
+### App Store (Turkish)
+
+Mağaza sayfamızı daha kolay bulunur yaptık
+
 ## 2026.53.2
 
 ### 앱스토어 (한국어)
@@ -148,104 +246,6 @@ Liten text är nu större
 Ödemeden önce tutarı ve sonraki tarihi görün
 Bildirime dokununca kapanma sorunu giderildi
 Küçük yazılar artık daha büyük
-
-## 2026.53.3
-
-### 앱스토어 (한국어)
-
-앱을 더 쉽게 찾을 수 있게 스토어 소개를 다듬었어요
-
-### App Store (en)
-
-Updated our App Store page so it's easier to find
-
-### App Store (en-GB)
-
-Updated our App Store page so it's easier to find
-
-### App Store (zh-Hans)
-
-优化了商店介绍，让你更容易找到我们
-
-### App Store (zh-Hant)
-
-調整了商店介紹，讓你更容易找到我們
-
-### App Store (ja)
-
-見つけやすいようにストアの紹介を見直しました
-
-### App Store (Russian)
-
-Обновили страницу, чтобы нас легче найти
-
-### App Store (Spanish)
-
-Mejoramos la ficha para que nos encuentres
-
-### App Store (German)
-
-Store-Seite überarbeitet, leichter zu finden
-
-### App Store (French)
-
-Fiche App Store revue pour mieux nous trouver
-
-### App Store (Italian)
-
-Scheda dello store più facile da trovare
-
-### App Store (pt-BR)
-
-Página da loja mais fácil de encontrar
-
-### App Store (Thai)
-
-ปรับหน้าร้านค้าให้ค้นหาแอปเจอง่ายขึ้น
-
-### App Store (Vietnamese)
-
-Cập nhật trang App Store để dễ tìm hơn
-
-### App Store (Czech)
-
-Upravili jsme stránku, ať nás snáz najdete
-
-### App Store (Danish)
-
-Opdateret butiksside, så vi er nemmere at finde
-
-### App Store (Greek)
-
-Νέα σελίδα στο App Store, πιο εύκολη εύρεση
-
-### App Store (Finnish)
-
-Päivitimme kauppasivun, löydät meidät helpommin
-
-### App Store (Indonesian)
-
-Halaman App Store kini lebih mudah ditemukan
-
-### App Store (Norwegian Bokmål)
-
-Oppdatert butikkside, så vi er lettere å finne
-
-### App Store (Dutch)
-
-Storepagina vernieuwd, makkelijker te vinden
-
-### App Store (Polish)
-
-Nowy opis w sklepie, łatwiej nas znaleźć
-
-### App Store (Swedish)
-
-Uppdaterad butikssida, så vi är lättare att hitta
-
-### App Store (Turkish)
-
-Mağaza sayfamızı daha kolay bulunur yaptık
 
 ## 2026.53.1
 
